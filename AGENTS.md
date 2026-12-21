@@ -104,9 +104,22 @@ Do not invent free-form category strings.
 - Detail pages show same-alternative related tools first, then same-category tools.
 - OG image for tool pages is generated at `/og/{collection}/{id}.svg`.
 
+## Daily Tools Discovery (`daily-tools/`)
+
+When asked to search X, Reddit, or GitHub for new tools, or to check what tools Dragos likes / has already evaluated:
+
+- Read `daily-tools/README.md` first for the taste profile, `ego-browser` search flow, mandatory screenshot rules, and publishing SOP.
+- Check `daily-tools/tracker.json` via `npm run daily-tools -- check <slug-or-url>` before researching any candidate so already-published, found, or discarded tools are never repeated.
+- Run a **humanizer** pass on every tool entry (practitioner cadence, active voice, concrete mechanisms) followed immediately by the **`unslop-seo`** skill pass (`skill://unslop-seo`) until `npm run daily-tools -- unslop` prints `0 hits`.
+- Log accepted tools (with screenshots in `daily-tools/screenshots/<slug>.png`) in `daily-tools/found.md`, rejected tools in `daily-tools/discarded.md`, and run `npm run daily-tools -- verify`.
+- The daily 09:00 Tern Carly schedule (task `ToolHunt Daily 3 Tools (OMP)`) pins `omp --model muse-code/muse-ember-1.1:max` and, after publishing 3 tools, commits only that run's files as `daily-tools: add <slug1>, <slug2>, <slug3>` and pushes to `origin main`. Manual runs: `npm run daily-tools -- run-now` (same model, override with `--model`).
+
 ## Scripts and verification
 
 ```bash
+npm run daily-tools -- status  # summary of tracked, found, reference, and discarded tools
+npm run daily-tools -- unslop  # run 20-point unslop-seo check across daily-tools/*.md (or pass file paths)
+npm run daily-tools -- verify  # verify tracker.json, found.md, discarded.md, screenshots, and unslop-seo (0 hits)
 npm run content:check          # frontmatter, assets, categories, URL format, sh guide warnings
 npm run content:check:remote   # also HEAD/GET checkItUrl (optional, network)
 npm run images:optimize        # compress oversized public/images rasters

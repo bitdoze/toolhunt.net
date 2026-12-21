@@ -49,7 +49,7 @@ scripts/
 | `npm run new:tools -- <slug>` | Scaffold an online tool entry |
 | `npm run new:entry -- <collection> <slug>` | Scaffold any collection |
 
-Node requirement: `>=22.12.0` (see `.nvmrc`).
+Node requirement: `>=26.15.1` (see `.nvmrc`).
 
 ## Content workflow
 

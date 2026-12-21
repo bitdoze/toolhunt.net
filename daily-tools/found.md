@@ -1,0 +1,389 @@
+# Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
+
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 27 pictured tools (`12` reference benchmarks and `15` discoveries from 2026-12-21). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+
+---
+
+## Which reference tools define our selection bar for coding agents and native apps?
+
+Twelve benchmark tools set the quality bar for ToolHunt discovery: nine focus on coding-agent orchestration and terminal multiplexing (`t3code`, `openbot`, `opencode-rune`, `orca`, `tern`, `omp`, `rex`, `herdr`, `pine`), and three replace slow desktop utilities with native Rust binaries (`hyperbox`, `leaf`, `rustyfiles`).
+
+### 1. T3 Code (`t3code`, best for remote and mobile control of local coding agents)
+
+![T3 Code](./screenshots/t3code.png)
+
+**Verdict:** Open-source TypeScript control plane (`107.1k` GitHub stars) that drives local Claude Code, Codex, and terminal agent threads from any browser or phone.
+
+- **Best for:** Developers who start long coding-agent runs on a workstation and want to approve tool calls or steer threads from a phone or second laptop.
+- **Strengths:** Connects to existing local CLI subscriptions, syncs live terminal diffs, and exposes a web app (`https://t3.codes`) plus desktop client under an MIT license.
+- **Trade-offs:** Requires a host machine running the underlying agent CLI (`claude` or `codex`).
+- **Pricing:** Free and open source (`MIT`, https://github.com/pingdotgg/t3code).
+- **ToolHunt target:** `mac` / `Development` (alternative to `Cursor`, cloud agent dashboards).
+
+---
+
+### 2. OpenBot (`openbot`, best for orchestrating multi-vendor agent teams on one desktop)
+
+![OpenBot](./screenshots/openbot.png)
+
+**Verdict:** Local-first desktop workspace (`18.5k` stars on `openbot-hub/openbot`, `16.6k` stars on `CopilotKit/OpenBot`) that coordinates Claude Code, Codex, Gemini, and Grok in one shared project view.
+
+- **Best for:** Engineers mixing multiple model providers on the same repository without copying context between separate CLI windows.
+- **Strengths:** Runs locally on macOS, Windows, and Linux, supports custom MCP tools, and offers a self-hostable runtime (`https://open.bot`).
+- **Trade-offs:** Higher memory footprint when running four concurrent agent runtimes side by side.
+- **Pricing:** Free and open source (`MIT`, https://github.com/openbot-hub/openbot).
+- **ToolHunt target:** `mac` / `AI` (alternative to closed AI coworker subscriptions).
+
+---
+
+### 3. OpenCode Desktop Rune (`opencode-rune`, best for GPU-rendered OpenCode sessions without Electron)
+
+![OpenCode Desktop Rune](./screenshots/opencode-rune.png)
+
+**Verdict:** Native Rust rewrite of the OpenCode desktop client (`3.0k` stars) built on the Rune GPU UI framework across Metal, DX12, Vulkan, and WebGPU.
+
+- **Best for:** OpenCode users who want native Rust startup speed and embeddable session crates instead of an Electron wrapper.
+- **Strengths:** Renders UI panes directly on the GPU via `rune-surface`, ships reusable Rust crates for session state, and supports native card extensions like `rune-betterui`.
+- **Trade-offs:** Repository (`anomalyco/opencode-rune`) was archived on 2026-12-16 as upstream consolidates desktop builds.
+- **Pricing:** Free and open source (`MIT`, https://github.com/anomalyco/opencode-rune).
+- **ToolHunt target:** `mac` / `Development` (alternative to Electron coding IDEs).
+
+---
+
+### 4. Orca (`orca`, best for running high-count parallel coding bot fleets)
+
+![Orca](./screenshots/orca.png)
+
+**Verdict:** Parallel agent IDE (`200.9k` GitHub stars) that runs a fleet of coding bots using your existing Claude Code, Grok, Agy, or Codex subscriptions across desktop, mobile, and remote hosts.
+
+- **Best for:** Developers dispatching 5 to 20 independent bugfixes or refactors in parallel worktrees.
+- **Strengths:** Reuses flat-rate CLI subscriptions instead of per-token API markups, isolates each bot in its own git branch, and syncs session state to mobile (`https://orca.dev`).
+- **Trade-offs:** Heavy parallel bot runs can hit provider rate limits on standard single-seat plans.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/stablyai/orca).
+- **ToolHunt target:** `mac` / `Development` (alternative to single-thread coding IDEs).
+
+---
+
+### 5. Tern (`tern`, best for a Rust-native terminal with integrated workspace blocks)
+
+![Tern](./screenshots/tern.png)
+
+**Verdict:** Stencil Labs' Rust-native neoterminal (`2.2k` stars) that wires file trees, diff inspection, and interactive agent blocks directly into terminal tabs.
+
+- **Best for:** Engineers living in the terminal who want IDE-grade workspace awareness and browser/diff blocks without switching to VS Code.
+- **Strengths:** Written in native Rust (`https://stencil.so/tern`), exposes an open MIT SDK (`github.com/stencil-hq/tern/tree/main/sdk`) for custom plugins, and pairs directly with `omp`.
+- **Trade-offs:** Core terminal binary is proprietary while the plugin SDK is MIT-licensed.
+- **Pricing:** Free download (`https://stencil.so/tern`, https://github.com/stencil-hq/tern).
+- **ToolHunt target:** `mac` / `Development` (alternative to `iTerm2`, `Warp`).
+
+---
+
+### 6. OMP (`omp`, best for CLI multi-agent DAG execution and AST-level refactoring)
+
+![OMP](./screenshots/omp.png)
+
+**Verdict:** Stencil Labs' CLI coding agent that spawns concurrent subagent waves (`scout`, `task`, `reviewer`), edits code via AST/LSP tools, and runs persistent Bash, Python, and Bun kernels.
+
+- **Best for:** Senior engineers who want deterministic terminal workflows, zero-ceremony edits, and subagents that coordinate over local `agent://` and `proc://` URIs.
+- **Strengths:** Built-in `ast_edit`, `lsp`, `find`, supervised background services, selective shared-worktree commits, and inline SVG/Mermaid rendering (`https://stencil.so`).
+- **Trade-offs:** Designed for technical CLI users rather than non-technical chat workflows.
+- **Pricing:** Commercial CLI by Stencil Labs (`https://stencil.so`).
+- **ToolHunt target:** `mac` / `Development` (alternative to `Claude Code`, `Codex CLI`).
+
+---
+
+### 7. Rex (`rex`, best for multiplexing coding agents with native WebKit panes)
+
+![Rex](./screenshots/rex.png)
+
+**Verdict:** Superlogical's terminal multiplexer for coding agents, programmable from the `rex` CLI and supported by an open Rust/Rune ecosystem (`shuv1337/rex-rune`, `acoyfellow/rexweb`, `vanducng/rexboard`).
+
+- **Best for:** Developers running multiple terminal agents who need programmatic pane splits, live terminal output inspection, and side-by-side WebKit previews.
+- **Strengths:** CLI-driven session and pane layout (`rex whoami --json`), native Linux client in Rust on Rune (`293` stars), and `rexboard` attention tracking for idle agents.
+- **Trade-offs:** Ecosystem tools are split across several companion repositories.
+- **Pricing:** Free CLI and open-source MIT companion clients (https://github.com/shuv1337/rex-rune).
+- **ToolHunt target:** `mac` / `Development` (alternative to `tmux`, `Zellij`).
+
+---
+
+### 8. Herdr (`herdr`, best for programmable GPUI workspaces built around coding agents)
+
+![Herdr](./screenshots/herdr.png)
+
+**Verdict:** Rust runtime (`56.1k` stars on `herdrdev/herdr`) and GPUI desktop app (`4.3k` stars on `herdrdev/herdr-app`) that organizes coding agents into workspaces, tabs, and panes with built-in checkpoint diffs and browser previews.
+
+- **Best for:** Teams and solo builders who want their coding agents to open side-by-side GPUI browser tabs, inspect neighboring terminal panes via `HERDR_ENV=1`, and share custom window mods (`1,844` community mods).
+- **Strengths:** Recognizes active coding agents inside panes, tracks worktree notes and PR CI status, and runs across macOS, Windows, Linux, and mobile (`https://herdr.dev`).
+- **Trade-offs:** Agent CLI control commands require running inside a Herdr-managed pane (`HERDR_ENV=1`).
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/herdrdev/herdr).
+- **ToolHunt target:** `mac` / `Development` (alternative to `tmux`, `iTerm2`).
+
+---
+
+### 9. Hyperbox (`hyperbox`, best for sub-20ms local-first desktop email in Rust)
+
+![Hyperbox](./screenshots/hyperbox.png)
+
+**Verdict:** Cross-platform desktop email and calendar client written in Rust (`1.2k` stars) that delivers 17ms UI response latency with local-first IMAP/SMTP storage.
+
+- **Best for:** Developers tired of 800 MB Electron mail apps or $30/month Superhuman subscriptions who want instant offline search on macOS, Linux, and Windows.
+- **Strengths:** Native Rust core with Qt/QML rendering (`https://hyperbox.email`), full offline message indexing, and zero cloud middleman servers.
+- **Trade-offs:** Early `v0.1.x` release cycle (`v0.1.68` resolved from `https://t.co/GxqsnFOInc`); JMAP support is still maturing compared to IMAP/SMTP.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/daedlock/hyperbox).
+- **ToolHunt target:** `mac` / `Productivity` (alternative to `Superhuman`, `Thunderbird`).
+
+---
+
+### 10. Pine (`pine`, best for event-driven background agents that wake without a prompt)
+
+![Pine](./screenshots/pine.png)
+
+**Verdict:** Poimandres' reactive local daemon (`874` stars) that runs persistent coding and automation agents triggered by 21+ event sources even after you close the app window.
+
+- **Best for:** Developers who want agents to wake automatically when a file lands in a folder, a bug arrives in Slack or Telegram, a camera uploads a clip, or an RSS feed updates.
+- **Strengths:** One-line install (`npm install -g @pmndrs/pine`), git worktree isolation, inline diffs, infinite HTML design canvas beside chat, and `/undo` support (`https://pine.pmnd.re`).
+- **Trade-offs:** Background event listeners require keeping the local `pine` daemon process active.
+- **Pricing:** Free and open source (`MIT`, https://github.com/pmndre/pine).
+- **ToolHunt target:** `mac` / `AI` (alternative to prompt-only coding CLIs).
+
+---
+
+### 11. Leaf (`leaf`, best for reading PDFs, Markdown, and PR diffs in the terminal)
+
+![Leaf](./screenshots/leaf.png)
+
+**Verdict:** Rust terminal reader (`1.1k` stars) that renders PDFs, Markdown, Office documents, web articles, and pull-request diffs inside the terminal while letting you annotate coding-agent plans.
+
+- **Best for:** Terminal-first developers who want one command (`leaf`) to read docs, inspect PDFs, and mark up agent implementation plans without switching to a browser.
+- **Strengths:** Single-line shell installer (`curl -fsSL https://leaf.dipxsy.app | sh`), supports `standard`, `reader`, and `custom` profiles, and jumps directly to Markdown headings.
+- **Trade-offs:** Full inline PDF graphics work best in terminals supporting modern image protocols (Ghostty, Kitty, WezTerm, Tern).
+- **Pricing:** Free and open source (`MIT`, https://github.com/DeepanshuMishraa/leaf).
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `glow`, `less`, `macOS Preview`).
+
+---
+
+### 12. RustyFiles (`rustyfiles`, best for replacing macOS Finder and Windows Explorer with Rust + GPUI)
+
+![RustyFiles](./screenshots/rustyfiles.png)
+
+**Verdict:** GPU-accelerated file manager written in Rust and GPUI (`17.3k` stars) for macOS and Windows that opens 100,000-file directories in under 0.2 seconds without blocking the UI thread.
+
+- **Best for:** Power users frustrated by macOS Finder hangs on large repositories, network shares, or nested ZIP/7z/RAR archives.
+- **Strengths:** Runs all disk I/O, icon lookups, and thumbnail generation off the UI thread; includes dual panes, tabs, DirectLook previews, bulk rename, git status badges, and archive browsing as folders (`https://rustyfiles.com`).
+- **Trade-offs:** macOS build (`rustyfiles-mac.dmg`) is currently in signed/notarized beta; Linux port is still in progress.
+- **Pricing:** Free and open source (`MIT`, https://github.com/gelenmedya/rustyfiles).
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `macOS Finder`, `ForkLift`).
+
+---
+
+## Which new tools did we discover on X, Reddit, and GitHub on 2026-12-21?
+
+Fifteen new tools passed our filters during the 2026-12-21 discovery run (`12` for `mac` and `3` for `sh`), led by [OpenLogi](https://openlogi.org) (`27.4k` stars), [CC Switch](https://ccswitch.io) (`162.9k` stars), and [Rune BetterUI](https://github.com/anak1n-twelf/rune-betterui) from Dragos's X bookmarks.
+
+### 1. Rune BetterUI (`rune-betterui`, best for rendering interactive native cards in OpenCode Rune)
+
+![Rune BetterUI](./screenshots/rune-betterui.png)
+
+**Verdict:** Rust extension for OpenCode Rune desktop (found in Dragos's X bookmarks via `@Anak1n_I`, `35` stars) that turns model tool calls into native interactive charts, sortable tables, timelines, and forms.
+
+- **Best for:** OpenCode Rune desktop users who want structured visual cards rendered directly below agent messages instead of raw ASCII tables.
+- **Strengths:** Native Rust/Rune card components (`chart`, `table`, `datatable`, `timeline`, `choice`, `form`, `weather`) with clickable follow-up prompts.
+- **Trade-offs:** Requires the OpenCode Rune desktop client (`anomalyco/opencode-rune` or compatible fork).
+- **Pricing:** Free and open source (`MIT`, https://github.com/anak1n-twelf/rune-betterui).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to plain Markdown agent output).
+
+---
+
+### 2. rdisk (`rdisk`, best for reversible macOS disk cleanup by humans or AI agents)
+
+![rdisk](./screenshots/rdisk.png)
+
+**Verdict:** Open-source Rust CLI for macOS (found on X home feed via `@MrBye32`) that deep-scans a 1 TB drive in 59 seconds (or runs a quick scan in 3 seconds), stages safe cleanup plans to Trash, and restores everything via `rdisk undo`.
+
+- **Best for:** Mac developers whose SSDs fill up with Cargo/Node build artifacts, package caches, logs, and old coding-agent session transcripts.
+- **Strengths:** Four-command workflow (`rdisk scan`, `rdisk plan`, `rdisk clean`, `rdisk undo`), read-only inspection by default, and structured CLI output designed for AI coding agents (`https://rdisk.1bye.dev`).
+- **Trade-offs:** macOS-only CLI with no standalone GUI window.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/1bye/rdisk).
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, alternative to `CleanMyMac`, `DaisyDisk`).
+
+---
+
+### 3. OpenLogi (`openlogi`, best for replacing Logitech Options+ with a native Rust + GPUI app)
+
+![OpenLogi](./screenshots/openlogi.png)
+
+**Verdict:** Native, local-first Rust and GPUI desktop app (`27.4k` stars) that configures Logitech mice and keyboards directly over the HID++ protocol without accounts, background bloat, or telemetry.
+
+- **Best for:** macOS and Windows developers using MX Master or MX Anywhere mice who refuse to run Logitech's 600 MB Options+ background updater and cloud login daemon.
+- **Strengths:** Direct USB/Bolt/Bluetooth HID++ device communication, per-button remapping, DPI curves, and SmartShift ratchet thresholds (`https://openlogi.org`).
+- **Trade-offs:** Supports HID++ 2.0+ Logitech devices only; older HID++ 1.0 receivers have limited feature coverage.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/AprilNEA/OpenLogi).
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, alternative to `Logitech Options+`).
+
+---
+
+### 4. Anarlog (`anarlog`, best for private meeting notes in native Rust + GPUI + SQLite)
+
+![Anarlog](./screenshots/anarlog.png)
+
+**Verdict:** Open-source, local-first AI meeting notepad (`12.1k` stars) built in native Rust and GPUI that records system audio without meeting bots and stores every note in local SQLite.
+
+- **Best for:** Engineers and founders who want Granola-style meeting summaries on macOS using their own API keys (BYOK) or local models with zero cloud storage.
+- **Strengths:** Native GPUI responsiveness, direct system-audio capture without joining Zoom/Meet as a bot participant, local SQLite database, and BYOK model configuration (`https://anarlog.so`).
+- **Trade-offs:** Requires supplying your own STT/LLM API key or local model endpoint.
+- **Pricing:** Free and open source (`MIT`, https://github.com/fastrepl/anarlog).
+- **ToolHunt target:** `mac` / `AI` (`Free`, alternative to `Granola`, `Otter.ai`).
+
+---
+
+### 5. Gentle Shell Desktop (`gentle-shell`, best for tiling AI coding agents with Git and a browser in GPUI)
+
+![Gentle Shell Desktop](./screenshots/gentle-shell.png)
+
+**Verdict:** Cross-platform desktop workspace built in Rust and GPUI (`780` stars) that combines tiling terminal panes, Git diff review, generative UI blocks, and an in-app browser in one native window.
+
+- **Best for:** Developers steering multiple CLI coding agents on macOS, Windows, or Linux who want tiling terminal panes and an embedded browser without Electron memory overhead.
+- **Strengths:** GPU-rendered GPUI tiling layout, integrated Git staging and diff viewer, and native generative UI panels (`https://gentlemanprogramming.com/gentle-shell-desktop/`).
+- **Trade-offs:** Newer project (`780` stars) with fewer community extensions than Herdr or Zed.
+- **Pricing:** Free and open source (`MIT`, https://github.com/Gentleman-Programming/gentle-shell-gpui).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `Cursor`, Electron agent workspaces).
+
+---
+
+### 6. StableBar (`stablebar`, best for customizing the macOS menu bar without shell scripts)
+
+![StableBar](./screenshots/stablebar.png)
+
+**Verdict:** Open-source native Swift menu bar replacement for macOS (`#1` top post on `r/macapps` with `568` points, `1.4k` GitHub stars) that provides SketchyBar-style widgets and themes through a guided GUI.
+
+- **Best for:** Mac users who want a themed, widget-rich menu bar (media controls, calendar, CPU/memory stats, volume, OLED auto-hide) without writing Lua or shell scripts.
+- **Strengths:** Native Swift performance, built-in auto-hide in `v0.23.0+` for OLED monitors, and drag-and-drop widget layout (`https://stablebar.app`).
+- **Trade-offs:** Replaces the system menu bar layout rather than only hiding icons in the stock bar like Ice.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/stablebox/StableBar).
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, alternative to `SketchyBar`, `Bartender`).
+
+---
+
+### 7. Yogurt (`yogurt`, best for open-source macOS meeting transcription plus instant voice dictation)
+
+![Yogurt](./screenshots/yogurt.png)
+
+**Verdict:** Free, open-source macOS app (`5.1k` GitHub stars, featured on `r/macapps`) that combines bot-free meeting notes (like Granola) with system-wide voice-to-text dictation in any input field (like Wispr Flow).
+
+- **Best for:** Mac users who want one open-source app for both Zoom/Meet transcription with speaker recognition and hotkey voice dictation across the OS.
+- **Strengths:** Multi-language transcription, speaker diarization, global dictation shortcut, and companion iPhone/Apple Watch TestFlight builds (`https://yogurt.so`).
+- **Trade-offs:** Running simultaneous audio-capture apps alongside Yogurt can occasionally delay automatic meeting-end detection on Google Meet.
+- **Pricing:** Free and open source (`MIT`, https://github.com/FrigadeHQ/yogurt).
+- **ToolHunt target:** `mac` / `AI` (`Free`, alternative to `Granola`, `Wispr Flow`).
+
+---
+
+### 8. Blockr (`blockr`, best for prompting before any Mac app makes an outbound network connection)
+
+![Blockr](./screenshots/blockr.png)
+
+**Verdict:** Native macOS per-app outbound firewall (`234` points on `r/macapps`) that intercepts the first outbound connection from any application, prompts for approval, and remembers the rule.
+
+- **Best for:** Privacy-conscious Mac users who want Little Snitch connection alerts without paying $59 upfront for personal machines.
+- **Strengths:** Zero-config install, clear allow/block prompt on first outbound socket connection, persistent per-app rule list, and no cloud telemetry (`https://twoplus11.com/blockr/`).
+- **Trade-offs:** Closed-source freemium utility (free for personal use, paid commercial license) compared to open-source LuLu.
+- **Pricing:** Freemium, free for personal use (`https://twoplus11.com/blockr/`).
+- **ToolHunt target:** `mac` / `Utilities` (`Freemium`, alternative to `Little Snitch`, `LuLu`).
+
+---
+
+### 9. HatchZip (`hatchzip`, best for extracting huge archives in place without double disk space)
+
+![HatchZip](./screenshots/hatchzip.png)
+
+**Verdict:** Native Rust archive extractor for macOS, Windows, and Linux (`3.9k` stars, desktop app + CLI) that extracts ZIP, 7z, RAR, tar, and split archives in place so you need free disk space only for the output files.
+
+- **Best for:** Developers unpacking 50 GB+ dataset archives, VM images, or split backups on laptops with tight SSD free space.
+- **Strengths:** Streams and truncates archive blocks during extraction to avoid the 2x storage requirement of standard extractors (`https://hatchzip.dev`).
+- **Trade-offs:** In-place extraction consumes the source archive unless you choose standard keep-source mode.
+- **Pricing:** Free and open source (`MIT`, https://github.com/xevrion/hatchzip).
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, alternative to `The Unarchiver`, `Keka`).
+
+---
+
+### 10. CC Switch (`cc-switch`, best for switching providers and MCP servers across coding CLIs)
+
+![CC Switch](./screenshots/cc-switch.png)
+
+**Verdict:** Cross-platform Rust desktop utility (`162.9k` GitHub stars) that manages API keys, model providers, MCP servers, and system prompts across Claude Code, Codex, OpenCode, and Gemini CLI from one GUI.
+
+- **Best for:** Developers who switch between Anthropic, OpenAI, OpenRouter, DeepSeek, and local endpoints across multiple coding CLIs daily.
+- **Strengths:** Lightweight Rust/Tauri binary (`https://ccswitch.io`), one-click provider profile switching, unified MCP server registry, and cross-CLI skill syncing.
+- **Trade-offs:** Website defaults to Chinese localization (`ccswitch.io`), though the desktop app supports English.
+- **Pricing:** Free and open source (`MIT`, https://github.com/farion1231/cc-switch).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to manual JSON/TOML CLI config editing).
+
+---
+
+### 11. Codewhale (`codewhale`, best for an open-source Rust coding agent with OS-level sandboxing)
+
+![Codewhale](./screenshots/codewhale.png)
+
+**Verdict:** Open-source Rust coding agent (`41.3k` stars) for terminal, web, and desktop that pairs multi-agent fleet execution with OS-level filesystem/network sandboxing and verifiable session receipts.
+
+- **Best for:** Security-conscious engineering teams that want a self-owned Rust coding agent capable of running untrusted repo tasks inside OS sandboxes.
+- **Strengths:** Native Rust binary (`https://codewhale.net`), supports any LLM provider, includes MCP and plugin hooks, and emits signed session receipts for auditability.
+- **Trade-offs:** Smaller third-party skill marketplace than Claude Code.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/codewhale-hq/Codewhale).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `Claude Code`, `Cursor`).
+
+---
+
+### 12. Context Mode (`context-mode`, best for keeping bulky tool output out of coding-agent context windows)
+
+![Context Mode](./screenshots/context-mode.png)
+
+**Verdict:** Local plugin (`43.5k` stars) that intercepts large CLI and tool outputs, indexes them in a local SQLite FTS5 sandbox, and cuts agent context-window byte consumption by up to 99%.
+
+- **Best for:** Heavy users of Claude Code, Codex, OMP, OpenCode, Pi, and Gemini CLI who burn context tokens on 10,000-line test logs or build dumps.
+- **Strengths:** 100% local execution with zero telemetry, FTS5 full-text querying over spilled tool output, and drop-in support for 10 coding agents (`https://contextmode.ai/engine`).
+- **Trade-offs:** Adds an extra FTS query step when an agent needs to inspect a specific line range from a huge log.
+- **Pricing:** Free and open source (`MIT`, https://github.com/mksglu/context-mode).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to raw tool output in context).
+
+---
+
+### 13. TailRemote (`tailremote`, best for 0.5 MB browser remote desktop over Tailscale and LAN)
+
+![TailRemote](./screenshots/tailremote.png)
+
+**Verdict:** 0.5 MB native C remote-desktop host (`12.7k` stars) for macOS, Windows, and Linux that streams low-latency desktop sessions directly to any browser over Tailscale or LAN.
+
+- **Best for:** Homelabbers and developers who already run Tailscale and want instant browser access to remote Mac/Linux desktops without running central relay servers.
+- **Strengths:** Tiny `0.5 MB` native host binary (`https://tailremote.com`), hardware-accelerated frame capture, zero external signaling servers required over Tailscale/LAN.
+- **Trade-offs:** Relies on your existing Tailscale tailnet or local network routing rather than providing a public relay for arbitrary NAT traversal.
+- **Pricing:** Free and open source (`MIT`, https://github.com/LewisOrton/tailremote).
+- **ToolHunt target:** `sh` / `Server Management` (alternative to `Parsec`, `RustDesk`, `VNC`).
+
+---
+
+### 14. Holm (`holm`, best for a family and team startpage with Spotlight deep search across self-hosted apps)
+
+![Holm](./screenshots/holm.png)
+
+**Verdict:** Self-hosted startpage (`890` stars, `126` points on `r/selfhosted`) built for non-admin family and team members, featuring SSO group filtering and a `Ctrl+K` search bar that queries inside Immich, Jellyfin, Plex, and Paperless-ngx.
+
+- **Best for:** Self-hosters who want one dashboard URL for family members where `Ctrl+K` finds photos in Immich, movies in Jellyfin/Plex, and PDFs in Paperless without opening 10 tabs.
+- **Strengths:** SSO group permissions (hides admin-only apps automatically), code-based Plex/Jellyfin pairing, and zero-login guest mode (`config.minimal.yml`).
+- **Trade-offs:** Deep search integrations are focused on media and document apps rather than Prometheus/Grafana server metrics.
+- **Pricing:** Free and open source (`MIT`, https://github.com/man15h/holm).
+- **ToolHunt target:** `sh` / `Productivity` (alternative to `Homepage`, `Homarr`).
+
+---
+
+### 15. Vibemon (`vibemon`, best for self-hosting E2B-compatible microVM agent sandboxes on KVM and HVF)
+
+![Vibemon](./screenshots/vibemon.png)
+
+**Verdict:** Stencil Labs' self-hosted microVM sandbox server (`157` stars) that runs unmodified E2B SDK and CLI workloads on Linux KVM and macOS Apple Hypervisor Framework (`HVF`).
+
+- **Best for:** AI engineers running code-execution agents who want E2B's exact Python/JS SDK API on their own Linux servers or Apple Silicon Macs without per-second cloud sandbox bills.
+- **Strengths:** Copy-on-write disk snapshots, pause-to-disk and cross-node resume, and 100% wire compatibility with the official E2B SDK and CLI (`https://stencil-hq.github.io/vibemon/`).
+- **Trade-offs:** Requires KVM access on Linux or HVF entitlement on macOS hosts.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/stencil-hq/vibemon).
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `E2B Cloud`, `Daytona`).
