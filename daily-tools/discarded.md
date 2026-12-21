@@ -1,6 +1,6 @@
 # Discarded tools log (`daily-tools/discarded.md`)
 
-Nine tools evaluated on 2026-12-21 (`pamba`, `argus`, `arke`, `winrust`, `edgewarn-core`, `foldicon`, `faux-pause`, `dsh-our-free-model`, and `bytebot`) failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Future discovery runs skip every slug and repository listed here automatically.
+Fourteen tools evaluated on 2026-12-21 (`pamba`, `argus`, `arke`, `winrust`, `edgewarn-core`, `foldicon`, `faux-pause`, `dsh-our-free-model`, `bytebot`, `orbit`, `nekodrop`, `tenken`, `limen`, and `notesy`) failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Nine came from the morning run. Five came from the afternoon run. Future discovery runs skip every slug and repository listed here automatically.
 
 ---
 
@@ -22,7 +22,7 @@ We reject tools that target Windows exclusively, lock core usage behind closed S
 
 ## Which tools were discarded during the 2026-12-21 discovery run?
 
-Nine candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status.
+Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run.
 
 | Slug | Name | Source | URL / Repo | Reason code | Detailed mechanism and rejection note |
 | --- | --- | --- | --- | --- | --- |
@@ -35,3 +35,8 @@ Nine candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after che
 | `faux-pause` | **Faux Pause** | Reddit (`r/macapps`) | https://old.reddit.com/r/macapps/comments/1yljt3q/ | `low-signal` | Paid single-purpose webcam freeze app for video calls; lacks developer or power-user depth. |
 | `dsh-our-free-model` | **dsh-our-free-model** | GitHub (`topic:self-hosted`) | https://github.com/Ebony-Vinyl/dsh-our-free-model | `security-risk` | Grey-market router (`100.5k` botted stars) that hijacks local client login cookies across 170+ model providers. |
 | `bytebot` | **Bytebot** | `tool-list.md` audit | https://github.com/bytebot-ai/bytebot | `archived` | Containerized Linux desktop agent repository is archived upstream and no longer receives security or maintenance commits. |
+| `orbit` | **Orbit** | X Search (`@geekbb`) | https://github.com/Yasine8710/orbit | `windows-only` | Rust AI helper that sits at your cursor on Windows over WebView2. No macOS or Linux build exists. |
+| `nekodrop` | **Nekodrop** | GitHub (`topic:gpui`) | https://github.com/zheznanohana/nekodrop | `windows-only` | Receives AirDrop files on a Windows laptop through its Wi-Fi card. The host OS is Windows, so ToolHunt macOS and Linux readers cannot run it. |
+| `tenken` | **PeakOSS Tenken** | X Home (`@peaklabs_dev`) | https://github.com/peakoss/tenken | `niche-mismatch` | Go security and architecture linter built for Laravel shops, with plain Go support still coming. The audience sits outside ToolHunt developer, macOS, and homelab niches. |
+| `limen` | **Limen** | X Search (`@_overment`) | https://github.com/overment/limen | `low-signal` | Personal setup repo where an agent manages GitHub and Linear and triggers pi agents. A config dump for one workstation, not a distributable tool. |
+| `notesy` | **Notesy** | Reddit (`r/macapps`) | https://old.reddit.com/r/macapps/top/?sort=top&t=week | `low-signal` | Yet another notes app post at 95 points. The thread gives no repo, homepage, or mechanism to evaluate. |

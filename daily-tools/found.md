@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 27 pictured tools (`12` reference benchmarks and `15` discoveries from 2026-12-21). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 35 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, and `8` from the afternoon run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -387,3 +387,119 @@ Fifteen new tools passed our filters during the 2026-12-21 discovery run (`12` f
 - **Trade-offs:** Requires KVM access on Linux or HVF entitlement on macOS hosts.
 - **Pricing:** Free and open source (`Apache-2.0`, https://github.com/stencil-hq/vibemon).
 - **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `E2B Cloud`, `Daytona`).
+
+---
+
+## Which new tools did the afternoon run on 2026-12-21 publish and queue?
+
+The afternoon pass published [Pebrel](https://pebrel.com), [Coucou](https://louis-cfm.github.io/coucou/), and [Zeron](https://zeron.sh) to `mac` / `Development` the same day. It queued five more tools for a later run and discarded five candidates. Screenshots for all eight pictured tools sit in `daily-tools/screenshots/`.
+
+### 1. Pebrel (`pebrel`, best for tracking three agent CLIs in one GPU terminal)
+
+![Pebrel](./screenshots/pebrel.png)
+
+**Verdict:** Rust and GPUI terminal (`4.1k` GitHub stars, `GPL-3.0`) for macOS, Windows, and Linux that renders split panes on the GPU and reads Claude Code, OpenCode, and Codex state from hook events.
+
+- **Best for:** Developers who keep three agent CLIs, two SSH hosts, and a Git diff open in three separate apps.
+- **Strengths:** Hook-driven progress and attention signals per pane (`nb`-style state without scraping text), built-in SSH config aliases with jump hosts, SFTP transfers, Git and SVN status, and a completion engine with zero plugins.
+- **Trade-offs:** Ad-hoc signed preview builds need **Open Anyway** in macOS System Settings on first launch. The Android companion is a preview build.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/Kuddev/pebrel).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `iTerm2`, published 2026-12-21).
+
+---
+
+### 2. Coucou (`coucou`, best for approving agent prompts from the macOS notch)
+
+![Coucou](./screenshots/coucou.png)
+
+**Verdict:** Native Swift app for macOS 15+ (`7.7k` GitHub stars, `MIT`) that lives in the notch as a borderless `NSPanel`, shows live Claude Code edits with `+N -M` counts, and takes permission approvals from the notch or the iPhone Lock Screen.
+
+- **Best for:** Claude Code and Codex users who alt-tab all day to answer permission prompts and check which file an agent just edited.
+- **Strengths:** `nb-hook` script forwards hook events over a Unix socket and waits for your click. Dictation runs offline with Parakeet. Call recording returns a transcript with no meeting bot in the room.
+- **Trade-offs:** Needs macOS 15 or newer. Macs without a notch get a top-of-screen window. Agents without hooks only report status through pollers.
+- **Pricing:** Free and open source (`MIT`, https://github.com/Louis-CFM/coucou). Coucou Cloud costs `$9/month` for hosted sync.
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-21).
+
+---
+
+### 3. Zeron (`zeron`, best for one local control plane over every coding agent)
+
+![Zeron](./screenshots/zeron.png)
+
+**Verdict:** Native Rust control plane (`4.0k` GitHub stars, `MIT`) built on zgx with a hot-reloading Luau UI that drives Claude Code, Codex, Cursor, OpenCode, and Devin sessions from one desktop window.
+
+- **Best for:** Developers running agents on a Mac and a Linux box who want both machines under one workspace list.
+- **Strengths:** Sessions stay on device with no account required. The Linux headless daemon (`zeron daemon start|stop|status`) survives reboots and keeps agents running after the laptop closes. Workspaces group by project and Git identity.
+- **Trade-offs:** The headless daemon is Linux only. Multi-device sync needs `zeron login` and shares workspace files between signed-in devices.
+- **Pricing:** Free and open source (`MIT`, https://github.com/zeronsh/zeron).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `T3 Code`, `Orca`, published 2026-12-21).
+
+---
+
+### 4. Grok Build (`grok-build`, best for SpaceXAI's Rust agent TUI in editors and CI)
+
+![Grok Build](./screenshots/grok-build.png)
+
+**Verdict:** SpaceXAI coding agent harness in Rust (`28.3k` GitHub stars, `Apache-2.0`) that runs as a fullscreen mouse-driven TUI, embeds in editors over the Agent Client Protocol, and runs headless for scripts and CI.
+
+- **Best for:** Grok subscribers who want one `grok` binary for interactive sessions, editor panels, and CI steps.
+- **Strengths:** Fullscreen TUI with long-running task support, shell execution, and web search. Install takes one `curl -fsSL https://x.ai/cli/install.sh | bash` on macOS and Linux.
+- **Trade-offs:** Runs Grok models on a SpaceXAI subscription. The repo syncs periodically from the SpaceXAI monorepo and last pushed on 2026-09-29.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/xai-org/grok-build). Model access needs a Grok plan.
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-21).
+
+---
+
+### 5. Quiet (`quiet-md`, best for plain-file notes that humans and agents edit together)
+
+![Quiet](./screenshots/quiet-md.png)
+
+**Verdict:** Local notes app in Rust and GPUI (`4.4k` GitHub stars, `MIT`) for macOS, Windows, and Linux that stores every note as a plain file and gives agents the `quiet` command to read and write the same folders.
+
+- **Best for:** Writers and agent users who want markdown files on disk, a `Cmd+/` shortcut map, and version history without a database export step.
+- **Strengths:** Snapshots keep 20 versions by default and up to 30. Sync runs free through your own Cloudflare account. The macOS quick note opens on a global shortcut over any app.
+- **Trade-offs:** Linux builds are experimental. Sync by account replaced end-to-end encryption in `0.2.14`.
+- **Pricing:** Free and open source (`MIT`, https://github.com/s1dashu/quiet-md).
+- **ToolHunt target:** `mac` / `Productivity` (queued 2026-12-21).
+
+---
+
+### 6. Athas (`athas`, best for a GPUI editor that runs agents in Docker, SSH, or cloud sandboxes)
+
+![Athas](./screenshots/athas.png)
+
+**Verdict:** Code editor in Rust and GPUI (`3.4k` GitHub stars, `AGPL-3.0`) for macOS, Windows, and Linux that connects Codex and Claude Code, runs commands locally or in Docker and SSH, and reviews agent diffs beside the code.
+
+- **Best for:** Teams who want one editor window for local work, a Docker sandbox, and an E2B or Daytona remote box.
+- **Strengths:** Language servers, Vim bindings, and database viewers come built in. Athas Agent takes your own API key or a local model. No Athas account is needed for local work.
+- **Trade-offs:** `AGPL-3.0` copyleft limits closed-source embedding. Cloud sandboxes from E2B, Daytona, or Boat bill through those providers.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/athasdev/athas).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-21).
+
+---
+
+### 7. Kiri (`kiri`, best for replacing Docker Desktop with a small Rust container runtime)
+
+![Kiri](./screenshots/kiri.png)
+
+**Verdict:** Container runtime in Rust (`18.6k` GitHub stars, `Apache-2.0`) for macOS, Windows, and Linux that runs your images through the `docker` CLI, Compose, and buildx you already use, without the Docker Desktop idle weight.
+
+- **Best for:** Mac developers whose Docker Desktop eats RAM at idle and who want containers grouped by Compose project with state, ports, and size in one window.
+- **Strengths:** The app window shows a Linux VM panel with CPU and memory meters, `.kiri.local` domains per container, and free public links to share a running container.
+- **Trade-offs:** Screenshot build `0.1.13-dev.31` marks this as a pre-1.0 runtime. The Kubernetes panel sits off by default.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/libracoder/kiri).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-21).
+
+---
+
+### 8. Terminal Browser (`terminal-browser`, best for a real browser pane beside your coding agent)
+
+![Terminal Browser](./screenshots/terminal-browser.png)
+
+**Verdict:** Browser in Rust (`5.5k` GitHub stars, `MIT`) that renders web pages inside your terminal, opens in a split pane next to Claude Code, and takes commands from an agent-browser compatible CLI.
+
+- **Best for:** Agent workflows where Claude Code builds an HTML plan or checkout page and you want it on screen in the same tab.
+- **Strengths:** `terminal-browser open --split right <url>` puts the page beside the agent. `terminal-browser action` gives the agent a CLI to drive the open page. Network requests can run over SSH with `--ssh <user@host>`.
+- **Trade-offs:** Full page rendering needs a terminal with kitty graphics support. On Windows it runs inside WSL only.
+- **Pricing:** Free and open source (`MIT`, https://github.com/zenbu-labs/terminal-browser).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-21).
