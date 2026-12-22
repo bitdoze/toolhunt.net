@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 35 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, and `8` from the afternoon run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 44 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, and `9` from the 2026-12-22 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -503,3 +503,133 @@ The afternoon pass published [Pebrel](https://pebrel.com), [Coucou](https://loui
 - **Trade-offs:** Full page rendering needs a terminal with kitty graphics support. On Windows it runs inside WSL only.
 - **Pricing:** Free and open source (`MIT`, https://github.com/zenbu-labs/terminal-browser).
 - **ToolHunt target:** `mac` / `Development` (queued 2026-12-21).
+
+---
+
+## Which tools did the 2026-12-22 run publish and queue?
+
+The 2026-12-22 pass published [Sheprd](https://sheprd.org), [Sheet](https://sheet.dipxsy.app), and [Zoes](https://zoes.dev) to ToolHunt the same day. It queued six more tools for a later run and discarded three candidates. Screenshots for all nine pictured tools sit in `daily-tools/screenshots/`.
+
+### 1. Sheprd (`sheprd`, best for a native window over Herdr sessions)
+
+![Sheprd](./screenshots/sheprd.png)
+
+**Verdict:** Native Rust and GPUI client for Herdr (`2.5k` GitHub stars, `Apache-2.0`) on macOS, Windows, and Linux that gives each agent its own Git worktree and a native chat.
+
+- **Best for:** Herdr users who run Claude Code and Codex across local and remote hosts and want worktree summaries, checkpoints, and diff review without terminal panes.
+- **Strengths:** Bundles `herdr-core` for local terminals, attaches existing Herdr 1 sessions or a tmux backend, and batches line notes from Review Changes into one agent message (`sheprd open .`, `sheprd --demo --preset warrior`).
+- **Trade-offs:** Built around Herdr sessions. Android stays in closed beta, and the project is young at 2.5k stars.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/sheprd-labs/sheprd).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-22).
+
+---
+
+### 2. Sheet (`sheet`, best for agent-editable design files on Rune)
+
+![Sheet](./screenshots/sheet.png)
+
+**Verdict:** Local-first design app in Rust on Rune (`365` stars, `MIT`) for macOS, Windows, and Linux that stores real CSS designs in SQLite and exposes a loopback MCP server for coding agents.
+
+- **Best for:** Interface designers who want Claude Code or Codex editing the same canvas with typed, undoable transactions instead of screenshots and prompts.
+- **Strengths:** CSS cascade plus Taffy layout (flexbox, grid, container queries), Figma and HTML import, 6,990 Hugeicons, and Git-backed version history as JSON and images.
+- **Trade-offs:** Designs live in SQLite until you export React or HTML. Figma URL imports need a personal access token. The project launched on 2026-12-21.
+- **Pricing:** Free and open source (`MIT`, https://github.com/DeepanshuMishraa/sheet).
+- **ToolHunt target:** `mac` / `Design` (`Free`, alternative to `Figma`, published 2026-12-22).
+
+---
+
+### 3. Zoes (`zoes`, best for parallel agents with one approval inbox)
+
+![Zoes](./screenshots/zoes.png)
+
+**Verdict:** Open-source Rust ADE (`183` stars, `MIT`) that runs Claude Code, Codex, Cursor CLI, and OpenCode in parallel Git worktrees from one desktop workspace.
+
+- **Best for:** Developers who run two or more agent CLIs on one repo and lose track of approvals, worktrees, and diffs across separate terminal windows.
+- **Strengths:** Board queue with a concurrency cap, delegation from one chat (Claude Code hands tests to Codex), per-turn rewind with files, and SSH hosts for Mac, Linux, and Windows boxes.
+- **Trade-offs:** Linux and Windows builds are unsigned. The iPhone companion is a TestFlight beta over Tailscale. You install and sign in to each agent CLI yourself.
+- **Pricing:** Free and open source (`MIT`, https://github.com/usezoes/zoes).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-22).
+
+---
+
+### 4. DeskDive (`deskdive`, best for local computer-use agents under 6ms capture)
+
+![DeskDive](./screenshots/deskdive.png)
+
+**Verdict:** Open-source Rust desktop agent (`5.1k` stars, `Apache-2.0`, created 2026-12-15) that captures the screen in under `6 ms`, loops at `20 actions/s`, and drives Linux, Windows, and macOS from any model.
+
+- **Best for:** Teams who want an OpenAI Skydive alternative on their own machines with DeepSeek, Gemini Live, Ollama, or a local model plus a stdio MCP server.
+- **Strengths:** One `10` to `14 MB` binary, instant physical takeover, and a local confirmation step before the agent acts.
+- **Trade-offs:** The repo is one week old at `v0.4`. Benchmark numbers come from the project page.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/lymvista/DeskDive).
+- **ToolHunt target:** `mac` / `AI` (queued 2026-12-22).
+
+---
+
+### 5. Terminal Mac (`terminal-mac`, best for giving an agent its own macOS desktop)
+
+![Terminal Mac](./screenshots/terminal-mac.png)
+
+**Verdict:** Swift app (`3.2k` stars, `MIT`) that boots a real macOS guest through Apple Virtualization and streams it into your terminal for computer-use agents.
+
+- **Best for:** Agent workflows where Claude Code or Codex needs a disposable Mac to click through, install profiles on, and screenshot without touching your loaded desktop.
+- **Strengths:** A bundled helper inside the guest captures and drives the desktop. MCP, CLI, and skill surfaces come built in.
+- **Trade-offs:** Early release candidate for Apple silicon. The last push landed on 2026-12-05.
+- **Pricing:** Free and open source (`MIT`, https://github.com/govijr/terminal-mac).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-22).
+
+---
+
+### 6. RSCode (`rscode`, best for keeping VS Code habits on a native Rust editor)
+
+![RSCode](./screenshots/rscode.png)
+
+**Verdict:** VS Code rebuilt in Rust and GPUI (`14.6k` stars, `Apache-2.0`) for macOS, Linux, and Windows that keeps your VS Code settings, keyboard shortcuts, and extensions.
+
+- **Best for:** VS Code users who want native startup speed and GPU rendering without giving up their keybindings, settings files, or extension set.
+- **Strengths:** The port covers `659` of `683` items from VS Code `1.151.0` by the project count, with a Dark Modern theme and self-hosted editing in the hero shot.
+- **Trade-offs:** Port coverage is incomplete. A 1.35 GB repository makes source audits slow.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/rokartur/rscode).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-22).
+
+---
+
+### 7. Skyfall (`skyfall`, best for a local Mac computer-use agent with no cloud loop)
+
+![Skyfall](./screenshots/skyfall.png)
+
+**Verdict:** Local-first macOS computer-use agent (`120` stars, `MIT`) powered by Gemma and Apple Core AI that reads the screen, plans on device, and asks before it acts.
+
+- **Best for:** Mac users who want a Skydive-style agent that runs on Apple silicon with nothing leaving the machine.
+- **Strengths:** The X launch post claims an `82 ms` control loop on the Neural Engine. The panel shows plan steps, an undo action, and a stop button before anything executes.
+- **Trade-offs:** Alpha build for Apple silicon and macOS 27 or newer. Setup downloads a `3.2 GB` model.
+- **Pricing:** Free and open source (`MIT`, https://github.com/PycKamil/skyfall).
+- **ToolHunt target:** `mac` / `AI` (queued 2026-12-22).
+
+---
+
+### 8. jdix (`jdix`, best for running Nix flakes with no Nix install)
+
+![jdix](./screenshots/jdix.png)
+
+**Verdict:** Clean-room reimplementation of Nix in Rust (`148` stars, `MIT`) with its own evaluator, store, relocator, and sandboxed builder. No daemon, no root, and no `/nix` directory.
+
+- **Best for:** Developers who want `mise x --flake` (mise `2026.12.15` or newer) to run Nix flakes on a Mac or Linux box with no Nix installed.
+- **Strengths:** Standalone CLI plus `jdix-*` Rust crates that also power the mise package engine. Prebuilt binaries cover Linux x86_64 and aarch64 and Apple Silicon macOS.
+- **Trade-offs:** The repo is six days old at `148` stars. It is a CLI engine, so the screenshot is the GitHub OpenGraph card.
+- **Pricing:** Free and open source (`MIT`, https://github.com/jdx/jdix).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-22).
+
+---
+
+### 9. bb (`bb`, best for an IDE that rewrites itself mid-session)
+
+![bb](./screenshots/bb.png)
+
+**Verdict:** Agentic IDE that builds itself (`7.0k` stars, `MIT`) with desktop app, web app, CLI, and HTTP API surfaces over the same live threads.
+
+- **Best for:** Builders who want one workspace where agents customize the IDE itself, fork work from any message, and hand threads between models.
+- **Strengths:** The desktop app covers macOS on Apple silicon. `npx bb-app@latest` runs the web app on `localhost:38886` anywhere. Work runs in threads you can steer or hand off.
+- **Trade-offs:** Linux AppImage and Windows installer builds are alpha. Intel Macs run bb through `npx` instead of the desktop app.
+- **Pricing:** Free and open source (`MIT`, https://github.com/get-bb/bb).
+- **ToolHunt target:** `mac` / `Development` (queued 2026-12-22).

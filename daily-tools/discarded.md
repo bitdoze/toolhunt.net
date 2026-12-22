@@ -1,6 +1,6 @@
 # Discarded tools log (`daily-tools/discarded.md`)
 
-Fourteen tools evaluated on 2026-12-21 (`pamba`, `argus`, `arke`, `winrust`, `edgewarn-core`, `foldicon`, `faux-pause`, `dsh-our-free-model`, `bytebot`, `orbit`, `nekodrop`, `tenken`, `limen`, and `notesy`) failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Nine came from the morning run. Five came from the afternoon run. Future discovery runs skip every slug and repository listed here automatically.
+Seventeen tools failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Fourteen came from the 2026-12-21 runs. Three came from the 2026-12-22 run (`murmur`, `jillcli`, and `huhdept-winrust`). Future discovery runs skip every slug and repository listed here automatically.
 
 ---
 
@@ -22,7 +22,7 @@ We reject tools that target Windows exclusively, lock core usage behind closed S
 
 ## Which tools were discarded during the 2026-12-21 discovery run?
 
-Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run.
+Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run. Three rows from the 2026-12-22 run close the table.
 
 | Slug | Name | Source | URL / Repo | Reason code | Detailed mechanism and rejection note |
 | --- | --- | --- | --- | --- | --- |
@@ -40,3 +40,6 @@ Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after
 | `tenken` | **PeakOSS Tenken** | X Home (`@peaklabs_dev`) | https://github.com/peakoss/tenken | `niche-mismatch` | Go security and architecture linter built for Laravel shops, with plain Go support still coming. The audience sits outside ToolHunt developer, macOS, and homelab niches. |
 | `limen` | **Limen** | X Search (`@_overment`) | https://github.com/overment/limen | `low-signal` | Personal setup repo where an agent manages GitHub and Linear and triggers pi agents. A config dump for one workstation, not a distributable tool. |
 | `notesy` | **Notesy** | Reddit (`r/macapps`) | https://old.reddit.com/r/macapps/top/?sort=top&t=week | `low-signal` | Yet another notes app post at 95 points. The thread gives no repo, homepage, or mechanism to evaluate. |
+| `murmur` | **Murmur** | X Home (`@dipxsyy`) | https://murmur.dipxsy.app | `low-signal` | Paid $5.99 lifetime animated gradient and shader maker where an agent picks wallpapers over MCP. Single-purpose micro-utility with no developer workflow. |
+| `jillcli` | **jillcli** | X Search (`@slash1sol`) | https://github.com/openai/jillcli | `low-signal` | OpenAI demo that wrote a full JavaScript engine in safe Rust (375k lines from 88 messages). Novelty build, not an installable developer tool. |
+| `huhdept-winrust` | **WinRust (HuhDept)** | X Search (`@rustaceans_rs`) | https://github.com/HuhDept/WinRust | `windows-only` | Windows shell replacement in Rust (taskbar, file manager, NTFS search) shipped as one installer exe. No macOS or Linux build; same discard class as `winrust`. |
