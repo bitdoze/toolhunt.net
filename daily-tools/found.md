@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 44 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, and `9` from the 2026-12-22 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 47 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, and `3` from the 2026-12-23 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -633,3 +633,49 @@ The 2026-12-22 pass published [Sheprd](https://sheprd.org), [Sheet](https://shee
 - **Trade-offs:** Linux AppImage and Windows installer builds are alpha. Intel Macs run bb through `npx` instead of the desktop app.
 - **Pricing:** Free and open source (`MIT`, https://github.com/get-bb/bb).
 - **ToolHunt target:** `mac` / `Development` (queued 2026-12-22).
+
+---
+
+## Which tools did the 2026-12-23 run publish?
+
+The 2026-12-23 run published three tools checked against `daily-tools/tracker.json`: a Rust headless browser from Dragos bookmarks, a Tern sidebar plugin from the same bookmarks page, and a self-hosted IP address manager from the r/selfhosted weekly top list.
+
+### 1. Obscura (`obscura`, best for agent browsing with no Chromium process)
+
+![Obscura](./screenshots/obscura.png)
+
+**Verdict:** Headless browser engine in Rust on V8 (`42.7k` GitHub stars, `Apache-2.0`) with no Chromium process, CDP on port `9222` for Puppeteer and Playwright, and a Docker image at about `57 MB` compressed.
+
+- **Best for:** Agent and scraping work that pays for a full Chrome process per page and wants one small container with a CDP endpoint.
+- **Strengths:** `obscura fetch` dumps HTML, links, assets as NDJSON, or raw bytes, plus `--eval` inside the page. Release archives bundle `obscura-worker` for parallel scrape runs across Linux, macOS, Windows, and Nix.
+- **Trade-offs:** Standard archives carry no WebGL. Stealth source builds need CMake, Clang, and libclang. Obscura Cloud stays on a waitlist.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/h4ckf0r0day/obscura).
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `Headless Chrome`, published 2026-12-23).
+
+---
+
+### 2. IPMaze (`ipmaze`, best for homelab IP records with drawn switch panels)
+
+![IPMaze](./screenshots/ipmaze.png)
+
+**Verdict:** Self-hosted IP address manager (`127` GitHub stars, `AGPL-3.0`) in one Docker container on SQLite by default, with a web UI, a REST API, and network drawings for sites, hosts, switches, WiFi, VIPs, clusters, and VPNs.
+
+- **Best for:** Homelabbers who track subnet allocations in a spreadsheet and want switch ports, hosts, and site VPNs recorded in one workspace.
+- **Strengths:** Address maps show usage, DHCP pools, and reservations with the next free address one click away. The REST API ships OpenAPI docs, static tokens, an Ansible inventory export, and an `ssh_config` generated from a label.
+- **Trade-offs:** Registration stays open by default until an operator closes it after the first account. At 127 stars the project stays young next to NetBox.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/amaze-labs/IPMaze).
+- **ToolHunt target:** `sh` / `Server Management` (alternative to `NetBox`, published 2026-12-23).
+
+---
+
+### 3. Tern Projects (`tern-projects`, best for one sidebar across six agent harnesses in Tern)
+
+![Tern Projects](./screenshots/tern-projects.png)
+
+**Verdict:** Rust sidebar plugin for Tern (`57` GitHub stars, `MIT`, v0.2.25) that indexes OMP, Claude Code, Codex, Pi, OpenCode, and Cursor chats and searches all six histories through SQLite FTS5.
+
+- **Best for:** Tern users who run several agent CLIs across local folders and remote machines and lose track of chats between tabs.
+- **Strengths:** Open chats show Working, Needs you, Done, or Failed with one-click focus. Hybrid projects mix local folders with SSH and Tailscale hosts. PR chips from `gh` ride along on chats and projects.
+- **Trade-offs:** The plugin needs Tern itself. At v0.2.25 the project stays young, and the in-app installer pauses while permanent chat deletion stays active.
+- **Pricing:** Free and open source (`MIT`, https://github.com/thegeneralist01/tern-projects).
+- **ToolHunt target:** `mac` / `Development` (published 2026-12-23).

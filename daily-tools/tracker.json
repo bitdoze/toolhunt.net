@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "stats": {
-    "totalTracked": 178,
-    "published": 123,
+    "totalTracked": 183,
+    "published": 126,
     "reference": 12,
     "found": 26,
-    "discarded": 17
+    "discarded": 19
   },
   "items": {
     "activepieces": {
@@ -2489,6 +2489,76 @@
       "source": "X search (@rustaceans_rs)",
       "notes": "Windows shell replacement in Rust (taskbar, file manager, NTFS search); one installer exe, no macOS or Linux build; same discard class as winrust",
       "reason": "windows-only"
+    },
+    "obscura": {
+      "slug": "obscura",
+      "name": "Obscura",
+      "title": "Obscura",
+      "status": "published",
+      "collection": "sh",
+      "category": "AI Infrastructure",
+      "url": "https://obscura.sh",
+      "repo": "https://github.com/h4ckf0r0day/obscura",
+      "date": "2026-12-23",
+      "source": "X bookmarks (@oliviscusAI)",
+      "screenshot": "daily-tools/screenshots/obscura.png",
+      "notes": "Rust headless browser engine on V8 with no Chromium process (42.7k stars, Apache-2.0); CDP on port 9222 for Puppeteer and Playwright, 57 MB Docker image; published 2026-12-23"
+    },
+    "ipmaze": {
+      "slug": "ipmaze",
+      "name": "IPMaze",
+      "title": "IPMaze",
+      "status": "published",
+      "collection": "sh",
+      "category": "Server Management",
+      "url": "https://ipmaze.net",
+      "repo": "https://github.com/amaze-labs/IPMaze",
+      "date": "2026-12-23",
+      "source": "Reddit r/selfhosted",
+      "screenshot": "daily-tools/screenshots/ipmaze.png",
+      "notes": "Self-hosted IP address manager for homelabs (127 stars, AGPL-3.0); one Docker container on SQLite, switch front panels, REST API with Ansible inventory export; published 2026-12-23"
+    },
+    "tern-projects": {
+      "slug": "tern-projects",
+      "name": "Tern Projects",
+      "title": "Tern Projects",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://tern-projects.thegeneralist01.com/",
+      "repo": "https://github.com/thegeneralist01/tern-projects",
+      "date": "2026-12-23",
+      "source": "X bookmarks (@thegeneralist01)",
+      "screenshot": "daily-tools/screenshots/tern-projects.png",
+      "notes": "Rust sidebar plugin for Tern (57 stars, MIT, v0.2.25); one FTS5 index across OMP, Claude Code, Codex, Pi, OpenCode, and Cursor with hybrid local and remote projects; published 2026-12-23"
+    },
+    "rexplugins": {
+      "slug": "rexplugins",
+      "name": "Rex",
+      "title": "Rex",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://rexplugins.dev/",
+      "repo": null,
+      "date": "2026-12-23",
+      "source": "X bookmarks (@b4b4r07)",
+      "notes": "Directory site listing 50+ public GitHub repos with the rex-plugin topic; a browsable index, not an installable tool with its own mechanism",
+      "reason": "low-signal"
+    },
+    "cli-kit": {
+      "slug": "cli-kit",
+      "name": "CLI Kit",
+      "title": "CLI Kit",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/benjilx/cli-kit",
+      "repo": "https://github.com/benjilx/cli-kit",
+      "date": "2026-12-23",
+      "source": "X search (@benjix)",
+      "notes": "Component library with 24 loading states and 23 spinners for Python, Node, and terminal apps; thin wrapper class with no agent or homelab workflow depth",
+      "reason": "low-signal"
     }
   }
 }

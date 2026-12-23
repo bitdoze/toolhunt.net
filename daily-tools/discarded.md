@@ -1,6 +1,6 @@
 # Discarded tools log (`daily-tools/discarded.md`)
 
-Seventeen tools failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Fourteen came from the 2026-12-21 runs. Three came from the 2026-12-22 run (`murmur`, `jillcli`, and `huhdept-winrust`). Future discovery runs skip every slug and repository listed here automatically.
+Nineteen tools failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Fourteen came from the 2026-12-21 runs. Three came from the 2026-12-22 run (`murmur`, `jillcli`, and `huhdept-winrust`). Two came from the 2026-12-23 run (`rexplugins` and `cli-kit`). Future discovery runs skip every slug and repository listed here automatically.
 
 ---
 
@@ -22,7 +22,7 @@ We reject tools that target Windows exclusively, lock core usage behind closed S
 
 ## Which tools were discarded during the 2026-12-21 discovery run?
 
-Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run. Three rows from the 2026-12-22 run close the table.
+Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run. Three rows from the 2026-12-22 run follow, and two rows from the 2026-12-23 run close the table.
 
 | Slug | Name | Source | URL / Repo | Reason code | Detailed mechanism and rejection note |
 | --- | --- | --- | --- | --- | --- |
@@ -43,3 +43,5 @@ Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after
 | `murmur` | **Murmur** | X Home (`@dipxsyy`) | https://murmur.dipxsy.app | `low-signal` | Paid $5.99 lifetime animated gradient and shader maker where an agent picks wallpapers over MCP. Single-purpose micro-utility with no developer workflow. |
 | `jillcli` | **jillcli** | X Search (`@slash1sol`) | https://github.com/openai/jillcli | `low-signal` | OpenAI demo that wrote a full JavaScript engine in safe Rust (375k lines from 88 messages). Novelty build, not an installable developer tool. |
 | `huhdept-winrust` | **WinRust (HuhDept)** | X Search (`@rustaceans_rs`) | https://github.com/HuhDept/WinRust | `windows-only` | Windows shell replacement in Rust (taskbar, file manager, NTFS search) shipped as one installer exe. No macOS or Linux build; same discard class as `winrust`. |
+| `rexplugins` | **Rex Plugins Directory** | X Bookmarks (`@b4b4r07`) | https://rexplugins.dev/ | `low-signal` | Directory site listing 50+ public GitHub repos carrying the `rex-plugin` topic. A browsable index of third-party plugins, with no installable binary or mechanism of its own. |
+| `cli-kit` | **CLI Kit** | X Search (`@benjix`) | https://github.com/benjilx/cli-kit | `low-signal` | Component library with 24 loading states and 23 spinners for Python, Node, and terminal apps. A thin wrapper class with no agent, macOS, or homelab workflow depth. |
