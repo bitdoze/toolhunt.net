@@ -1,6 +1,7 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
 [T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 47 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, and `3` from the 2026-12-23 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 53 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, and `3` from the second 2026-12-24 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -725,3 +726,49 @@ The 2026-12-24 run published three tools checked against `daily-tools/tracker.js
 - **Trade-offs:** Structured JSON, screenshots, browser actions, Agent, and Alexandria stay in Firecrawl Cloud. Install compiles Rust from crates.io and needs a C compiler. A failed local scrape falls back to Cloud by default.
 - **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/firecrawl/firecrawl).
 - **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `Firecrawl Cloud`, published 2026-12-24).
+
+---
+
+## Which tools did the second 2026-12-24 run publish?
+
+The second 2026-12-24 run published three tools checked against `daily-tools/tracker.json`: a Rust terminal network monitor from r/selfhosted, a GPUIX Git client from X Search, and a SwiftUI API client from r/macapps.
+
+### 1. RustNet (`rustnet`, best for tying live connections to processes in the terminal)
+
+![RustNet](./screenshots/rustnet.png)
+
+**Verdict:** Terminal network monitor in Rust on Ratatui (`5,926` GitHub stars, `Apache-2.0`) that matches live TCP, UDP, and QUIC connections to processes and containers, then inspects TLS, DNS, SSH, HTTP, and QUIC traffic passively.
+
+- **Best for:** Developers and homelab operators who debug stuck connections and want the process name beside the remote address without a packet capture file.
+- **Strengths:** Attribution runs on eBPF under Linux, PKTAP under macOS, and ETW under Windows. Docker, Podman, LXC, and Kubernetes flows carry container labels. Headless mode streams versioned JSON and JSONL deltas for scripts.
+- **Trade-offs:** Startup needs capture privileges, then drops them with Landlock or Seatbelt sandboxing. The screenshot uses demo traffic at mirror.demo.test.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/domcyrus/rustnet).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).
+
+---
+
+### 2. 1git (`1git`, best for worktrees across local folders and SSH hosts)
+
+![1git](./screenshots/1git.png)
+
+**Verdict:** Native Git client for macOS 13 and Apple Silicon (`138` GitHub stars, `MIT`) with a GPU-rendered interface, repository tabs, Spaces, and worktrees across local and SSH repositories.
+
+- **Best for:** Developers who keep parallel worktrees on a laptop and remote hosts and commit with file-level and line-level diff selection.
+- **Strengths:** Commit graph spans branches, tags, and multiple stashes. GitHub and GitLab accounts ride along with pull and merge requests. AI commit drafts route through OpenCode, Claude Code, Codex, ChatGPT, or any API, sending only selected changes.
+- **Trade-offs:** Beta builds stay unsigned, so Gatekeeper needs an Open Anyway click on first launch. Intel Macs cannot run it.
+- **Pricing:** Free and open source (`MIT`, https://github.com/1bye/1git).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).
+
+---
+
+### 3. Relay (`relay`, best for API work in git-synced flat files)
+
+![Relay](./screenshots/relay.png)
+
+**Verdict:** Native SwiftUI API client for macOS (`49` GitHub stars, `MIT`) that sends REST, GraphQL, SSE, and WebSocket requests from flat-file workspaces with Keychain-backed secrets and a local MCP server.
+
+- **Best for:** API developers on macOS 26 who want Postman-grade requests without an account, plus an agent sidebar pointed at their own provider and key.
+- **Strengths:** Workspaces save as flat files for git sync. Secret variables stay encrypted locally with keys in the Keychain. OpenAPI 3 import joins Postman and Bruno OpenCollection exchange in both directions.
+- **Trade-offs:** macOS 26 or later cuts older machines out. The repo opened in December 2026, so rough edges remain.
+- **Pricing:** Free and open source (`MIT`, https://github.com/Triplane/Relay).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).

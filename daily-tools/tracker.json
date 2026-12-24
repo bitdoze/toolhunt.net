@@ -4,9 +4,12 @@
   "stats": {
     "totalTracked": 183,
     "published": 126,
+    "totalTracked": 195,
+    "published": 132,
     "reference": 12,
     "found": 26,
     "discarded": 19
+    "discarded": 25
   },
   "items": {
     "activepieces": {
@@ -2629,6 +2632,104 @@
       "source": "GitHub (topic:self-hosted)",
       "notes": "One command Ollama model picker (8.5k stars, MIT); reads GPU/RAM/disk and installs a ranked model; thin consumer wrapper with no agent, macOS app, or homelab service",
       "reason": "low-signal"
+    },
+    "rustnet": {
+      "slug": "rustnet",
+      "name": "RustNet",
+      "title": "RustNet",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://github.com/domcyrus/rustnet",
+      "repo": "https://github.com/domcyrus/rustnet",
+      "date": "2026-12-24",
+      "source": "Reddit r/selfhosted",
+      "screenshot": "daily-tools/screenshots/rustnet.png",
+      "notes": "Rust Ratatui network monitor (5,926 stars, Apache-2.0); passive TCP/UDP/QUIC with process attribution via eBPF, PKTAP, ETW"
+    },
+    "1git": {
+      "slug": "1git",
+      "name": "1git",
+      "title": "1git",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://git.1bye.dev",
+      "repo": "https://github.com/1bye/1git",
+      "date": "2026-12-24",
+      "source": "X Search (@MrBye32)",
+      "screenshot": "daily-tools/screenshots/1git.png",
+      "notes": "Native GPUIX Git client for macOS (138 stars, MIT); tabs, Spaces, worktrees over SSH, AI commit drafts"
+    },
+    "relay": {
+      "slug": "relay",
+      "name": "Relay",
+      "title": "Relay",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://relayhttp.com",
+      "repo": "https://github.com/Triplane/Relay",
+      "date": "2026-12-24",
+      "source": "Reddit r/macapps",
+      "screenshot": "daily-tools/screenshots/relay.png",
+      "notes": "Native SwiftUI API client (49 stars, MIT license file); REST/GraphQL/SSE/WebSocket, flat-file git workspaces, local MCP server, Keychain secrets; needs macOS 26"
+    },
+    "conductor": {
+      "slug": "conductor",
+      "name": "Conductor",
+      "title": "Conductor",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://conductor.build",
+      "repo": null,
+      "date": "2026-12-24",
+      "source": "X Home (@charlieholtz)",
+      "notes": "Cloud agent fleets on Firecracker microVM workspaces; no public repo or free local mode",
+      "reason": "closed-saas"
+    },
+    "larecomp": {
+      "slug": "larecomp",
+      "name": "LARecomp",
+      "title": "LARecomp",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/mzzvxm/LARecomp",
+      "repo": null,
+      "date": "2026-12-24",
+      "source": "X Search (@mzzvxm)",
+      "notes": "Static recompilation of Midnight Club Los Angeles for Windows and Linux (622 stars, GPL-3.0); game port outside ToolHunt niches",
+      "reason": "niche-mismatch"
+    },
+    "rustyrar": {
+      "slug": "rustyrar",
+      "name": "RustyRAR",
+      "title": "RustyRAR",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/Sujalx77/RustyRAR",
+      "repo": null,
+      "date": "2026-12-24",
+      "source": "X Search (@ElsiomX)",
+      "notes": "Rust WinRAR alternative for Windows and Linux in the source post; no macOS build",
+      "reason": "windows-only"
+    },
+    "pectin": {
+      "slug": "pectin",
+      "name": "Pectin",
+      "title": "Pectin",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/Cosmo/pectin",
+      "repo": null,
+      "date": "2026-12-24",
+      "source": "X Search (@maccosmo)",
+      "notes": "macOS booted directly on a Raspberry Pi; platform porting project, no installable desktop tool",
+      "reason": "niche-mismatch"
     }
   }
 }
