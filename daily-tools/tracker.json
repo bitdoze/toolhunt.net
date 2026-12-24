@@ -2,13 +2,10 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-24",
   "stats": {
-    "totalTracked": 183,
-    "published": 126,
     "totalTracked": 195,
     "published": 132,
     "reference": 12,
     "found": 26,
-    "discarded": 19
     "discarded": 25
   },
   "items": {

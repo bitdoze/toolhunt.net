@@ -1,6 +1,5 @@
 # Discarded tools log (`daily-tools/discarded.md`)
 
-Nineteen tools failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Fourteen came from the 2026-12-21 runs. Three came from the 2026-12-22 run (`murmur`, `jillcli`, and `huhdept-winrust`). Two came from the 2026-12-23 run (`rexplugins` and `cli-kit`). Future discovery runs skip every slug and repository listed here automatically.
 Twenty-five tools failed our platform, license, or security filters and are locked as `"status": "discarded"` in `daily-tools/tracker.json`. Fourteen came from the 2026-12-21 runs. Three came from the 2026-12-22 run (`murmur`, `jillcli`, and `huhdept-winrust`). Two came from the 2026-12-23 run (`rexplugins` and `cli-kit`). Two came from the first 2026-12-24 run (`arego` and `all-uncensored-ai`). Four came from the second 2026-12-24 run (`conductor`, `larecomp`, `rustyrar`, and `pectin`). Future discovery runs skip every slug and repository listed here automatically.
 
 ---
