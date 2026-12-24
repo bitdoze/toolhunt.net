@@ -22,7 +22,7 @@ We reject tools that target Windows exclusively, lock core usage behind closed S
 
 ## Which tools were discarded during the 2026-12-21 discovery run?
 
-Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run. Three rows from the 2026-12-22 run follow, and two rows from the 2026-12-23 run close the table.
+Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after checking their target OS, source code, and repository status. The last five rows came from the afternoon run. Three rows from the 2026-12-22 run follow, two rows from the 2026-12-23 run follow, and two rows from the 2026-12-24 run close the table.
 
 | Slug | Name | Source | URL / Repo | Reason code | Detailed mechanism and rejection note |
 | --- | --- | --- | --- | --- | --- |
@@ -45,3 +45,5 @@ Fourteen candidates from X, Reddit, and GitHub were rejected on 2026-12-21 after
 | `huhdept-winrust` | **WinRust (HuhDept)** | X Search (`@rustaceans_rs`) | https://github.com/HuhDept/WinRust | `windows-only` | Windows shell replacement in Rust (taskbar, file manager, NTFS search) shipped as one installer exe. No macOS or Linux build; same discard class as `winrust`. |
 | `rexplugins` | **Rex Plugins Directory** | X Bookmarks (`@b4b4r07`) | https://rexplugins.dev/ | `low-signal` | Directory site listing 50+ public GitHub repos carrying the `rex-plugin` topic. A browsable index of third-party plugins, with no installable binary or mechanism of its own. |
 | `cli-kit` | **CLI Kit** | X Search (`@benjix`) | https://github.com/benjilx/cli-kit | `low-signal` | Component library with 24 loading states and 23 spinners for Python, Node, and terminal apps. A thin wrapper class with no agent, macOS, or homelab workflow depth. |
+| `arego` | **Arego** | X Bookmarks (`@lassejlv`) | https://x.com/lassejlv/status/2135072821395042676 | `low-signal` | Rust on Rune design canvas with a local MCP server and pure HTML and CSS on the GPU, per the bookmark post. No public repo or installable build surfaced under the account in the 2026-12-23 or 2026-12-24 bookmark checks. Nothing to install, evaluate, or screenshot. |
+| `all-uncensored-ai` | **all-uncensored-ai** | GitHub (`topic:self-hosted`) | https://github.com/51bodila/all-uncensored-ai | `low-signal` | One command script (`8.5k` stars, MIT) reads GPU, RAM, and disk, picks an Ollama model from ranked lists, then installs and tunes it. A model picker wrapper for consumer chat installs, with no agent harness, macOS app, or homelab service to run. |

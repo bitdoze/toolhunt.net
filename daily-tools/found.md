@@ -679,3 +679,49 @@ The 2026-12-23 run published three tools checked against `daily-tools/tracker.js
 - **Trade-offs:** The plugin needs Tern itself. At v0.2.25 the project stays young, and the in-app installer pauses while permanent chat deletion stays active.
 - **Pricing:** Free and open source (`MIT`, https://github.com/thegeneralist01/tern-projects).
 - **ToolHunt target:** `mac` / `Development` (published 2026-12-23).
+
+---
+
+## Which tools did the 2026-12-24 run publish?
+
+The 2026-12-24 run published three tools checked against `daily-tools/tracker.json`: a Rust editor from the GitHub GPUI and Rust queries, a Swift usage notch from the GitHub Swift query, and the local mode of Firecrawl from X Search.
+
+### 1. Winc (`winc`, best for large files in a native Rust editor)
+
+![Winc](./screenshots/winc.png)
+
+**Verdict:** Desktop editor in Rust on CPUI, the DEEIX UI toolkit (`6.2k` GitHub stars, `GPL-3.0-or-later`). Cold start to first frame takes `95 ms` on macOS, a `100 MB` file stays in `35 MB` of memory, and a `3.9 GB` file with `41 million` lines opens in `154 ms`.
+
+- **Best for:** Developers who open huge logs, generated files, and monorepo folders and wait on Electron editors to scroll.
+- **Strengths:** LSP completions, hover, diagnostics, inlay hints, and code actions from built-in or project-selected servers. Multi-repository Git covers worktrees, word-level diffs, hunk staging, and blame. Live-editable Markdown and Mermaid previews sit beside the source.
+- **Trade-offs:** GPL-3.0-or-later terms apply to forks. DEEIX develops mainly on macOS. CPUI and the editor both stay young at the 0.3.x line.
+- **Pricing:** Free and open source (`GPL-3.0-or-later`, https://github.com/DEEIX-AI/Winc).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).
+
+---
+
+### 2. CodeNotch (`codenotch`, best for coding assistant limits at the screen edge)
+
+![CodeNotch](./screenshots/codenotch.png)
+
+**Verdict:** Swift macOS app (`3.2k` GitHub stars, `MIT`) that pins each coding assistant's usage to a black notch on the screen edge. Rings cover Claude Code, Codex, Cursor, Copilot, and more than `20` providers. Hover shows reset times, and a pulsing amber ring flags a session that waits on you.
+
+- **Best for:** Developers who run Claude Code, Codex, and Cursor side by side and check `/usage` in each CLI before a long task.
+- **Strengths:** Claude reads borrow Claude Desktop's cached response, the installed `claude` command's `/usage`, or the login keychain OAuth token. Codex shows 5-hour and weekly windows from the local sign-in. The phone app mirrors the same data over local Wi-Fi only after a single-use QR code that expires in `5 minutes`.
+- **Trade-offs:** The Mac app needs macOS `15` or later. DeepSeek, MiniMax, and QianwenAI need an explicit sign-in inside Codenotch's own WKWebView.
+- **Pricing:** Free and open source (`MIT`, https://github.com/vinzdg/codenotch).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).
+
+---
+
+### 3. Firecrawl Local (`firecrawl-local`, best for agent web access with no server stack)
+
+![Firecrawl Local](./screenshots/firecrawl-local.png)
+
+**Verdict:** One-binary Rust mode of Firecrawl (`223k` repo stars, `AGPL-3.0`) that scrapes, crawls, and maps sites from your own machine with no database, queue, or container. `firecrawl-local init` registers an MCP server with six agent tools, and `serve` answers the Firecrawl v2 API on localhost port `3002`.
+
+- **Best for:** Agent pipelines that need Markdown from many pages and still run the full self-hosted Firecrawl server stack or pay per crawl in the cloud.
+- **Strengths:** JavaScript pages render in the Chrome already installed on the machine. PDF and Office documents parse locally. Firecrawl measured a `100`-page crawl in `550 ms` at `9x` lower peak memory than its self-hosted server. `FIRECRAWL_CLOUD=off` keeps every call on the machine.
+- **Trade-offs:** Structured JSON, screenshots, browser actions, Agent, and Alexandria stay in Firecrawl Cloud. Install compiles Rust from crates.io and needs a C compiler. A failed local scrape falls back to Cloud by default.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/firecrawl/firecrawl).
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `Firecrawl Cloud`, published 2026-12-24).
