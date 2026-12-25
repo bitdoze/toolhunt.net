@@ -1,10 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getAllTools, sortByDateDesc, toolUrl } from '../lib/content';
+import { getLatestTools, toolUrl } from '../lib/content';
 import ToolImage from './ToolImage.astro';
 
 const currentYear = new Date().getFullYear();
-const latestTools = sortByDateDesc(await getAllTools()).slice(0, 5);
+const latestTools = (await getLatestTools()).slice(0, 5);
 ---
 
 <footer class="mt-auto border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
@@ -15,6 +15,11 @@ const latestTools = sortByDateDesc(await getAllTools()).slice(0, 5);
           Catalog
         </h3>
         <ul class="mt-4 space-y-3">
+          <li>
+            <a href="/latest/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+              Latest tools
+            </a>
+          </li>
           <li>
             <a href="/sh/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
               Self-hosted apps
@@ -50,7 +55,7 @@ const latestTools = sortByDateDesc(await getAllTools()).slice(0, 5);
 
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Latest tools
+          <a href="/latest/" class="transition-colors hover:text-slate-900 dark:hover:text-white">Latest tools</a>
         </h3>
         <ul class="mt-4 space-y-3">
           {

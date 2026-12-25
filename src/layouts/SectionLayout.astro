@@ -12,7 +12,7 @@ import {
   type ToolEntry,
 } from '../lib/content';
 
-export type CatalogSection = ToolCollection | 'ai';
+export type CatalogSection = ToolCollection | 'ai' | 'latest';
 
 interface Props {
   title: string;
@@ -69,6 +69,7 @@ const sectionOgImages: Record<CatalogSection, string> = {
   mac: '/images/logo.svg',
   alternatives: '/images/logo.svg',
   ai: '/images/logo.svg',
+  latest: '/images/logo.svg',
 };
 
 const jsonLd = {

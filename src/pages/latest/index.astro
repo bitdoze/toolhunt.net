@@ -1,0 +1,28 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import {
+  getAlternativeTo,
+  getLatestTools,
+  getPricing,
+  uniqueSorted,
+} from '../../lib/content';
+
+const latestTools = await getLatestTools();
+const categories = uniqueSorted(latestTools.map((tool) => tool.data.category));
+const alternativeTo = uniqueSorted(latestTools.map((tool) => getAlternativeTo(tool)));
+const pricingOptions = uniqueSorted(latestTools.map((tool) => getPricing(tool)));
+const showPricing = pricingOptions.length > 0;
+---
+
+<SectionLayout
+  title="Latest tools added to ToolHunt"
+  description="The newest additions across self-hosted apps, AI tools, online tools, Mac apps, and alternatives, ordered by publish date so freshly reviewed software lands first."
+  tools={latestTools}
+  categories={categories}
+  alternativeTo={alternativeTo}
+  showAlternativeTo={alternativeTo.length > 0}
+  pricingOptions={pricingOptions}
+  showPricing={showPricing}
+  itemsPerPage={50}
+  section="latest"
+/>

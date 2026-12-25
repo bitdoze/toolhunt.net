@@ -30,6 +30,7 @@ const toolCategories = uniqueSorted(toolEntries.map((entry) => entry.data.catego
 const macCategories = uniqueSorted(macEntries.map((entry) => entry.data.category));
 const aiCategories = uniqueSorted(aiEntries.map((entry) => entry.data.category));
 
+const latestAllEntries = sortByDateDesc(allTools).slice(0, 6);
 const latestShEntries = sortByDateDesc(shEntries).slice(0, 6);
 const latestAiEntries = aiEntries.slice(0, 6);
 const latestToolEntries = sortByDateDesc(toolEntries).slice(0, 6);
@@ -64,6 +65,13 @@ const homeJsonLd = {
 };
 
 const rails = [
+  {
+    title: 'Latest tools',
+    href: '/latest/',
+    tools: latestAllEntries,
+    tag: 'New',
+    badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+  },
   {
     title: 'Latest self-hosted apps',
     href: '/sh/',

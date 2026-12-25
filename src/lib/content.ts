@@ -97,6 +97,11 @@ export async function getAllTools(): Promise<ToolEntry[]> {
   return [...sh, ...tools, ...alternatives, ...mac];
 }
 
+/** Every tool across collections, newest publishedDate first. */
+export async function getLatestTools(): Promise<ToolEntry[]> {
+  return sortByDateDesc(await getAllTools());
+}
+
 /** Categories treated as AI tools for the aggregate /ai/ section. */
 export function isAiCategory(category: string): boolean {
   return category === 'AI' || category.startsWith('AI ');

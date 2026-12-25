@@ -29,7 +29,8 @@ Cross-collection pages:
 
 | Page | Source | URL |
 | --- | --- | --- |
-| AI tools | tools with category `AI`, `AI Development`, `AI Infrastructure`, etc. | `/ai/` |
+|AI tools|tools with category `AI`, `AI Development`, `AI Infrastructure`, etc.|`/ai/`|
+|Latest tools|all collections sorted by `publishedDate` descending|`/latest/`|
 
 ## Scaffold a new entry
 

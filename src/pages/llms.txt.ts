@@ -136,6 +136,11 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     listItem('Home', `${siteUrl}/`, 'Search and browse the full ToolHunt catalog.'),
     listItem(
+      'Latest tools',
+      `${siteUrl}/latest/`,
+      'Newest additions across every ToolHunt collection, sorted by publish date.'
+    ),
+    listItem(
       'Self-hosted apps',
       `${siteUrl}/sh/`,
       'Open-source and self-hosted applications you can run yourself.'
