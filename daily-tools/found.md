@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 53 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, and `3` from the second 2026-12-24 run). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 57 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, `3` from the second 2026-12-24 run, and `4` from the 2026-12-25 runs). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -817,3 +817,21 @@ The 2026-12-25 run published three tools checked against `daily-tools/tracker.js
 - **Trade-offs:** The repo opened on December 23, 2026, and the Blood language underneath it stays young. Manual macOS downloads stay unsigned and need one Open Anyway click. Speed figures come from the project race in `docs/SPEED.md`.
 - **Pricing:** Free and open source (`MIT`, https://github.com/UrosNikolic/bloodql).
 - **ToolHunt target:** `mac` / `Development` (alternative to `Beekeeper Studio`, `Free`, published 2026-12-25).
+
+---
+
+## Which user-added tool did the 2026-12-25 addendum publish?
+
+Dragos flagged SubQ Savant from a browser tab during the 2026-12-25 run. The tracker check returned NEW, so the same-day addendum published it to `tools` / `Utilities` and ran the `unslop-seo` pass over the nine entries from the 2026-12-24 and 2026-12-25 runs (0 hits, no edits needed there).
+
+### 1. SubQ Savant (`savant`, best for whole-repo reasoning in one request)
+
+![SubQ Savant](./screenshots/savant.png)
+
+**Verdict:** Hosted reasoning model from Subquadratic (launched December 2, 2026; the homepage now leads with Savant 1.5) with a 4 million-token context window, SSA sparse attention, and an OpenAI-compatible API.
+
+- **Best for:** Agentic coding and document teams who feed whole repositories, full agent histories, or hundreds of documents per request and want to drop retrieval plus summarization pipelines.
+- **Strengths:** `92.6%` RULER retrieval at 4M tokens, `84.5` on AA-LCR, `66.4` on DeepSWE, and `386` output tokens per second in launch measurements. SSA scales linearly, at `575` times fewer FLOPs per attention layer than dense at 4M tokens.
+- **Trade-offs:** Hosted API only, with no weights or self-host path in the launch post. First token takes `45.00` seconds at 4M tokens. Fin-RATE scores `52.2` against Sonnet 5.5 at `64.8`.
+- **Pricing:** Pay-as-you-go, `$0.10` input and `$0.50` output per million tokens, cached input `$0.01` (https://subq.ai/pricing).
+- **ToolHunt target:** `tools` / `Utilities` (published 2026-12-25, user-added).

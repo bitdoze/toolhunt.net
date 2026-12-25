@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-25",
   "stats": {
-    "totalTracked": 201,
-    "published": 135,
+    "totalTracked": 202,
+    "published": 136,
     "reference": 12,
     "found": 26,
     "discarded": 28
@@ -2811,6 +2811,20 @@
       "source": "X Search Live (@maxloffgren)",
       "notes": "Rust database for agent traces with 1 ms warm keyword search per the post. No public repo surfaced under MaxQ in GitHub search, nothing installable to evaluate.",
       "reason": "low-signal"
+    },
+    "savant": {
+      "slug": "savant",
+      "name": "SubQ Savant",
+      "title": "SubQ Savant",
+      "status": "published",
+      "collection": "tools",
+      "category": "Utilities",
+      "url": "https://subq.ai",
+      "repo": null,
+      "date": "2026-12-25",
+      "source": "User-flagged Tern tab (subq.ai launch post)",
+      "screenshot": "daily-tools/screenshots/savant.png",
+      "notes": "Hosted 4M-token reasoning model API from Subquadratic (SSA sparse attention, 92.6% RULER at 4M, USD 0.10 input / 0.50 output per M tokens); user-added 2026-12-25"
     }
   }
 }
