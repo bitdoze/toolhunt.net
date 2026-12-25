@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 57 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, `3` from the second 2026-12-24 run, and `4` from the 2026-12-25 runs). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 58 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, `3` from the second 2026-12-24 run, and `5` from the 2026-12-25 runs). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -820,9 +820,9 @@ The 2026-12-25 run published three tools checked against `daily-tools/tracker.js
 
 ---
 
-## Which user-added tool did the 2026-12-25 addendum publish?
+## Which user-added tools did the 2026-12-25 addendum publish?
 
-Dragos flagged SubQ Savant from a browser tab during the 2026-12-25 run. The tracker check returned NEW, so the same-day addendum published it to `tools` / `Utilities` and ran the `unslop-seo` pass over the nine entries from the 2026-12-24 and 2026-12-25 runs (0 hits, no edits needed there).
+Dragos flagged SubQ Savant from a browser tab and supplied `https://trychop.dev/` during the 2026-12-25 run. The tracker check returned NEW for Savant and KNOWN (discarded) for `trychop`, whose earlier discard had checked the parked `trychop.com` domain. The addendum published both tools and ran the `unslop-seo` pass over the nine entries from the 2026-12-24 and 2026-12-25 runs (0 hits, no edits needed there).
 
 ### 1. SubQ Savant (`savant`, best for whole-repo reasoning in one request)
 
@@ -835,3 +835,17 @@ Dragos flagged SubQ Savant from a browser tab during the 2026-12-25 run. The tra
 - **Trade-offs:** Hosted API only, with no weights or self-host path in the launch post. First token takes `45.00` seconds at 4M tokens. Fin-RATE scores `52.2` against Sonnet 5.5 at `64.8`.
 - **Pricing:** Pay-as-you-go, `$0.10` input and `$0.50` output per million tokens, cached input `$0.01` (https://subq.ai/pricing).
 - **ToolHunt target:** `tools` / `Utilities` (published 2026-12-25, user-added).
+
+---
+
+### 2. Chop (`trychop`, best for editing videos through a Claude Code or Codex subscription)
+
+![Chop](./screenshots/trychop.png)
+
+**Verdict:** Free video editor for Mac that runs edits through Claude Code or Codex. Describe a cut in words or leave frame-accurate comments, and Chop cuts the timeline and exports MP4.
+
+- **Best for:** Creators who already pay for Claude Code or Codex and want launch videos, captions, or motion graphics without cutting a timeline by hand.
+- **Strengths:** Reusable styles bundle titles, captions, pacing, and name tags recalled with `#`. Chop builds motion graphics from a description with no footage, keeps imported media in a local library on the Mac, and exports MP4.
+- **Trade-offs:** Needs a Claude Code or Codex plan, with no local-model path listed. Release v0.1.1 ships arm64 builds only, from a releases-only repo with no source code. Accounts and public styles sync through Convex.
+- **Pricing:** Free download (https://trychop.dev); provider subscription covers agent usage (https://github.com/ReedG20/chop-releases).
+- **ToolHunt target:** `mac` / `Design` (`Free`, alternative to `CapCut`, published 2026-12-25, user-added).

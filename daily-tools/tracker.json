@@ -3,10 +3,10 @@
   "lastUpdated": "2026-12-25",
   "stats": {
     "totalTracked": 202,
-    "published": 136,
+    "published": 137,
     "reference": 12,
     "found": 26,
-    "discarded": 28
+    "discarded": 27
   },
   "items": {
     "activepieces": {
@@ -2772,17 +2772,18 @@
     },
     "trychop": {
       "slug": "trychop",
-      "name": "TryChop",
-      "title": "TryChop",
-      "status": "discarded",
-      "collection": null,
-      "category": null,
-      "url": "https://trychop.com",
-      "repo": null,
+      "name": "Chop",
+      "title": "Chop: AI video editor for Mac driven by Claude or Codex",
+      "status": "published",
+      "collection": "mac",
+      "category": "Design",
+      "url": "https://trychop.dev",
+      "repo": "https://github.com/ReedG20/chop-releases",
       "date": "2026-12-25",
-      "source": "X Bookmarks (@reedgrenager)",
-      "notes": "Bookmark claimed a t3 style harness for video editing. trychop.com resolves to a GoDaddy parked domain for sale page, no product to install.",
-      "reason": "low-signal"
+      "source": "User-supplied URL (trychop.dev; reinstated from 2026-12-25 discard that checked trychop.com)",
+      "notes": "Free Mac video editor driven by Claude Code or Codex subscription; describe edits in words, reusable styles, local media library, MP4 export; v0.1.1 arm64 dmg",
+      "reason": "low-signal",
+      "screenshot": "daily-tools/screenshots/trychop.png"
     },
     "mona": {
       "slug": "mona",
