@@ -36,7 +36,7 @@ const {
 
   <div>
     <h3 class="mb-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">Categories</h3>
-    <div class="max-h-56 space-y-1 overflow-y-auto pr-1">
+    <div class="th-scroll max-h-56 space-y-1 overflow-y-auto pr-1">
       {
         categories.map((category) => (
           <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-blue-500 dark:hover:bg-slate-800/70">
@@ -50,7 +50,7 @@ const {
               <span class="ml-2 truncate text-sm text-slate-600 dark:text-slate-300">{category}</span>
             </span>
             {categoryCounts[category] != null && (
-              <span class="tabular-nums text-xs text-slate-400 dark:text-slate-500">
+              <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
                 {categoryCounts[category]}
               </span>
             )}
@@ -77,7 +77,7 @@ const {
                 <span class="ml-2 text-sm text-slate-600 dark:text-slate-300">{price}</span>
               </span>
               {pricingCounts[price] != null && (
-                <span class="tabular-nums text-xs text-slate-400 dark:text-slate-500">
+                <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
                   {pricingCounts[price]}
                 </span>
               )}
@@ -92,7 +92,7 @@ const {
     showAlternativeTo && alternativeTo.length > 0 && (
       <div>
         <h3 class="mb-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">Alternative to</h3>
-        <div class="max-h-48 space-y-1 overflow-y-auto pr-1">
+        <div class="th-scroll max-h-48 space-y-1 overflow-y-auto pr-1">
           {alternativeTo.map((alt) => (
             <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-blue-500 dark:hover:bg-slate-800/70">
               <span class="flex min-w-0 items-center">
@@ -105,7 +105,7 @@ const {
                 <span class="ml-2 truncate text-sm text-slate-600 dark:text-slate-300">{alt}</span>
               </span>
               {alternativeCounts[alt] != null && (
-                <span class="tabular-nums text-xs text-slate-400 dark:text-slate-500">
+                <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
                   {alternativeCounts[alt]}
                 </span>
               )}

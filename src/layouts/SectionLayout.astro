@@ -2,15 +2,9 @@
 import BaseLayout from './BaseLayout.astro';
 import SearchBar from '../components/SearchBar.astro';
 import Filters from '../components/Filters.astro';
-import ToolCard from '../components/ToolCard.astro';
-import {
-  getAlternativeTo,
-  getCheckItUrl,
-  getPricing,
-  toolUrl,
-  type ToolCollection,
-  type ToolEntry,
-} from '../lib/content';
+import CatalogToolItem from '../components/CatalogToolItem.astro';
+import { getAlternativeTo, getPricing, type ToolCollection, type ToolEntry } from '../lib/content';
+import { collectionJsonLd } from '../lib/seo';
 
 export type CatalogSection = ToolCollection | 'ai' | 'latest';
 
@@ -72,35 +66,13 @@ const sectionOgImages: Record<CatalogSection, string> = {
   latest: '/images/logo.svg',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: title,
+const jsonLd = collectionJsonLd({
+  title,
   description,
-  url: new URL(`/${section}/`, Astro.site).toString(),
-  numberOfItems: tools.length,
-  mainEntity: {
-    '@type': 'ItemList',
-    numberOfItems: tools.length,
-    itemListElement: tools.slice(0, 50).map((tool, index) => {
-      const checkItUrl = getCheckItUrl(tool);
-      return {
-        '@type': 'ListItem',
-        position: index + 1,
-        url: new URL(toolUrl(tool), Astro.site).toString(),
-        item: {
-          '@type': 'SoftwareApplication',
-          name: tool.data.title,
-          description: tool.data.description,
-          image: new URL(tool.data.logo, Astro.site).toString(),
-          applicationCategory: tool.data.category,
-          url: new URL(toolUrl(tool), Astro.site).toString(),
-          ...(checkItUrl ? { sameAs: [checkItUrl] } : {}),
-        },
-      };
-    }),
-  },
-};
+  path: `/${section}/`,
+  tools,
+  base: Astro.site,
+});
 
 const metaDescription = `${description} Browse ${tools.length} tools across ${categories.length} categories${
   showAlternativeTo ? ` and find alternatives to popular services` : ''
@@ -114,7 +86,13 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
   image={sectionOgImages[section]}
   section={title}
 >
-  <div class="th-container py-8 sm:py-10" data-catalog-root>
+  <div
+    class="th-container py-8 sm:py-10"
+    data-catalog-root
+    data-section={section}
+    data-items-per-page={itemsPerPage}
+    data-total-tools={tools.length}
+  >
     <div class="flex flex-col gap-8 lg:flex-row lg:gap-10">
       <aside class="w-full shrink-0 lg:w-72">
         <div class="sticky top-24 space-y-4">
@@ -176,36 +154,9 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
           data-tools-grid
         >
           {
-            tools.map((tool, index) => {
-              const pricing = getPricing(tool) || '';
-              const alt = getAlternativeTo(tool) || '';
-              const features = tool.data.keyFeatures?.join(' ') || '';
-              const searchText = [
-                tool.data.title,
-                tool.data.description,
-                tool.data.category,
-                alt,
-                pricing,
-                features,
-                tool.id,
-              ]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
-
-              return (
-                <div
-                  class="tool-item h-full"
-                  data-tool-item
-                  data-search={searchText}
-                  data-category={tool.data.category}
-                  data-alternative-to={alt}
-                  data-pricing={pricing}
-                >
-                  <ToolCard entry={tool} priority={index < 3} />
-                </div>
-              );
-            })
+            tools.map((tool, index) => (
+              <CatalogToolItem entry={tool} priority={index < 3} />
+            ))
           }
         </div>
 
@@ -234,241 +185,4 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
   </div>
 </BaseLayout>
 
-<script define:vars={{ itemsPerPage, section, totalTools: tools.length }}>
-  function getState() {
-    const params = new URLSearchParams(window.location.search);
-    const searchInput = document.querySelector('[data-search-input]');
-    const filterForm = document.querySelector('[data-catalog-filters]');
-
-    const categories = filterForm
-      ? Array.from(filterForm.querySelectorAll('input[name="category"]:checked')).map((el) => el.value)
-      : params.getAll('category');
-    const alternatives = filterForm
-      ? Array.from(filterForm.querySelectorAll('input[name="alternativeTo"]:checked')).map(
-          (el) => el.value
-        )
-      : params.getAll('alternativeTo');
-    const pricing = filterForm
-      ? Array.from(filterForm.querySelectorAll('input[name="pricing"]:checked')).map((el) => el.value)
-      : params.getAll('pricing');
-
-    const q = (searchInput?.value || params.get('q') || '').toLowerCase().trim();
-    const page = Math.max(1, parseInt(params.get('page') || '1', 10) || 1);
-
-    return { q, categories, alternatives, pricing, page };
-  }
-
-  function matches(item, state) {
-    if (state.q) {
-      const haystack = item.dataset.search || '';
-      if (!haystack.includes(state.q)) return false;
-    }
-    if (state.categories.length > 0 && !state.categories.includes(item.dataset.category || '')) {
-      return false;
-    }
-    if (
-      state.alternatives.length > 0 &&
-      !state.alternatives.includes(item.dataset.alternativeTo || '')
-    ) {
-      return false;
-    }
-    if (state.pricing.length > 0 && !state.pricing.includes(item.dataset.pricing || '')) {
-      return false;
-    }
-    return true;
-  }
-
-  function writeUrl(state) {
-    const params = new URLSearchParams();
-    if (state.q) params.set('q', state.q);
-    for (const value of state.categories) params.append('category', value);
-    for (const value of state.alternatives) params.append('alternativeTo', value);
-    for (const value of state.pricing) params.append('pricing', value);
-    if (state.page > 1) params.set('page', String(state.page));
-
-    const query = params.toString();
-    const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-    window.history.replaceState({}, '', next);
-  }
-
-  function pageHref(page) {
-    const state = getState();
-    state.page = page;
-    const params = new URLSearchParams();
-    if (state.q) params.set('q', state.q);
-    for (const value of state.categories) params.append('category', value);
-    for (const value of state.alternatives) params.append('alternativeTo', value);
-    for (const value of state.pricing) params.append('pricing', value);
-    if (page > 1) params.set('page', String(page));
-    const query = params.toString();
-    return query ? `${window.location.pathname}?${query}` : window.location.pathname;
-  }
-
-  function renderPagination(currentPage, totalPages) {
-    const nav = document.querySelector('[data-pagination]');
-    if (!nav) return;
-
-    if (totalPages <= 1) {
-      nav.classList.add('hidden');
-      nav.classList.remove('flex');
-      nav.replaceChildren();
-      return;
-    }
-
-    nav.classList.remove('hidden');
-    nav.classList.add('flex');
-
-    const btn =
-      'border border-brand-blue-500/40 hover:bg-brand-blue-600 hover:text-white rounded-md min-w-10 h-10 px-2 leading-[36px] font-semibold text-gray-700 dark:text-gray-200 flex items-center justify-center transition duration-200';
-    const active =
-      'border border-brand-blue-600 bg-brand-blue-600 rounded-md min-w-10 h-10 px-2 leading-[36px] font-semibold text-white flex items-center justify-center';
-
-    const parts = [];
-    if (currentPage > 1) {
-      parts.push(
-        `<a href="${pageHref(currentPage - 1)}" data-page="${currentPage - 1}" class="${btn}" aria-label="Previous">‹</a>`
-      );
-    }
-
-    const windowSize = 7;
-    let start = Math.max(1, currentPage - Math.floor(windowSize / 2));
-    let end = Math.min(totalPages, start + windowSize - 1);
-    start = Math.max(1, end - windowSize + 1);
-
-    if (start > 1) {
-      parts.push(`<a href="${pageHref(1)}" data-page="1" class="${btn}">1</a>`);
-      if (start > 2) parts.push(`<span class="px-1 text-gray-400">…</span>`);
-    }
-
-    for (let page = start; page <= end; page++) {
-      if (page === currentPage) {
-        parts.push(`<span aria-current="page" class="${active}">${page}</span>`);
-      } else {
-        parts.push(`<a href="${pageHref(page)}" data-page="${page}" class="${btn}">${page}</a>`);
-      }
-    }
-
-    if (end < totalPages) {
-      if (end < totalPages - 1) parts.push(`<span class="px-1 text-gray-400">…</span>`);
-      parts.push(
-        `<a href="${pageHref(totalPages)}" data-page="${totalPages}" class="${btn}">${totalPages}</a>`
-      );
-    }
-
-    if (currentPage < totalPages) {
-      parts.push(
-        `<a href="${pageHref(currentPage + 1)}" data-page="${currentPage + 1}" class="${btn}" aria-label="Next">›</a>`
-      );
-    }
-
-    nav.innerHTML = parts.join('');
-  }
-
-  function applyCatalog(options = {}) {
-    const root = document.querySelector('[data-catalog-root]');
-    if (!root) return;
-
-    const grid = root.querySelector('[data-tools-grid]');
-    const countEl = root.querySelector('[data-results-count]');
-    const emptyEl = root.querySelector('[data-catalog-empty]');
-    if (!grid) return;
-
-    const items = Array.from(grid.querySelectorAll('[data-tool-item]'));
-    const state = getState();
-    if (options.resetPage) state.page = 1;
-
-    const matched = items.filter((item) => matches(item, state));
-    const totalPages = Math.max(1, Math.ceil(matched.length / itemsPerPage) || 1);
-    state.page = Math.min(Math.max(1, state.page), totalPages);
-
-    const start = (state.page - 1) * itemsPerPage;
-    const end = start + itemsPerPage;
-    const visible = new Set(matched.slice(start, end));
-
-    for (const item of items) {
-      item.classList.toggle('hidden', !visible.has(item));
-    }
-
-    if (countEl) {
-      if (matched.length === 0) {
-        countEl.textContent = 'No tools match your filters';
-      } else if (matched.length === totalTools && !state.q && state.categories.length === 0 && state.alternatives.length === 0 && state.pricing.length === 0) {
-        countEl.textContent = `Showing ${matched.length} ${section} tools`;
-      } else {
-        const shown = Math.min(itemsPerPage, matched.length - start);
-        countEl.textContent = `Showing ${shown} of ${matched.length} matching tools`;
-      }
-    }
-
-    if (emptyEl) {
-      emptyEl.classList.toggle('hidden', matched.length > 0);
-      grid.classList.toggle('hidden', matched.length === 0);
-    }
-
-    renderPagination(state.page, totalPages);
-    writeUrl(state);
-  }
-
-  function onCatalogUpdate(event) {
-    applyCatalog({ resetPage: Boolean(event?.detail?.resetPage) });
-  }
-
-  function onPaginationClick(event) {
-    const link = event.target.closest('[data-pagination] a[data-page]');
-    if (!link) return;
-    event.preventDefault();
-    const page = parseInt(link.dataset.page || '1', 10) || 1;
-    const params = new URLSearchParams(window.location.search);
-    if (page <= 1) params.delete('page');
-    else params.set('page', String(page));
-    const query = params.toString();
-    window.history.replaceState(
-      {},
-      '',
-      query ? `${window.location.pathname}?${query}` : window.location.pathname
-    );
-    applyCatalog({ resetPage: false });
-    document.querySelector('[data-tools-grid]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function resetAll() {
-    const form = document.querySelector('[data-catalog-filters]');
-    const searchInput = document.querySelector('[data-search-input]');
-    form?.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
-      checkbox.checked = false;
-    });
-    if (searchInput) {
-      searchInput.value = '';
-      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    document.querySelector('[data-search-clear]')?.classList.add('hidden');
-    document.querySelector('[data-active-filters]')?.classList.add('hidden');
-    document.querySelector('[data-active-filters]')?.replaceChildren();
-    applyCatalog({ resetPage: true });
-  }
-
-  function onResetClick(event) {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    // Empty-state "Reset filters" and sidebar "Clear all" share the same full reset.
-    if (target.closest('[data-reset-catalog], [data-clear-filters]')) {
-      event.preventDefault();
-      resetAll();
-    }
-  }
-
-  function bootCatalog() {
-    if (!document.querySelector('[data-catalog-root]')) return;
-    applyCatalog({ resetPage: false });
-  }
-
-  if (!window.__toolhuntCatalogBound) {
-    window.__toolhuntCatalogBound = true;
-    document.addEventListener('toolhunt:catalog-update', onCatalogUpdate);
-    document.addEventListener('click', onPaginationClick);
-    document.addEventListener('click', onResetClick);
-  }
-
-  bootCatalog();
-  document.addEventListener('astro:page-load', bootCatalog);
-</script>
+<script src="../scripts/catalog.js"></script>

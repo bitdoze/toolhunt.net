@@ -244,6 +244,24 @@ html.dark body {
   contain-intrinsic-size: 280px;
 }
 
+.th-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--th-muted) transparent;
+}
+
+.th-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.th-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.th-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: var(--th-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

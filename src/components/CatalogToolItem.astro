@@ -1,0 +1,47 @@
+---
+import type { ToolEntry } from '../lib/content';
+import { getAlternativeTo, getPricing } from '../lib/content';
+import ToolCard from './ToolCard.astro';
+import ToolFeatureCard from './ToolFeatureCard.astro';
+
+interface Props {
+  entry: ToolEntry;
+  priority?: boolean;
+  featured?: boolean;
+  class?: string;
+}
+
+const {
+  entry,
+  priority = false,
+  featured = false,
+  class: className = 'h-full',
+} = Astro.props;
+
+const pricing = getPricing(entry) || '';
+const alt = getAlternativeTo(entry) || '';
+const features = entry.data.keyFeatures?.join(' ') || '';
+const searchText = [
+  entry.data.title,
+  entry.data.description,
+  entry.data.category,
+  alt,
+  pricing,
+  features,
+  entry.id,
+]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase();
+---
+
+<div
+  class:list={['tool-item', className]}
+  data-tool-item
+  data-search={searchText}
+  data-category={entry.data.category}
+  data-alternative-to={alt}
+  data-pricing={pricing}
+>
+  {featured ? <ToolFeatureCard entry={entry} priority={priority} /> : <ToolCard entry={entry} priority={priority} />}
+</div>

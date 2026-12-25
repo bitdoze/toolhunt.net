@@ -1,28 +1,248 @@
 ---
-import SectionLayout from '../../layouts/SectionLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchBar from '../../components/SearchBar.astro';
+import Filters from '../../components/Filters.astro';
+import CatalogToolItem from '../../components/CatalogToolItem.astro';
 import {
   getAlternativeTo,
   getLatestTools,
   getPricing,
   uniqueSorted,
 } from '../../lib/content';
+import { collectionJsonLd } from '../../lib/seo';
+
+const title = 'Latest tools added to ToolHunt';
+const description =
+  'The newest additions across self-hosted apps, AI tools, online utilities, Mac apps, and alternatives, ordered by publish date so freshly reviewed software lands first.';
 
 const latestTools = await getLatestTools();
 const categories = uniqueSorted(latestTools.map((tool) => tool.data.category));
 const alternativeTo = uniqueSorted(latestTools.map((tool) => getAlternativeTo(tool)));
 const pricingOptions = uniqueSorted(latestTools.map((tool) => getPricing(tool)));
 const showPricing = pricingOptions.length > 0;
+
+const categoryCounts = Object.fromEntries(
+  categories.map((category) => [
+    category,
+    latestTools.filter((tool) => tool.data.category === category).length,
+  ])
+);
+
+const alternativeCounts = Object.fromEntries(
+  alternativeTo.map((alt) => [
+    alt,
+    latestTools.filter((tool) => getAlternativeTo(tool) === alt).length,
+  ])
+);
+
+const pricingCounts = Object.fromEntries(
+  pricingOptions.map((price) => [
+    price,
+    latestTools.filter((tool) => getPricing(tool) === price).length,
+  ])
+);
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const groupsMap = new Map<string, typeof latestTools>();
+for (const tool of latestTools) {
+  const key = tool.data.publishedDate.toISOString().slice(0, 10);
+  const bucket = groupsMap.get(key);
+  if (bucket) bucket.push(tool);
+  else groupsMap.set(key, [tool]);
+}
+
+const groups = Array.from(groupsMap.entries()).map(([key, tools]) => ({
+  key,
+  label: dateFormatter.format(new Date(`${key}T00:00:00Z`)),
+  tools,
+}));
+
+const updatedLabel = groups[0]?.label ?? '';
+const latestTime = latestTools[0]?.data.publishedDate.getTime() ?? 0;
+const weekCount = latestTools.filter(
+  (tool) => latestTime - tool.data.publishedDate.getTime() <= 7 * 24 * 60 * 60 * 1000
+).length;
+const collectionCount = new Set(latestTools.map((tool) => tool.collection)).size;
+
+const jsonLd = collectionJsonLd({
+  title,
+  description,
+  path: '/latest/',
+  tools: latestTools,
+  base: Astro.site,
+});
+
+const metaDescription = `${description} Browse ${latestTools.length} latest tools across ${categories.length} categories${
+  alternativeTo.length > 0 ? ' and find alternatives to popular services' : ''
+}.`;
 ---
 
-<SectionLayout
-  title="Latest tools added to ToolHunt"
-  description="The newest additions across self-hosted apps, AI tools, online tools, Mac apps, and alternatives, ordered by publish date so freshly reviewed software lands first."
-  tools={latestTools}
-  categories={categories}
-  alternativeTo={alternativeTo}
-  showAlternativeTo={alternativeTo.length > 0}
-  pricingOptions={pricingOptions}
-  showPricing={showPricing}
-  itemsPerPage={50}
-  section="latest"
-/>
+<BaseLayout
+  title={title}
+  description={metaDescription}
+  jsonLd={jsonLd}
+  image="/images/logo.svg"
+  section="Latest tools"
+>
+  <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+    <div class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.08),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.16),transparent_55%)]"></div>
+    </div>
+    <div class="th-container py-10 sm:py-12">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <h1
+            class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white"
+            style="text-wrap: balance;"
+          >
+            Latest tools
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            The newest additions across every ToolHunt collection, ordered by publish date so freshly reviewed software lands first.
+          </p>
+          <p class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+            <span class="inline-block h-2 w-2 rounded-full bg-brand-blue-500 animate-pulse" aria-hidden="true"></span>
+            Updated {updatedLabel}
+          </p>
+        </div>
+
+        <dl class="grid w-full max-w-md shrink-0 grid-cols-3 divide-x divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/60">
+          <div class="px-4 py-4 sm:px-5">
+            <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">Tools</dt>
+            <dd class="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white">
+              {latestTools.length}
+            </dd>
+          </div>
+          <div class="px-4 py-4 sm:px-5">
+            <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">Last 7 days</dt>
+            <dd class="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white">
+              {weekCount}
+            </dd>
+          </div>
+          <div class="px-4 py-4 sm:px-5">
+            <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">Collections</dt>
+            <dd class="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white">
+              {collectionCount}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="th-container py-8 sm:py-10"
+    data-catalog-root
+    data-section="latest"
+    data-items-per-page={Math.max(1, latestTools.length)}
+    data-total-tools={latestTools.length}
+  >
+    <div class="flex flex-col gap-8 lg:flex-row lg:gap-10">
+      <aside class="w-full shrink-0 lg:w-72">
+        <div class="sticky top-24 space-y-4">
+          <SearchBar mode="local" placeholder="Search latest tools..." />
+          <Filters
+            categories={categories}
+            alternativeTo={alternativeTo}
+            pricingOptions={pricingOptions}
+            showAlternativeTo={alternativeTo.length > 0}
+            showPricing={showPricing}
+            categoryCounts={categoryCounts}
+            alternativeCounts={alternativeCounts}
+            pricingCounts={pricingCounts}
+          />
+        </div>
+      </aside>
+
+      <div class="min-w-0 flex-1">
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+          <p
+            id="results-count"
+            class="text-sm font-medium text-slate-600 dark:text-slate-300"
+            data-results-count
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Showing {latestTools.length} latest tools
+          </p>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h12M4 12h8M4 18h4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 6v12m0 0l-3-3m3 3l3-3" />
+            </svg>
+            Newest first
+          </span>
+        </div>
+
+        <div id="tools-grid" class="space-y-10" data-tools-grid>
+          {
+            groups.map((group, groupIndex) => (
+              <section
+                data-tool-group
+                aria-labelledby={`latest-day-${group.key}`}
+              >
+                <div class="mb-4 flex items-center gap-3">
+                  <h2
+                    id={`latest-day-${group.key}`}
+                    class="text-base font-semibold tracking-tight text-slate-900 dark:text-white"
+                  >
+                    {group.label}
+                  </h2>
+                  <span class="th-badge th-badge-neutral tabular-nums" data-group-count>
+                    {group.tools.length === 1 ? '1 tool' : `${group.tools.length} tools`}
+                  </span>
+                  <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800" aria-hidden="true" />
+                </div>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {group.tools.map((tool, index) => (
+                    <CatalogToolItem
+                      entry={tool}
+                      priority={groupIndex === 0 && index < 3}
+                      featured={groupIndex === 0 && index === 0}
+                      class={
+                        groupIndex === 0 && index === 0
+                          ? 'h-full md:col-span-2'
+                          : groupIndex === 0 && index === 1
+                            ? 'h-full lg:h-auto lg:self-start'
+                            : 'h-full'
+                      }
+                    />
+                  ))}
+                </div>
+              </section>
+            ))
+          }
+        </div>
+
+        <div
+          id="catalog-empty"
+          class="th-card hidden border-dashed px-6 py-16 text-center"
+          data-catalog-empty
+        >
+          <p class="text-lg font-semibold text-slate-900 dark:text-white">No matching tools</p>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Try clearing filters or using a shorter search term.
+          </p>
+          <button type="button" data-reset-catalog class="th-btn th-btn-primary mt-5">
+            Reset filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script src="../../scripts/catalog.js"></script>
