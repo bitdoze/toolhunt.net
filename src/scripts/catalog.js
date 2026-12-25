@@ -105,10 +105,8 @@ function renderPagination(currentPage, totalPages) {
   nav.classList.remove('hidden');
   nav.classList.add('flex');
 
-  const btn =
-    'border border-brand-blue-500/40 hover:bg-brand-blue-600 hover:text-white rounded-md min-w-10 h-10 px-2 leading-[36px] font-semibold text-gray-700 dark:text-gray-200 flex items-center justify-center transition duration-200';
-  const active =
-    'border border-brand-blue-600 bg-brand-blue-600 rounded-md min-w-10 h-10 px-2 leading-[36px] font-semibold text-white flex items-center justify-center';
+  const btn = 'th-btn th-btn-secondary min-w-11 px-3';
+  const active = 'th-btn th-btn-primary min-w-11 px-3';
 
   const parts = [];
   if (currentPage > 1) {
@@ -124,7 +122,7 @@ function renderPagination(currentPage, totalPages) {
 
   if (start > 1) {
     parts.push(`<a href="${pageHref(1)}" data-page="1" class="${btn}">1</a>`);
-    if (start > 2) parts.push(`<span class="px-1 text-gray-400">…</span>`);
+    if (start > 2) parts.push(`<span class="self-center px-1 text-muted">…</span>`);
   }
 
   for (let page = start; page <= end; page++) {
@@ -136,7 +134,7 @@ function renderPagination(currentPage, totalPages) {
   }
 
   if (end < totalPages) {
-    if (end < totalPages - 1) parts.push(`<span class="px-1 text-gray-400">…</span>`);
+    if (end < totalPages - 1) parts.push(`<span class="self-center px-1 text-muted">…</span>`);
     parts.push(
       `<a href="${pageHref(totalPages)}" data-page="${totalPages}" class="${btn}">${totalPages}</a>`
     );

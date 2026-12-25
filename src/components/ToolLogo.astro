@@ -1,0 +1,25 @@
+---
+import { logoTile } from '../lib/logo';
+import ToolImage from './ToolImage.astro';
+
+interface Props {
+  src: string;
+  alt?: string;
+  size?: number;
+  eager?: boolean;
+}
+
+const { src, alt = '', size = 40, eager = false } = Astro.props;
+const tile = await logoTile(src);
+---
+
+<span class={`th-logo th-logo-${tile}`} style={`--logo-size: ${size / 16}rem`}>
+  <ToolImage
+    src={src}
+    alt={alt}
+    width={size}
+    height={size}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</span>

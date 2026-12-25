@@ -30,12 +30,6 @@ const allTools = [...shTools, ...onlineTools, ...macTools]
   });
 ---
 
-<div class="space-y-6 max-w-4xl mx-auto">
-  {allTools.map(tool => (
-    <div class=" rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl border border-gray-100/50 dark:border-gray-700/50 backdrop-blur-sm">
-      <div class="p-8">
-        <ToolCard entry={tool} showFullDetails={true} />
-      </div>
-    </div>
-  ))}
+<div class="not-prose my-6 space-y-3">
+  {allTools.map(tool => <ToolCard entry={tool} showFullDetails={true} />)}
 </div>

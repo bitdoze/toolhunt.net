@@ -5,20 +5,20 @@ primary_target: "src/pages/index.astro"
 related_targets: []
 ---
 
-# Homepage surface brief
+# Homepage and site surface brief
 
-Scope: `/` homepage; Operate mode. Developers, sysadmins, and self-hosters use standard navigation, live search, collection filters, and tool links to find software quickly. Deploy target: Cloudflare Pages static assets with Node `26.15.1` pinned by `.nvmrc`; no Workers, SSR, or server-only runtime. Preserve all content, URLs, static rendering, keyboard behavior, and reduced-motion support. Real logos, descriptions, dates, categories, and pricing are the proof.
+Scope: `/` and the shared visual system used by every page; Operate mode. Developers, sysadmins, and self-hosters arrive knowing roughly what they want: search, recognise, open. Static Cloudflare Pages deploy (Node `26.15.1` via `.nvmrc`), no SSR or Workers. Preserve content, URLs, static rendering, keyboard search, filters, and reduced-motion support.
 
 ## Direction contract
 
-THESIS: ToolHunt reads like a current developer-conference program rather than a generic SaaS card catalog; collection tracks and publish dates make discovery feel curated without changing standard web controls.
+THESIS: ToolHunt is a search-first app store for software. It refuses the editorial or "program" homepage and the hero-then-scroll landing page.
 
-OWN-WORLD: A committed cobalt shell on a cool-white ground, condensed Oswald display type with Inter body copy and monospaced dates, square corners, and dense fixed-column rows. Coral marks latest items, yellow carries emphasis and active states, and blue remains the light-ground link color. Real tool logos supply the only incidental colors.
+OWN-WORLD: Near-black neutral ground, hairline-bordered surfaces, 12px cards, 8px controls, Inter only, sentence case. Colour comes from product logos; white is the primary action; the blue of the ToolHunt mark is focus and selection. The light theme mirrors it.
 
-STORY: A visitor immediately understands that this is a curated software program, scans what is new, then searches or chooses a collection track. Every row leads to a real tool; every collection link leads to a real filter.
+STORY: The visitor searches or picks a collection, recognises a tool by logo and short name, opens it, then visits the official site or an alternative.
 
-FIRST VIEWPORT: At 1440px, the standard cobalt header sits above a full-viewport cobalt hero. The left side carries a large white-and-yellow condensed headline and the standard live-search input; the right side carries five date-ordered latest-tool rows with real logos and collection labels. On phones, headline, search, then latest rows stack in that order. Signature move: Program Drop—the latest rows enter once in date order, and hover or keyboard focus inverts the corresponding date stamp. Reduced motion renders the final state immediately.
+FIRST VIEWPORT: 64px header; centred headline; a large search field as the dominant control with its `/` key; collection switcher with counts; the first rows of recently added tools visible at 1440x900. Signature move: results open in place as a command-palette list driven by arrows and Enter.
 
-FORM: Chosen form 4 of 7 grounded directions, Conference Program; seed:88437f0e9f9c8107.
+FORM: Pinned by the user's answers, reference "Raycast Store": "Compact, polished app list where logos and search lead"; homepage job "Search". seed: none (pinned)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

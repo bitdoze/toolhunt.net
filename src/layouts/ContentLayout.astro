@@ -1,7 +1,9 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import ToolCard from '../components/ToolCard.astro';
+import ToolGrid from '../components/ToolGrid.astro';
 import ToolImage from '../components/ToolImage.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import { splitTitle } from '../lib/title';
 import {
   alternativeToUrl,
   buildSoftwareApplicationJsonLd,
@@ -43,6 +45,22 @@ const socialImage = ogImageUrl(entry);
 const jsonLd = buildSoftwareApplicationJsonLd(entry);
 const sectionLabel = collectionLabel(entry.collection);
 const sectionHref = `/${entry.collection}/`;
+const { name, tagline } = splitTitle(title);
+const facts = [
+  { label: 'Collection', value: sectionLabel, href: sectionHref },
+  { label: 'Category', value: category, href: `${sectionHref}?category=${encodeURIComponent(category)}` },
+  { label: 'Pricing', value: pricing },
+  { label: 'Alternative to', value: alternativeTo, href: alternativeTo && alternativeToUrl(alternativeTo) },
+  {
+    label: 'Added',
+    value: entry.data.publishedDate.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }),
+  },
+].filter((fact) => fact.value);
 ---
 
 <BaseLayout
@@ -55,159 +73,129 @@ const sectionHref = `/${entry.collection}/`;
   section={sectionLabel}
 >
   <div class="th-container py-8 sm:py-10">
-    <nav class="mb-6 text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-2 font-medium">
-        <li><a href="/" class="hover:text-brand-blue-600 transition-colors">Home</a></li>
-        <li aria-hidden="true" class="text-slate-300 dark:text-slate-700">/</li>
-        <li>
-          <a href={sectionHref} class="hover:text-brand-blue-600 transition-colors">{sectionLabel}</a>
-        </li>
-        <li aria-hidden="true" class="text-slate-300 dark:text-slate-700">/</li>
-        <li class="font-semibold text-slate-900 dark:text-white">{title}</li>
+    <nav class="mb-6 text-sm text-muted" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-fg">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={sectionHref} class="hover:text-fg">{sectionLabel}</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-fg" aria-current="page">{name}</li>
       </ol>
     </nav>
 
-    <header class="th-card mb-8 p-6 sm:p-8">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
-        <div class="rounded-2xl border border-slate-200/90 bg-slate-50/80 p-3.5 dark:border-slate-700/80 dark:bg-slate-800/80 shrink-0">
-          <ToolImage
-            src={logo}
-            alt={`${title} logo`}
-            width={72}
-            height={72}
-            class="h-16 w-16 object-contain sm:h-[72px] sm:w-[72px]"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="mb-3 flex flex-wrap gap-2">
-            <span class="th-badge th-badge-neutral font-medium">{sectionLabel}</span>
-            <span class="th-badge th-badge-blue font-medium">{category}</span>
-            {pricing && <span class="th-badge th-badge-green font-semibold">{pricing}</span>}
-            {alternativeTo && (
-              <a href={alternativeToUrl(alternativeTo)} class="th-badge th-badge-purple hover:opacity-90 transition-opacity">
-                Alt to {alternativeTo}
-              </a>
-            )}
-          </div>
-          <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white" style="text-wrap: balance;">
-            {title}
-          </h1>
-          <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            {description}
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            {checkItUrl && (
-              <a
-                href={checkItUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="th-btn th-btn-primary px-5 py-2.5 shadow-xs"
-              >
-                Visit official site
-                <svg class="ml-1.5 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            )}
-            {alternativeTo && (
-              <a href={alternativeToUrl(alternativeTo)} class="th-btn th-btn-secondary px-5 py-2.5">
-                More alternatives to {alternativeTo}
-              </a>
-            )}
-          </div>
-        </div>
+    <header class="flex flex-col gap-5 border-b border-line pb-8 md:flex-row md:items-center md:gap-6">
+      <ToolLogo src={logo} alt={`${name} logo`} size={88} eager={true} />
+      <div class="min-w-0 flex-1">
+        <h1 class="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+          {name}
+          {tagline && (
+            <span class="mt-1 block text-lg font-normal leading-7 tracking-normal text-muted">{tagline}</span>
+          )}
+        </h1>
+        <p class="mt-3 max-w-3xl text-base leading-7 text-soft">{description}</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2 md:w-56 md:flex-col">
+        {checkItUrl && (
+          <a href={checkItUrl} target="_blank" rel="noopener noreferrer" class="th-btn th-btn-primary">
+            Visit official site
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+        )}
+        {alternativeTo && (
+          <a href={alternativeToUrl(alternativeTo)} class="th-btn th-btn-secondary">
+            Alternatives to {alternativeTo}
+          </a>
+        )}
       </div>
     </header>
 
-    <div class="mx-auto max-w-4xl">
-      <section class="mb-10">
-        <h2 class="th-section-title mb-4">Interface preview</h2>
-        <div class="th-card overflow-hidden">
-          <div class="flex items-center gap-1.5 border-b border-slate-200/80 bg-slate-100/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/50">
-            <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
-            <span class="ml-2 text-xs font-mono text-slate-400 dark:text-slate-500 truncate max-w-xs">{title.toLowerCase().replace(/[^a-z0-9]/g, '')}.app</span>
-          </div>
-          <div class="p-2 sm:p-3 bg-slate-50 dark:bg-slate-900/40">
-            <ToolImage
-              src={uiImage}
-              alt={`${title} user interface`}
-              class="w-full rounded-lg shadow-xs"
-              width={1200}
-              height={675}
-              loading="lazy"
-            />
-          </div>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div class="min-w-0">
+        <div class="th-card mb-10 overflow-hidden">
+          <ToolImage
+            src={uiImage}
+            alt={`${title} user interface`}
+            class="h-auto w-full"
+            width={1200}
+            height={675}
+            loading="eager"
+          />
         </div>
-      </section>
 
-      {
-        entry.data.youtubeId && (
-          <section class="mb-10">
-            <h2 class="th-section-title mb-4">Video overview</h2>
-            <div class="th-card relative h-0 overflow-hidden pb-[56.25%]">
-              <iframe
-                src={`https://www.youtube.com/embed/${entry.data.youtubeId}`}
-                title={`${title} video overview`}
-                class="absolute inset-0 h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                loading="lazy"
-              />
-            </div>
-          </section>
-        )
-      }
+        {
+          entry.data.youtubeId && (
+            <section class="mb-10">
+              <h2 class="th-section-title mb-3">Video overview</h2>
+              <div class="th-card relative h-0 overflow-hidden pb-[56.25%]">
+                <iframe
+                  src={`https://www.youtube.com/embed/${entry.data.youtubeId}`}
+                  title={`${title} video overview`}
+                  class="absolute inset-0 h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                />
+              </div>
+            </section>
+          )
+        }
 
-      <article class="prose prose-slate max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:text-brand-blue-600 blog-prose">
-        <slot />
-      </article>
-
-      <div class="mt-8">
-        <ToolCard entry={entry} showFullDetails={true} />
+        <article class="prose th-prose">
+          <slot />
+        </article>
       </div>
+
+      <aside class="space-y-8 lg:sticky lg:top-24 lg:self-start">
+        <section>
+          <h2 class="mb-3 text-sm font-semibold text-fg">Key features</h2>
+          <ul class="space-y-2 text-sm leading-6 text-soft">
+            {entry.data.keyFeatures.map((feature) => (
+              <li class="flex items-start gap-2">
+                <svg class="mt-1.5 h-3.5 w-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <dl class="divide-y divide-line border-t border-line text-sm">
+          {facts.map((fact) => (
+            <div class="flex items-center justify-between gap-4 py-2.5">
+              <dt class="text-muted">{fact.label}</dt>
+              <dd class="text-right text-fg">
+                {fact.href ? <a href={fact.href} class="text-accent hover:underline">{fact.value}</a> : fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
   </div>
 
   {
     sameAlternativeTools.length > 0 && alternativeTo && (
-      <div class="th-container">
-        <section class="mt-12 border-t border-slate-200/80 pt-8 dark:border-slate-800">
-          <div class="mb-5 flex items-end justify-between gap-4">
-            <h2 class="th-section-title">More alternatives to {alternativeTo}</h2>
-            <a href={alternativeToUrl(alternativeTo)} class="th-btn th-btn-secondary">
-              View all
-            </a>
-          </div>
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {sameAlternativeTools.slice(0, 3).map((tool) => (
-              <ToolCard entry={tool} />
-            ))}
-          </div>
-        </section>
-      </div>
+      <section class="th-container pb-12">
+        <div class="mb-3 flex items-center justify-between gap-4">
+          <h2 class="th-section-title">More alternatives to {alternativeTo}</h2>
+          <a href={alternativeToUrl(alternativeTo)} class="th-link">View all</a>
+        </div>
+        <ToolGrid tools={sameAlternativeTools.slice(0, 3)} eagerCount={0} />
+      </section>
     )
   }
 
   {
     categoryRelated.length > 0 && (
-      <div class="th-container">
-        <section class="mt-12 border-t border-slate-200/80 pt-8 pb-12 dark:border-slate-800">
-          <h2 class="th-section-title mb-5">
-            More {entry.collection === 'mac' ? 'Mac ' : ''}
-            {category} tools
-          </h2>
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {categoryRelated.slice(0, 3).map((tool) => (
-              <ToolCard entry={tool} />
-            ))}
-          </div>
-        </section>
-      </div>
+      <section class="th-container pb-12">
+        <h2 class="th-section-title mb-3">
+          More {entry.collection === 'mac' ? 'Mac ' : ''}
+          {category} tools
+        </h2>
+        <ToolGrid tools={categoryRelated.slice(0, 3)} eagerCount={0} />
+      </section>
     )
   }
 </BaseLayout>
-

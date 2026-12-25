@@ -21,20 +21,20 @@ function isActive(match: string) {
   <button
     id="menu-toggle"
     type="button"
-    class="inline-flex h-11 w-11 items-center justify-center rounded-none text-slate-200 transition-colors hover:bg-program-cobalt-light hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-program-cobalt lg:hidden"
+    class="th-icon-btn lg:hidden"
     aria-controls="mobile-menu"
     aria-expanded="false"
   >
     <span class="sr-only">Open main menu</span>
-    <svg id="menu-closed-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <svg id="menu-closed-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
     </svg>
-    <svg id="menu-open-icon" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <svg id="menu-open-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
     </svg>
   </button>
 
-  <div class="hidden items-center gap-1 lg:flex">
+  <div class="hidden items-center gap-0.5 lg:flex">
     {
       primary.map((item) => {
         const active = isActive(item.match);
@@ -42,10 +42,8 @@ function isActive(match: string) {
           <a
             href={item.href}
             class:list={[
-              'rounded-none px-3 py-2 font-display text-sm font-medium uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow',
-              active
-                ? 'bg-program-yellow text-program-ink'
-                : 'text-slate-200 hover:bg-program-cobalt-light hover:text-white',
+              'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              active ? 'bg-raised text-fg' : 'text-muted hover:text-fg',
             ]}
             aria-current={active ? 'page' : undefined}
           >
@@ -54,15 +52,10 @@ function isActive(match: string) {
         );
       })
     }
-    <a href="/submit/" class="th-btn th-btn-primary ml-2 rounded-none font-display uppercase tracking-wide focus-visible:ring-program-yellow focus-visible:ring-offset-program-cobalt">
-      Submit
-    </a>
+    <a href="/submit/" class="th-btn th-btn-primary mx-2 min-h-9">Submit</a>
   </div>
 
-  <div
-    id="mobile-menu"
-    class="fixed inset-x-0 top-16 z-40 hidden border-b border-program-cobalt-light bg-program-cobalt shadow-lg lg:hidden"
-  >
+  <div id="mobile-menu" class="fixed inset-x-0 top-16 z-40 hidden border-b border-line bg-surface lg:hidden">
     <div class="th-container space-y-1 py-3">
       {
         primary.map((item) => {
@@ -71,10 +64,8 @@ function isActive(match: string) {
             <a
               href={item.href}
               class:list={[
-                'block rounded-none px-3 py-2.5 font-display text-base font-medium uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow',
-                active
-                  ? 'bg-program-yellow text-program-ink'
-                  : 'text-slate-200 hover:bg-program-cobalt-light hover:text-white',
+                'flex min-h-11 items-center rounded-lg px-3 text-base font-medium',
+                active ? 'bg-raised text-fg' : 'text-soft hover:bg-raised',
               ]}
               aria-current={active ? 'page' : undefined}
             >
@@ -83,15 +74,10 @@ function isActive(match: string) {
           );
         })
       }
-      <a
-        href="/submit/"
-        class="th-btn th-btn-primary mt-2 flex w-full rounded-none font-display text-base font-semibold uppercase tracking-wide focus-visible:ring-program-yellow focus-visible:ring-offset-program-cobalt"
-      >
-        Submit a tool
-      </a>
-      <div class="grid grid-cols-2 gap-2 border-t border-program-cobalt-light pt-3">
-        <a href="/about/" class="rounded-none px-3 py-2 text-sm text-slate-300 hover:bg-program-cobalt-light hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow">About</a>
-        <a href="/contact/" class="rounded-none px-3 py-2 text-sm text-slate-300 hover:bg-program-cobalt-light hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow">Contact</a>
+      <a href="/submit/" class="th-btn th-btn-primary mt-2 flex w-full">Submit a tool</a>
+      <div class="grid grid-cols-2 gap-2 border-t border-line pt-3">
+        <a href="/about/" class="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-raised hover:text-fg">About</a>
+        <a href="/contact/" class="flex min-h-11 items-center rounded-lg px-3 text-sm text-muted hover:bg-raised hover:text-fg">Contact</a>
       </div>
     </div>
   </div>

@@ -23,55 +23,37 @@ const {
 } = Astro.props;
 
 const collections = [
-  { name: 'Self-hosted', count: shCount, href: '/sh/', code: 'SH', dot: 'bg-brand-blue-400' },
-  { name: 'AI tools', count: aiCount, href: '/ai/', code: 'AI', dot: 'bg-program-coral' },
-  { name: 'Online tools', count: toolsCount, href: '/tools/', code: 'WEB', dot: 'bg-program-yellow' },
-  { name: 'Mac apps', count: macCount, href: '/mac/', code: 'MAC', dot: 'bg-brand-purple-300' },
-  { name: 'Alternatives', count: alternativesCount, href: '/alternatives/', code: 'ALT', dot: 'bg-brand-pink-300' },
-] as const;
+  { name: 'Self-hosted', count: shCount, href: '/sh/' },
+  { name: 'Mac apps', count: macCount, href: '/mac/' },
+  { name: 'AI tools', count: aiCount, href: '/ai/' },
+  { name: 'Online tools', count: toolsCount, href: '/tools/' },
+  { name: 'Alternatives', count: alternativesCount, href: '/alternatives/' },
+];
 ---
 
-<section class="th-program-hero dark relative overflow-hidden border-b border-white/10 bg-program-cobalt text-white">
-  <div class="th-container flex min-h-[calc(100vh-4rem)] flex-col justify-center py-12 sm:py-14 lg:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(28rem,1fr)] lg:gap-x-12">
-      <div class="th-hero-copy max-w-3xl lg:col-start-1 lg:row-start-1 lg:self-center">
-        <h1 class="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white" style="text-wrap: balance;">
-          Find the right{' '}
-          <span class="block">tool for your</span>{' '}
-          <span class="mt-2 block text-program-yellow">workflow</span>
-        </h1>
-        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Search self-hosted apps, online utilities, Mac applications, and privacy-first software alternatives with setup guides.
-        </p>
-      </div>
+<section class="relative isolate">
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,var(--th-tint),transparent)]" aria-hidden="true"></div>
+  <div class="th-container pb-10 pt-12 text-center sm:pt-16">
+    <h1 class="text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-fg">
+      Find the right tool for your workflow
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-muted">
+      Search self-hosted apps, online utilities, Mac applications, and privacy-first software alternatives with setup guides.
+    </p>
 
-      <div class="mt-10 lg:col-span-2 lg:col-start-1 lg:row-start-2">
-        <SearchBar
-          tools={searchIndex}
-          mode="global"
-          placeholder="Search the program..."
-        />
-      </div>
-
-      <div class="mt-10 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:self-center" data-home-collections>
-        <slot name="latest" />
-      </div>
-
-      <nav aria-label={`Catalog tracks for ${totalTools} tools`} class="mt-10 grid grid-cols-2 gap-2 border-t border-white/15 pt-6 sm:grid-cols-3 lg:col-span-2 lg:row-start-3 lg:grid-cols-5">
-        {
-          collections.map((item) => (
-            <a
-              href={item.href}
-              class="group flex min-h-12 items-center gap-2 rounded-none border border-white/15 bg-white/5 px-3 py-2 transition-colors last:col-span-2 hover:border-program-yellow hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow sm:last:col-span-1"
-            >
-              <span class:list={['h-2 w-2 shrink-0 rounded-full', item.dot]} aria-hidden="true"></span>
-              <span class="hidden font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:inline">{item.code}</span>
-              <span class="flex-1 text-xs font-semibold text-white">{item.name}</span>
-              <span class="font-mono text-xs font-bold tabular-nums text-program-yellow">{item.count}</span>
-            </a>
-          ))
-        }
-      </nav>
+    <div class="mx-auto mt-8 max-w-2xl">
+      <SearchBar tools={searchIndex} mode="global" placeholder={`Search ${totalTools} tools...`} />
     </div>
+
+    <nav aria-label="Collections" class="mt-5 flex flex-wrap justify-center gap-2" data-home-collections>
+      {
+        collections.map((item) => (
+          <a href={item.href} class="th-pill">
+            {item.name}
+            <span class="text-xs tabular-nums text-muted">{item.count}</span>
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </section>

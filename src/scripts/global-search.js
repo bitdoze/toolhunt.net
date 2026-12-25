@@ -1,4 +1,5 @@
 import Fuse from 'fuse.js';
+import { splitTitle } from '../lib/title';
 
 function initGlobalSearch(root) {
   if (!(root instanceof HTMLElement) || root.dataset.bound === 'true') return;
@@ -45,7 +46,7 @@ function initGlobalSearch(root) {
       { name: 'alternativeTo', weight: 0.1 },
       { name: 'keyFeatures', weight: 0.1 },
     ],
-    threshold: 0.35,
+    threshold: 0.25,
     ignoreLocation: true,
     minMatchCharLength: 2,
   });
@@ -72,20 +73,11 @@ function initGlobalSearch(root) {
     window.history.replaceState({}, '', url);
   }
 
-  function badge(text, className) {
-    const el = document.createElement('span');
-    el.className = className;
-    el.textContent = text;
-    return el;
-  }
-
   function setActive(index) {
     const cards = Array.from(grid.querySelectorAll('[data-result-card]'));
     activeIndex = index;
     cards.forEach((card, i) => {
       const isActive = i === activeIndex;
-      card.classList.toggle('ring-2', isActive);
-      card.classList.toggle('ring-program-yellow', isActive);
       card.setAttribute('aria-selected', isActive ? 'true' : 'false');
       if (isActive) {
         card.scrollIntoView({ block: 'nearest' });
@@ -102,75 +94,53 @@ function initGlobalSearch(root) {
     return 'Alternative';
   }
 
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+
   function card(tool, index) {
     const item = document.createElement('li');
-    item.className = 'border-b border-program-cobalt-light last:border-b-0';
     item.setAttribute('role', 'presentation');
 
-    const a = document.createElement('a');
+    const a = element(
+      'a',
+      'flex min-h-14 items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-raised aria-selected:bg-tint'
+    );
     a.href = `/${tool.collection}/${tool.id}/`;
     a.id = `search-result-${index}`;
     a.dataset.resultCard = 'true';
     a.setAttribute('role', 'option');
     a.setAttribute('aria-selected', 'false');
-    a.className =
-      'group grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-program-cobalt-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-program-yellow sm:grid-cols-[3rem_minmax(0,1fr)_auto]';
 
-    const logoWrap = document.createElement('div');
-    logoWrap.className =
-      'flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-program-cobalt-light bg-white p-2';
-
+    const logo = element('span', `th-logo th-logo-${tool.tile}`);
+    logo.style.setProperty('--logo-size', '2rem');
     const img = document.createElement('img');
     img.src = tool.logo;
-    img.alt = `${tool.title} logo`;
+    img.alt = '';
     img.width = 32;
     img.height = 32;
-    img.className = 'h-8 w-8 object-contain';
     img.loading = 'lazy';
     img.decoding = 'async';
-    logoWrap.append(img);
+    logo.append(img);
 
-    const meta = document.createElement('div');
-    meta.className = 'min-w-0';
+    const { name, tagline } = splitTitle(tool.title);
+    const text = element('span', 'min-w-0 flex-1');
+    const note = tool.alternativeTo ? `Alternative to ${tool.alternativeTo}. ` : '';
+    text.append(
+      element('span', 'block truncate text-sm font-semibold text-fg', name),
+      element('span', 'block truncate text-sm text-muted', `${note}${tagline || tool.description}`)
+    );
 
-    const title = document.createElement('h3');
-    title.className =
-      'line-clamp-2 font-display text-xl font-medium uppercase leading-none tracking-wide text-white transition-colors group-hover:text-program-yellow';
-    title.textContent = tool.title;
+    const meta = element('span', 'hidden shrink-0 text-right text-xs text-muted sm:block');
+    meta.append(
+      element('span', 'block', collectionLabel(tool.collection)),
+      element('span', 'block', [tool.category, tool.pricing].filter(Boolean).join(' · '))
+    );
 
-    const metaLine = document.createElement('p');
-    metaLine.className = 'mt-1 line-clamp-1 text-xs font-medium uppercase tracking-wide text-slate-400';
-    metaLine.textContent = [collectionLabel(tool.collection), tool.category].filter(Boolean).join(' · ');
-
-    const desc = document.createElement('p');
-    desc.className = 'mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300';
-    desc.textContent = tool.description;
-
-    meta.append(title, metaLine, desc);
-
-    if (tool.alternativeTo) {
-      const alt = document.createElement('p');
-      alt.className = 'mt-2 border-t border-program-cobalt-light pt-2 text-xs font-medium text-slate-400';
-      alt.textContent = `Alternative to ${tool.alternativeTo}`;
-      meta.append(alt);
-    }
-
-    a.append(logoWrap, meta);
-
-    if (tool.pricing) {
-      const pricingClass =
-        tool.pricing === 'Free'
-          ? 'text-program-yellow'
-          : tool.pricing === 'Paid'
-            ? 'text-white'
-            : 'text-slate-300';
-      const pricing = badge(
-        tool.pricing,
-        `${pricingClass} col-start-2 row-start-2 font-mono text-xs font-semibold uppercase tracking-wider sm:col-start-3 sm:row-start-1`
-      );
-      a.append(pricing);
-    }
-
+    a.append(logo, text, meta);
     item.append(a);
     return item;
   }
@@ -258,23 +228,13 @@ function initGlobalSearch(root) {
   clearResultsBtn?.addEventListener('click', clearSearch);
   emptyResetBtn?.addEventListener('click', clearSearch);
 
+  // The page is static, so a ?q= link can only be applied here.
+  input.value ||= new URLSearchParams(window.location.search).get('q') ?? '';
   if (input.value.trim()) {
     render(input.value);
   } else {
     setBrowsing(false);
   }
-
-  // Global hotkey handler: '/' or 'Cmd/Ctrl+K' focuses search
-  window.addEventListener('keydown', (event) => {
-    const isEditing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(
-      (event.target instanceof HTMLElement && event.target.tagName) || ''
-    );
-    if ((event.key === '/' && !isEditing) || ((event.metaKey || event.ctrlKey) && event.key === 'k')) {
-      event.preventDefault();
-      input.focus();
-      input.select();
-    }
-  });
 }
 
 function boot() {

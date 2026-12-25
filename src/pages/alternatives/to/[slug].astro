@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ToolCard from '../../../components/ToolCard.astro';
+import ToolGrid from '../../../components/ToolGrid.astro';
 import {
   alternativeToUrl,
   getAlternativeGroups,
@@ -43,49 +43,38 @@ const jsonLd = {
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} section="Alternatives">
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <nav class="mb-6 text-sm text-gray-500 dark:text-gray-400" aria-label="Breadcrumb">
+  <div class="th-container py-8 sm:py-10">
+    <nav class="mb-6 text-sm text-muted" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2">
-        <li><a href="/" class="hover:text-brand-blue-600">Home</a></li>
+        <li><a href="/" class="hover:text-fg">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/alternatives/" class="hover:text-brand-blue-600">Alternatives</a></li>
+        <li><a href="/alternatives/" class="hover:text-fg">Alternatives</a></li>
         <li aria-hidden="true">/</li>
-        <li class="text-gray-900 dark:text-white">{group.name}</li>
+        <li class="font-medium text-fg" aria-current="page">{group.name}</li>
       </ol>
     </nav>
 
-    <header class="mb-10 max-w-3xl">
-      <p class="text-sm font-semibold uppercase tracking-wide text-brand-blue-600 dark:text-brand-blue-400">
-        Alternatives
-      </p>
-      <h1 class="mt-2 text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
-        Best alternatives to {group.name}
-      </h1>
-      <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
-        {description}
-      </p>
-      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" aria-live="polite">
+    <header class="mb-8 max-w-3xl">
+      <h1 class="th-title">Best alternatives to {group.name}</h1>
+      <p class="mt-3 text-base leading-7 text-muted">{description}</p>
+      <p class="mt-2 text-sm text-muted">
         {group.tools.length} matching tool{group.tools.length === 1 ? '' : 's'}
       </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {group.tools.map((tool) => (
-        <ToolCard entry={tool} />
-      ))}
-    </div>
+    <ToolGrid tools={group.tools} />
 
-    <div class="mt-12 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 bg-white/70 dark:bg-gray-800/60">
-      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Looking for more?</h2>
-      <p class="mt-2 text-gray-600 dark:text-gray-300">
+    <div class="th-card mt-12 p-6">
+      <h2 class="th-section-title">Looking for more?</h2>
+      <p class="mt-1 text-sm text-muted">
         Browse all self-hosted apps, online tools, and Mac apps, or submit a tool we missed.
       </p>
-      <div class="mt-4 flex flex-wrap gap-3">
-        <a href="/sh/" class="inline-flex px-4 py-2 rounded-lg bg-brand-blue-600 text-white text-sm font-medium hover:bg-brand-blue-700">Self-hosted Apps</a>
-        <a href="/tools/" class="inline-flex px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600">Online Tools</a>
-        <a href="/mac/" class="inline-flex px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600">Mac Apps</a>
-        <a href="/submit/" class="inline-flex px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600">Submit a tool</a>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="/sh/" class="th-btn th-btn-primary">Self-hosted Apps</a>
+        <a href="/tools/" class="th-btn th-btn-secondary">Online Tools</a>
+        <a href="/mac/" class="th-btn th-btn-secondary">Mac Apps</a>
+        <a href="/submit/" class="th-btn th-btn-secondary">Submit a tool</a>
       </div>
     </div>
-  </main>
+  </div>
 </BaseLayout>

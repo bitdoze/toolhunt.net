@@ -84,6 +84,7 @@ Do not invent free-form category strings.
 
 ## Writing style
 
+- Write titles as `Name - Tagline` or `Name: tagline`; lists show the name first (`src/lib/title.ts`). Visual rules are in `DESIGN.md`.
 - Keep description natural and specific.
 - Mention what the tool is best for.
 - Use clear feature bullets.

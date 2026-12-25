@@ -46,7 +46,7 @@ const jsonLdBlocks = Array.isArray(pageJsonLd) ? pageJsonLd : [pageJsonLd];
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,10 +54,7 @@ const jsonLdBlocks = Array.isArray(pageJsonLd) ? pageJsonLd : [pageJsonLd];
       (() => {
         try {
           const stored = localStorage.getItem("color-theme");
-          const prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-          const isDark = stored ? stored === "dark" : prefersDark;
+          const isDark = stored !== "light";
           document.documentElement.classList.toggle("dark", isDark);
           document.documentElement.style.colorScheme = isDark
             ? "dark"
@@ -157,12 +154,10 @@ const jsonLdBlocks = Array.isArray(pageJsonLd) ? pageJsonLd : [pageJsonLd];
       })();
     </script>
   </head>
-  <body
-    class="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white flex flex-col"
-  >
+  <body class="flex min-h-screen flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-brand-blue-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-action focus:px-4 focus:py-2 focus:text-on-action"
     >
       Skip to content
     </a>

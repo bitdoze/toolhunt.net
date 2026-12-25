@@ -1,282 +1,166 @@
 ---
 name: "ToolHunt"
-description: "A static software catalog presented as a current developer-conference program"
+description: "A search-first app store for self-hosted apps, Mac software and online tools"
 colors:
-  primary: "#2563eb"
-  program-cobalt: "#17233c"
-  program-cobalt-light: "#223252"
-  program-coral: "#ff5a36"
-  program-coral-hover: "#e94f2b"
-  program-coral-ink: "#b83a22"
-  program-yellow: "#ffd84d"
-  program-paper: "#f4f7fb"
-  program-ink: "#101828"
-  dark-surface: "#0f172a"
-  dark-page: "#020617"
-  light-surface: "#ffffff"
-  border-light: "#e2e8f0"
-  border-dark: "#334155"
-  text-muted: "#64748b"
-  brand-green: "#16a34a"
-  brand-purple: "#9333ea"
-  brand-indigo: "#4f46e5"
-  brand-pink: "#ec4899"
+  page: "#08090a"
+  surface: "#0f1012"
+  raised: "#191a1e"
+  line: "rgb(255 255 255 / 0.09)"
+  line-strong: "rgb(255 255 255 / 0.19)"
+  fg: "#f4f4f5"
+  soft: "#c6c8ce"
+  muted: "#969aa3"
+  accent: "#82adff"
+  action: "#ececee"
+  on-action: "#0b0c0e"
+  page-light: "#f7f7f8"
+  surface-light: "#ffffff"
+  raised-light: "#efeff1"
+  line-light: "rgb(17 18 20 / 0.1)"
+  line-strong-light: "rgb(17 18 20 / 0.2)"
+  fg-light: "#141518"
+  soft-light: "#3d4047"
+  muted-light: "#5f636b"
+  accent-light: "#1d5bd8"
+  action-light: "#16171a"
+  on-action-light: "#ffffff"
+  logo-tile-light: "#f4f4f5"
+  logo-tile-dark: "#1c1d21"
 typography:
   display:
-    fontFamily: "'Oswald Variable', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(2.75rem, 7vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 0.95
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "'Oswald Variable', 'Arial Narrow', sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 700
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 5vw, 3rem)"
+    fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: "0.01em"
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
+  section:
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
   title:
-    fontFamily: "'Oswald Variable', 'Arial Narrow', sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "normal"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.33
   body:
-    fontFamily: "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "normal"
-  label:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-    fontSize: "0.625rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.05em"
-  metadata:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-    fontSize: "0.6875rem"
-    fontWeight: 500
-    lineHeight: 1.5
-    letterSpacing: "0.025em"
-  article:
-    fontFamily: "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: "1.0625rem"
+    lineHeight: 1.75
+  card-body:
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.8
-    letterSpacing: "normal"
+    lineHeight: 1.7
+  label:
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
 rounded:
-  sm: "0px"
-  md: "0px"
-  full: "9999px"
+  chip: "6px"
+  control: "8px"
+  card: "12px"
 spacing:
   xs: "4px"
   sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
   2xl: "40px"
-  3xl: "48px"
-  4xl: "64px"
-  5xl: "80px"
+  section: "56px"
 components:
   button-primary:
-    backgroundColor: "{colors.program-coral}"
-    textColor: "{colors.program-cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "8px 16px"
-    height: "44px"
-  button-primary-hover:
-    backgroundColor: "{colors.program-coral-hover}"
-    textColor: "{colors.program-cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "8px 16px"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.on-action}"
+    rounded: "{rounded.control}"
     height: "44px"
   button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.program-cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "8px 16px"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.control}"
     height: "44px"
   input-search:
-    backgroundColor: "{colors.light-surface}"
-    textColor: "{colors.program-cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "16px 48px 16px 44px"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.card}"
     height: "60px"
   card-tool:
-    backgroundColor: "transparent"
-    textColor: "{colors.program-ink}"
-    rounded: "{rounded.sm}"
-    padding: "16px 0"
-  badge-date:
-    backgroundColor: "{colors.program-coral}"
-    textColor: "{colors.program-cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "4px 8px"
-    height: "32px"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  chip:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.soft}"
+    rounded: "{rounded.chip}"
 ---
 
 # Design System: ToolHunt
 
 ## Overview
 
-**Creative North Star: "The Conference Program"**
+**Creative North Star: "The App Store for Your Stack"**
 
-ToolHunt reads like a current developer-conference program rather than a generic SaaS card catalog. A committed cobalt shell, condensed uppercase headlines, coral date stamps, and dense track rows make the catalog feel curated. Standard navigation, search inputs, links, and semantic lists keep the work familiar.
-
-Cool paper grounds long scanning sessions while cobalt frames discovery. Coral marks latest items and primary actions, yellow carries emphasis and active states, and blue carries links on light grounds. Real tool logos supply the only incidental color.
+People arrive knowing roughly what they want. They search, recognise a logo and a short name, and open it. The reference for craft is the Raycast Store: quiet neutral surfaces, compact rows and cards, and search as the largest control.
 
 **Key Characteristics:**
-- **Committed cobalt shell** across the header, discovery hero, and closing band.
-- **Condensed program typography** with Inter for reading and monospace only for data.
-- **Fixed-column program rows** that respond to their container instead of the viewport.
-- **Date-ordered latest tools** with real logos, collection labels, and direct links.
-- **Square structural rules** instead of rounded card shells and pill filters.
-- **One authored Program Drop entrance** with an immediate reduced-motion final state.
+- Search first: on the homepage the field is in the first screen and results open in place.
+- Product logos supply the colour. The interface stays neutral.
+- Lists lead with the short name; the tagline and description follow.
+- Dark by default, with a matching light theme behind the header toggle.
 
 ## Colors
 
-The palette assigns every accent a job. Cobalt owns the shell, coral owns newness and action, yellow owns emphasis and state, and blue owns light-ground links.
+Tokens live in `src/styles/global.css` as `--th-*` variables and are exposed to Tailwind as `bg-page`, `bg-surface`, `bg-raised`, `border-line`, `text-fg`, `text-soft`, `text-muted`, `text-accent`, `bg-tint` and `bg-action`. The `-light` entries above are the values of the same tokens in the light theme.
 
-### Primary
-- **Program Cobalt** (`var(--th-program-cobalt)`): Header, hero, closing band, strong section rules, and text on coral or yellow.
-- **Link Blue** (`var(--th-color-primary)`): Text links, underlines, and focus rings on light grounds.
+- **Neutrals** (`page`, `surface`, `raised`, `line`): ground, cards, hover and hairlines.
+- **Text** (`fg`, `soft`, `muted`): names, reading copy, metadata.
+- **Accent** (`accent`, `tint`): the blue of the ToolHunt mark, for focus, links in text and the selected search result.
+- **Action** (`action`): the single primary button on a view is near-white on dark, near-black on light.
 
-### Secondary
-- **Signal Coral** (`var(--th-program-coral)`): Latest date stamps and primary actions. Coral Hover handles interaction; Coral Ink preserves contrast for small text on light grounds.
-- **Program Yellow** (`var(--th-program-yellow)`): Headline emphasis, active navigation, counts, keyboard focus, and selected rows on dark grounds.
-- **Cobalt Raised** (`var(--th-program-cobalt-light)`): Hover surfaces, mobile-menu separators, and subtle boundaries inside the cobalt shell.
-
-### Tertiary
-- **Category Green, Purple, Indigo, and Pink** (`var(--th-color-brand-green)`, `var(--th-color-brand-purple)`, `var(--th-color-brand-indigo)`, `var(--th-color-brand-pink)`): Small collection identifiers only. Text labels always accompany color.
-
-### Neutral
-- **Cool Paper** (`var(--th-program-paper)`): Light page ground.
-- **Program Ink** (`var(--th-program-ink)`): Primary text on light grounds.
-- **Dark Page and Dark Surface** (`var(--th-page)` and `var(--th-surface)` in dark mode): Dark reading grounds.
-- **Light Surface** (`var(--th-surface)` in light mode): Search fields and logo plates.
-- **Muted Slate** (`var(--th-muted)`): Secondary text, metadata, scrollbars, and placeholders.
-- **Light and Dark Borders** (`var(--th-border)`): Structural dividers.
-
-### Named Rules
-**The Color With a Job Rule.** Coral means latest or action, yellow means emphasis or state, and blue means a light-ground link. Color never carries meaning without a text label.
-**The Real Logo Rule.** Real product logos supply incidental color. Decorative gradients and multicolor ornament do not belong to the system.
+**The Logo Colour Rule.** Don't add category hues or decorative colour. If a screen needs colour, it comes from the tools.
 
 ## Typography
 
-**Display Font:** Oswald Variable, with Arial Narrow and sans-serif fallbacks
-**Body Font:** Inter Variable, with system sans-serif fallbacks
-**Label/Mono Font:** ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace
-
-**Character:** Condensed, uppercase display type gives the catalog a program rhythm. Inter keeps descriptions and documentation quiet and readable. Monospace is reserved for dates, counts, track codes, pricing, and other tabular data. Both variable fonts are self-hosted with `font-display: swap` and unicode-range subsetting.
-
-### Hierarchy
-- **Display**: Hero and closing headlines. Large screens use three intentional lines; smaller screens fluidly preserve the same phrase order without orphaned words.
-- **Headline**: Section titles and collection track names, set in uppercase Oswald with balanced wrapping.
-- **Title**: Tool names in cards, search results, and latest rows. Wide rows favor one line; phone latest rows may use two. Full titles remain in the DOM and in a `title` attribute when visually truncated.
-- **Body**: Descriptions, filters, and documentation prose, capped at 65–75ch for reading.
-- **Label**: Dates, counts, track codes, and other compact uppercase data labels.
-- **Metadata**: Collection, category, pricing, and alternative metadata in small monospace type.
-- **Article**: Long-form blog reading with generous line height.
-
-### Named Rules
-**The Condensed Display Rule.** Oswald is for display and tool titles, Inter is for reading, and monospace is for data—not a decorative technical costume.
-**The Intentional Line Rule.** Display line breaks are authored and measured against the actual column, not left to accidental wrapping.
-**The Balanced Line Rule.** H1–H3 use `text-wrap: balance` while intentional display spans preserve phrase order.
+Inter Variable only, self-hosted. Sentence case everywhere. No condensed, uppercase or monospace display type; monospace is for code blocks.
 
 ## Layout
 
-The container is a centered `max-w-7xl` grid with responsive horizontal padding. The header, discovery hero, and closing band are full-bleed cobalt; reading content stays on cool paper or the dark page ground.
-
-At `lg`, the hero places headline and search on the left and five date-ordered latest rows on the right. Below `lg`, headline, search, latest rows, and catalog tracks stack in that order. Track links repack from two columns to three to five, with the final phone cell spanning the row.
-
-Tool cards use container queries at `42rem` and `56rem`, not viewport breakpoints. Narrow related cards stack logo, title, description, and actions; wide homepage rows restore the fixed program columns. Category filters and tool rails use semantic rows and standard links rather than nested card containers.
-
-Sections use a consistent bottom rhythm, with tighter metadata groups and larger separation between program tracks. Every tool row renders in static and full-page output; `content-visibility: auto` is not used.
-
-### Named Rules
-**The Container Before Viewport Rule.** Card columns respond to the space the card actually has, preventing related-grid overflow.
-**The Static Render Rule.** Every tool remains present in static HTML, print, and full-page captures without requiring scroll-triggered rendering.
+A `max-w-6xl` container (`.th-container`). Tool grids are one column on phones, two from `sm`, three from `lg` (listing pages with a filter sidebar: three from `xl`). Listing pages put title, then search, then filters beside results; on phones the filters collapse behind a button. Detail pages pair the screenshot and article with a 17rem sidebar of key features and facts. Sections are 56px apart.
 
 ## Elevation & Depth
 
-The system is flat by default. Depth comes from full-width cobalt bands, structural rules, tonal row backgrounds, and date stamps—not fuzzy card shadows. Card rest and card hover shadows are both `none`.
-
-Box shadows are reserved for functional focus and selection: the search focus ring uses a four-pixel yellow alpha wash, and the selected search result uses an inset two-pixel yellow ring. Clear-button hover uses a low-alpha cobalt wash. These are state indicators, not decoration.
-
-### Shadow Vocabulary
-- **Card Rest** (`none`): Flat structural rows.
-- **Card Hover** (`none`): Color and border changes carry interaction.
-- **Search Focus** (`0 0 0 4px rgb(255 216 77 / 0.22)`): Visible keyboard focus on the search field.
-- **Selected Result** (`inset 0 0 0 2px var(--th-program-yellow)`): Keyboard-selected search row.
-
-### Named Rules
-**The Flat Program Rule.** Do not add ambient card shadows or hard offset shadows; structure and tone carry depth.
-**The Focus With Purpose Rule.** Alpha washes appear only for focus, hover, or selection and always have a visible non-color state cue.
+No shadows. Depth is one step of surface tone plus a 1px line. The header is translucent with a backdrop blur because content scrolls under it. The only glow is a faint accent wash behind the homepage search.
 
 ## Shapes
 
-Cards, buttons, inputs, navigation items, and date stamps use square corners (`0`). Fully round geometry is limited to small status dots. Structural borders are one or two pixels, with stronger two-pixel rules at the start of tool rows and section groups.
-
-Clip-path is used only in the one-time Program Drop entrance. Reduced-motion mode removes the clip, transform, filter, and animation so the final row is immediately visible.
+6px chips, 8px controls, 12px cards and the search field. Logo tiles use a radius of 24% of their size.
 
 ## Components
 
-### Buttons
-- **Shape:** Square, minimum 44px target height, 8px 16px padding.
-- **Primary:** Coral background with cobalt text; hover moves to Coral Hover and lifts by one pixel.
-- **Secondary:** Transparent background, cobalt border and text on light grounds; yellow hover fill.
-- **Ghost:** Underlined text link with a contrasting hover color rather than a button shell.
-- **Focus:** Two-pixel visible ring with offset; yellow on cobalt and dark surfaces.
-
-### Chips & Badges
-- **Style:** Square, compact monospace uppercase labels; no pill filters.
-- **Date Stamp:** Coral with cobalt text; hover and keyboard focus invert to yellow.
-- **Category Identifier:** Small text label or status dot paired with an explicit collection name.
-
-### Cards / Containers
-- **Corner Style:** Square with a strong top rule instead of a rounded container.
-- **Background:** Transparent on the page ground; cobalt-raised or low-alpha white only for interaction.
-- **Shadow Strategy:** None at rest or hover.
-- **Internal Padding:** Sixteen pixels vertically, with grid gaps determined by the container query.
-
-### Inputs / Fields
-- **Style:** White field, two-pixel light border, square corners, 60px height, and high-contrast placeholder text.
-- **Focus:** Yellow border plus a four-pixel alpha ring; the `/` hint uses a yellow key cap on the program hero.
-- **Clear:** A 44px target with a low-alpha cobalt hover wash.
-- **Results:** A single-column semantic listbox with stable option IDs, keyboard selection, empty-state recovery, and Escape/clear restoration.
-
-### Navigation
-- **Style:** Solid cobalt header with a white-backed real logo and Oswald wordmark.
-- **Default / Hover:** Light slate links with cobalt-raised hover surfaces.
-- **Active:** Yellow background with program-ink text and `aria-current="page"`.
-- **Mobile:** Solid cobalt menu, square links, explicit expanded state, and no translucent text bleed.
-
-### Latest Program Rows
-Five date-ordered links with coral date stamps, real logos from `sm` upward, collection/category metadata, and direct tool URLs. Program Drop staggers rows once in date order; hover or keyboard focus inverts the date stamp. Reduced motion renders every row in its final state immediately.
-
-### Tool Cards
-Real logo, Oswald title, monospace metadata, description, pricing, alternative text, detail link, and optional official-site action. Container queries preserve readable title widths in related grids and fixed program columns in wide rails. External actions remain above the stretched detail link.
-
-### Category Tracks
-Track codes SH, AI, WEB, MAC, and ALT introduce standard underlined category links and a view-section action. Rows have no outer card and no pill chips; touch targets remain at least 44px high.
+- **Tool card** (`ToolCard.astro`): logo, short name, collection and category, two lines of description, pricing and alternative chips. The whole card links to the tool; the arrow button goes to the official site.
+- **Logo tile** (`ToolLogo.astro`, `src/lib/logo.ts`): each logo is measured at build time. Opaque logos fill the tile; dark artwork gets a light tile and light artwork a dark one, so every logo reads in both themes.
+- **Titles** (`src/lib/title.ts`): `Name - Tagline` and `Name: tagline` split so the name leads. Keep writing content titles in that form.
+- **Search palette** (`SearchBar.astro`, `global-search.js`): `/` or Cmd/Ctrl+K focuses, arrows move, Enter opens, Escape clears. Selected row uses `tint`.
+- **Buttons:** `.th-btn` with `-primary` or `-secondary`; `.th-icon-btn` for icon-only; `.th-pill` for navigational chips; `.th-chip` for labels.
+- **Prose:** `prose th-prose`. Embedded tool cards inside prose sit in `not-prose`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** maintain at least 4.5:1 contrast for body text, metadata, placeholders, and small labels in both themes.
-- **Do** self-host variable fonts with swap and unicode-range subsetting.
-- **Do** keep navigation, search, filters, and links as standard semantic web controls.
-- **Do** preserve full tool names in the DOM and a `title` attribute when visual space requires truncation.
-- **Do** use container queries for reusable cards and viewport media queries for page shells.
-- **Do** render the final state immediately under `prefers-reduced-motion: reduce`.
-- **Do** keep every tool row in static and full-page renders.
-- **Do** deploy the static `dist/` output to Cloudflare Pages with the Node version pinned in `.nvmrc`.
+- **Do** keep search as the most prominent control on the homepage.
+- **Do** use `ToolLogo` for any logo and `ToolCard` for any tool in a grid.
+- **Do** keep targets at 44px on touch and visible focus rings.
+- **Do** keep every tool row in the static HTML.
 
 ### Don't:
-- **Don't** use gradient text, decorative grid overlays, glass blur, or hard offset shadows.
-- **Don't** add side-accent stripes, oversized pill cards, or nested card containers.
-- **Don't** add eyebrow kickers or numbered markers unless the sequence itself carries information.
-- **Don't** use monospace as decoration or category hues as primary-action colors.
-- **Don't** use `content-visibility: auto` for tool rows; it removes content from static and full-page renders.
-- **Don't** introduce Workers, SSR, or server-only runtime dependencies into this static catalog.
+- **Don't** use coloured header or hero bands, large condensed headlines or date stamps.
+- **Don't** add eyebrow labels above headings.
+- **Don't** add gradient text, card shadows or side-accent stripes.
+- **Don't** introduce Workers, SSR or server-only runtime dependencies.

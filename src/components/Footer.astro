@@ -1,119 +1,90 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { getLatestTools, toolUrl } from '../lib/content';
-import ToolImage from './ToolImage.astro';
+import { splitTitle } from '../lib/title';
+import ToolLogo from './ToolLogo.astro';
 
 const currentYear = new Date().getFullYear();
 const latestTools = (await getLatestTools()).slice(0, 5);
+
+const catalog = [
+  { href: '/latest/', label: 'Latest tools' },
+  { href: '/sh/', label: 'Self-hosted apps' },
+  { href: '/ai/', label: 'AI tools' },
+  { href: '/tools/', label: 'Online tools' },
+  { href: '/mac/', label: 'Mac apps' },
+  { href: '/alternatives/', label: 'Alternatives' },
+  { href: '/blog/', label: 'Blog' },
+];
+
+const social = [
+  { href: 'https://twitter.com/bitdoze', label: 'Twitter', icon: 'mdi:twitter' },
+  { href: 'https://bsky.app/profile/bitdoze.com', label: 'Bluesky', icon: 'mdi:web' },
+  { href: 'https://www.youtube.com/channel/UCGsUtKhXsRrMvYAWm8q0bCg', label: 'YouTube', icon: 'mdi:youtube' },
+  { href: 'https://github.com/bitdoze', label: 'GitHub', icon: 'mdi:github' },
+];
+
+const site = [
+  { href: '/rss.xml', label: 'RSS' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/submit/', label: 'Submit' },
+];
+
+const linkClass = 'flex min-h-9 items-center text-sm text-muted transition-colors hover:text-fg';
 ---
 
-<footer class="mt-auto border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+<footer class="mt-auto border-t border-line">
   <div class="th-container py-12">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3">
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Catalog
-        </h3>
-        <ul class="mt-4 space-y-3">
-          <li>
-            <a href="/latest/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Latest tools
-            </a>
-          </li>
-          <li>
-            <a href="/sh/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Self-hosted apps
-            </a>
-          </li>
-          <li>
-            <a href="/ai/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              AI tools
-            </a>
-          </li>
-          <li>
-            <a href="/tools/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Online tools
-            </a>
-          </li>
-          <li>
-            <a href="/mac/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Mac apps
-            </a>
-          </li>
-          <li>
-            <a href="/alternatives/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Alternatives
-            </a>
-          </li>
-          <li>
-            <a href="/blog/" class="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-              Blog
-            </a>
-          </li>
+        <div class="flex items-center gap-2">
+          <img src="/images/logo.svg" alt="" class="h-7 w-7" width="32" height="32" />
+          <span class="text-base font-semibold tracking-tight text-fg">ToolHunt</span>
+        </div>
+        <p class="mt-3 max-w-xs text-sm leading-6 text-muted">
+          Discover and compare self-hosted apps, online tools, Mac software, and alternatives.
+        </p>
+        <div class="-ml-3 mt-3 flex gap-1">
+          {
+            social.map((item) => (
+              <a href={item.href} class="th-icon-btn" aria-label={item.label}>
+                <Icon name={item.icon} class="h-5 w-5" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-fg">Catalog</h3>
+        <ul class="mt-3">
+          {catalog.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
         </ul>
       </div>
 
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          <a href="/latest/" class="transition-colors hover:text-slate-900 dark:hover:text-white">Latest tools</a>
-        </h3>
-        <ul class="mt-4 space-y-3">
+        <h3 class="text-sm font-semibold text-fg">Latest tools</h3>
+        <ul class="mt-3 space-y-1">
           {
             latestTools.map((tool) => (
               <li>
-                <a href={toolUrl(tool)} class="flex items-center gap-3 group">
-                  <ToolImage
-                    src={tool.data.logo}
-                    alt={tool.data.title}
-                    width={32}
-                    height={32}
-                    class="h-8 w-8 rounded-lg border border-slate-200 bg-slate-50 object-contain p-0.5 dark:border-slate-700 dark:bg-slate-800"
-                  />
-                  <span class="truncate text-sm text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-300 dark:group-hover:text-white">
-                    {tool.data.title}
-                  </span>
+                <a href={toolUrl(tool)} class={`${linkClass} gap-3`} title={tool.data.title}>
+                  <ToolLogo src={tool.data.logo} size={24} />
+                  <span class="truncate">{splitTitle(tool.data.title).name}</span>
                 </a>
               </li>
             ))
           }
         </ul>
       </div>
-
-      <div>
-        <div class="mb-3 flex items-center gap-2">
-          <img src="/images/logo.svg" alt="ToolHunt Logo" class="h-8 w-8" width="32" height="32" />
-          <span class="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">ToolHunt</span>
-        </div>
-        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Discover and compare self-hosted apps, online tools, Mac software, and alternatives.
-        </p>
-        <div class="mt-5 flex gap-4">
-          <a href="https://twitter.com/bitdoze" class="text-slate-500 transition-colors hover:text-brand-blue-500 dark:text-slate-400" aria-label="Twitter">
-            <Icon name="mdi:twitter" class="h-6 w-6" />
-          </a>
-          <a href="https://bsky.app/profile/bitdoze.com" class="text-slate-500 transition-colors hover:text-brand-blue-500 dark:text-slate-400" aria-label="Bluesky">
-            <Icon name="mdi:web" class="h-6 w-6" />
-          </a>
-          <a href="https://www.youtube.com/channel/UCGsUtKhXsRrMvYAWm8q0bCg" class="text-slate-500 transition-colors hover:text-red-500 dark:text-slate-400" aria-label="YouTube">
-            <Icon name="mdi:youtube" class="h-6 w-6" />
-          </a>
-          <a href="https://github.com/bitdoze" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" aria-label="GitHub">
-            <Icon name="mdi:github" class="h-6 w-6" />
-          </a>
-        </div>
-      </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-      <p class="text-sm text-slate-500 dark:text-slate-400">
-        © {currentYear} ToolHunt. All rights reserved.
-      </p>
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <a href="/rss.xml" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">RSS</a>
-        <a href="/about/" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">About</a>
-        <a href="/contact/" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Contact</a>
-        <a href="/privacy/" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Privacy</a>
-        <a href="/submit/" class="text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">Submit</a>
+    <div class="mt-10 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-muted">© {currentYear} ToolHunt. All rights reserved.</p>
+      <div class="flex flex-wrap gap-x-5">
+        {site.map((item) => <a href={item.href} class={linkClass}>{item.label}</a>)}
       </div>
     </div>
   </div>

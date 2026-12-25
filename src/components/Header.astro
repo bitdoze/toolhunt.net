@@ -3,30 +3,16 @@ import Navigation from './Navigation.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header class="th-program-header dark fixed top-0 left-0 right-0 z-50 border-b border-program-cobalt-light bg-program-cobalt">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
   <div class="th-container">
     <div class="flex h-16 items-center justify-between gap-4">
-      <a
-        href="/"
-        class="group flex shrink-0 items-center gap-2.5 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-program-cobalt"
-      >
-        <span class="flex h-10 w-10 items-center justify-center rounded-none bg-white p-1.5">
-          <img
-            src="/images/logo.svg"
-            alt=""
-            class="h-7 w-7"
-            width="32"
-            height="32"
-          />
-        </span>
-        <span class="font-display text-xl font-semibold tracking-wide text-white transition-colors group-hover:text-program-yellow">
-          ToolHunt
-        </span>
+      <a href="/" class="flex min-h-11 shrink-0 items-center gap-2 rounded-lg">
+        <img src="/images/logo.svg" alt="" class="h-7 w-7" width="32" height="32" />
+        <span class="text-base font-semibold tracking-tight text-fg">ToolHunt</span>
       </a>
 
-      <div class="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
+      <div class="flex min-w-0 flex-1 items-center justify-end gap-1">
         <Navigation />
-        <div class="hidden h-6 w-px bg-program-cobalt-light sm:block"></div>
         <ThemeToggle />
       </div>
     </div>

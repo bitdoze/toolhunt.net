@@ -93,54 +93,49 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
     data-items-per-page={itemsPerPage}
     data-total-tools={tools.length}
   >
-    <div class="flex flex-col gap-8 lg:flex-row lg:gap-10">
-      <aside class="w-full shrink-0 lg:w-72">
-        <div class="sticky top-24 space-y-4">
-          <SearchBar mode="local" placeholder={`Search ${title.toLowerCase()}...`} />
-          <Filters
-            categories={categories}
-            alternativeTo={alternativeTo}
-            pricingOptions={pricingOptions}
-            showAlternativeTo={showAlternativeTo}
-            showPricing={showPricing}
-            categoryCounts={categoryCounts}
-            alternativeCounts={alternativeCounts}
-            pricingCounts={pricingCounts}
-          />
-        </div>
+    <header>
+      <h1 class="th-title">{title}</h1>
+      <p class="mt-2 max-w-2xl text-base leading-7 text-muted">{description}</p>
+    </header>
+
+    <div class="mt-6">
+      <SearchBar mode="local" placeholder={`Search ${title.toLowerCase()}...`} />
+    </div>
+
+    <div class="mt-6 flex flex-col gap-5 lg:flex-row lg:gap-8">
+      <aside class="w-full shrink-0 lg:w-56">
+        <Filters
+          categories={categories}
+          alternativeTo={alternativeTo}
+          pricingOptions={pricingOptions}
+          showAlternativeTo={showAlternativeTo}
+          showPricing={showPricing}
+          categoryCounts={categoryCounts}
+          alternativeCounts={alternativeCounts}
+          pricingCounts={pricingCounts}
+        />
       </aside>
 
       <div class="min-w-0 flex-1">
-        <header class="mb-6 border-b border-slate-200 pb-5 dark:border-slate-800">
-          <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white" style="text-wrap: balance;">
-            {title}
-          </h1>
-          <p class="mt-2 max-w-3xl text-slate-600 dark:text-slate-300">{description}</p>
-          <p
-            id="results-count"
-            class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300"
-            data-results-count
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Showing {tools.length} tools
-          </p>
-        </header>
+        <p
+          id="results-count"
+          class="mb-3 text-sm text-muted"
+          data-results-count
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Showing {tools.length} tools
+        </p>
 
         {
           popularAlternatives.length > 0 && (
-            <section class="th-card mb-8 p-5">
-              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Popular alternatives-to pages
-              </h2>
-              <div class="mt-3 flex flex-wrap gap-2">
+            <section class="mb-5">
+              <h2 class="mb-2 text-sm font-semibold text-fg">Popular alternatives-to pages</h2>
+              <div class="flex flex-wrap gap-2">
                 {popularAlternatives.map((item) => (
-                  <a
-                    href={item.href}
-                    class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-brand-purple-50 hover:text-brand-purple-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple-500 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-brand-purple-900/40 dark:hover:text-brand-purple-100"
-                  >
+                  <a href={item.href} class="th-pill">
                     {item.name}
-                    <span class="ml-1.5 text-slate-400 dark:text-slate-500">{item.count}</span>
+                    <span class="text-xs tabular-nums text-muted">{item.count}</span>
                   </a>
                 ))}
               </div>
@@ -150,7 +145,7 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
 
         <div
           id="tools-grid"
-          class="mb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          class="mb-8 grid scroll-mt-20 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
           data-tools-grid
         >
           {
@@ -160,23 +155,17 @@ const metaDescription = `${description} Browse ${tools.length} tools across ${ca
           }
         </div>
 
-        <div
-          id="catalog-empty"
-          class="th-card hidden border-dashed px-6 py-16 text-center"
-          data-catalog-empty
-        >
-          <p class="text-lg font-semibold text-slate-900 dark:text-white">No matching tools</p>
-          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Try clearing filters or using a shorter search term.
-          </p>
-          <button type="button" data-reset-catalog class="th-btn th-btn-primary mt-5">
+        <div id="catalog-empty" class="th-card hidden px-6 py-16 text-center" data-catalog-empty>
+          <p class="text-base font-semibold text-fg">No matching tools</p>
+          <p class="mt-1 text-sm text-muted">Try clearing filters or using a shorter search term.</p>
+          <button type="button" data-reset-catalog class="th-btn th-btn-secondary mt-4">
             Reset filters
           </button>
         </div>
 
         <nav
           id="pagination"
-          class="mb-4 hidden justify-center flex-wrap gap-2 text-center"
+          class="mb-4 hidden flex-wrap justify-center gap-2 text-center"
           aria-label="Pagination"
           data-pagination
         ></nav>

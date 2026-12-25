@@ -22,64 +22,54 @@ const {
 } = Astro.props;
 ---
 
-<form data-catalog-filters class="th-card space-y-5 p-4">
-  <div class="flex items-center justify-between gap-2">
-    <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-      Filters
-    </h2>
-    <button type="button" data-clear-filters class="th-btn th-btn-ghost px-2 py-1 text-xs">
-      Clear all
-    </button>
+<button
+  type="button"
+  class="th-btn th-btn-secondary w-full lg:hidden"
+  data-filters-toggle
+  aria-controls="catalog-filters"
+  aria-expanded="false"
+>
+  Filters
+</button>
+
+<form id="catalog-filters" data-catalog-filters class="mt-3 hidden space-y-5 lg:mt-0 lg:block">
+  <div class="flex items-center justify-between gap-2 pl-2">
+    <h2 class="text-sm font-semibold text-fg">Filters</h2>
+    <button type="button" data-clear-filters class="th-link px-2">Clear all</button>
   </div>
 
   <div data-active-filters class="hidden flex-wrap gap-2"></div>
 
-  <div>
-    <h3 class="mb-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">Categories</h3>
-    <div class="th-scroll max-h-56 space-y-1 overflow-y-auto pr-1">
-      {
-        categories.map((category) => (
-          <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-blue-500 dark:hover:bg-slate-800/70">
-            <span class="flex min-w-0 items-center">
-              <input
-                type="checkbox"
-                name="category"
-                value={category}
-                class="h-4 w-4 rounded border-slate-300 text-brand-blue-600 focus:ring-brand-blue-500 dark:border-slate-600"
-              />
-              <span class="ml-2 truncate text-sm text-slate-600 dark:text-slate-300">{category}</span>
-            </span>
-            {categoryCounts[category] != null && (
-              <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
-                {categoryCounts[category]}
+      <div>
+        <h3 class="mb-1 px-2 text-sm font-semibold text-fg">Categories</h3>
+        <div class="th-scroll max-h-60 overflow-y-auto">
+          {categories.map((category) => (
+            <label class="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-lg px-2 transition-colors hover:bg-raised">
+              <span class="flex min-w-0 items-center gap-2">
+                <input type="checkbox" name="category" value={category} class="h-4 w-4 shrink-0" />
+                <span class="truncate text-sm text-soft">{category}</span>
               </span>
-            )}
-          </label>
-        ))
-      }
-    </div>
-  </div>
+              {categoryCounts[category] != null && (
+                <span class="text-xs tabular-nums text-muted">{categoryCounts[category]}</span>
+              )}
+            </label>
+          ))}
+        </div>
+      </div>
 
   {
     showPricing && pricingOptions.length > 0 && (
       <div>
-        <h3 class="mb-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">Pricing</h3>
-        <div class="space-y-1">
+        <h3 class="mb-1 px-2 text-sm font-semibold text-fg">Pricing</h3>
+        <div class="">
           {pricingOptions.map((price) => (
-            <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-blue-500 dark:hover:bg-slate-800/70">
-              <span class="flex min-w-0 items-center">
-                <input
-                  type="checkbox"
-                  name="pricing"
-                  value={price}
-                  class="h-4 w-4 rounded border-slate-300 text-brand-blue-600 focus:ring-brand-blue-500 dark:border-slate-600"
-                />
-                <span class="ml-2 text-sm text-slate-600 dark:text-slate-300">{price}</span>
+            <label class="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-lg px-2 transition-colors hover:bg-raised">
+              <span class="flex min-w-0 items-center gap-2">
+                <input type="checkbox" name="pricing" value={price} class="h-4 w-4 shrink-0" />
+                <span class="truncate text-sm text-soft">{price}</span>
               </span>
               {pricingCounts[price] != null && (
-                <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
-                  {pricingCounts[price]}
-                </span>
+                <span class="text-xs tabular-nums text-muted">{pricingCounts[price]}</span>
               )}
             </label>
           ))}
@@ -91,23 +81,16 @@ const {
   {
     showAlternativeTo && alternativeTo.length > 0 && (
       <div>
-        <h3 class="mb-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">Alternative to</h3>
-        <div class="th-scroll max-h-48 space-y-1 overflow-y-auto pr-1">
+        <h3 class="mb-1 px-2 text-sm font-semibold text-fg">Alternative to</h3>
+        <div class="th-scroll max-h-60 overflow-y-auto">
           {alternativeTo.map((alt) => (
-            <label class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-blue-500 dark:hover:bg-slate-800/70">
-              <span class="flex min-w-0 items-center">
-                <input
-                  type="checkbox"
-                  name="alternativeTo"
-                  value={alt}
-                  class="h-4 w-4 rounded border-slate-300 text-brand-blue-600 focus:ring-brand-blue-500 dark:border-slate-600"
-                />
-                <span class="ml-2 truncate text-sm text-slate-600 dark:text-slate-300">{alt}</span>
+            <label class="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-lg px-2 transition-colors hover:bg-raised">
+              <span class="flex min-w-0 items-center gap-2">
+                <input type="checkbox" name="alternativeTo" value={alt} class="h-4 w-4 shrink-0" />
+                <span class="truncate text-sm text-soft">{alt}</span>
               </span>
               {alternativeCounts[alt] != null && (
-                <span class="tabular-nums text-xs text-slate-500 dark:text-slate-400">
-                  {alternativeCounts[alt]}
-                </span>
+                <span class="text-xs tabular-nums text-muted">{alternativeCounts[alt]}</span>
               )}
             </label>
           ))}
@@ -164,8 +147,7 @@ const {
       ...chips.map(({ name, value }) => {
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className =
-          'inline-flex items-center gap-1 rounded-full bg-brand-blue-50 px-2.5 py-1 text-xs font-medium text-brand-blue-800 dark:bg-brand-blue-900/50 dark:text-brand-blue-100';
+        chip.className = 'th-chip min-h-8 cursor-pointer';
         chip.dataset.removeName = name;
         chip.dataset.removeValue = value;
         chip.innerHTML = `${value}<span aria-hidden="true">×</span>`;
@@ -189,6 +171,12 @@ const {
 
     syncFromUrl(form);
     renderActiveChips(form);
+
+    const toggle = document.querySelector<HTMLButtonElement>('[data-filters-toggle]');
+    toggle?.addEventListener('click', () => {
+      const open = !form.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
 
     form.addEventListener('change', () => {
       renderActiveChips(form);

@@ -2,13 +2,12 @@ const STORAGE_KEY = "color-theme";
 const DARK = "dark";
 const LIGHT = "light";
 
-const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 let boundToggleButton = null;
 
 function getPreferredTheme() {
   const storedTheme = localStorage.getItem(STORAGE_KEY);
   if (storedTheme === DARK || storedTheme === LIGHT) return storedTheme;
-  return mediaQuery.matches ? DARK : LIGHT;
+  return DARK;
 }
 
 function disableTransitionsTemporarily() {
@@ -76,10 +75,3 @@ function initializeTheme() {
 initializeTheme();
 document.addEventListener("astro:page-load", initializeTheme);
 document.addEventListener("astro:after-swap", initializeTheme);
-
-mediaQuery.addEventListener("change", (event) => {
-  if (localStorage.getItem(STORAGE_KEY)) return;
-  const nextTheme = event.matches ? DARK : LIGHT;
-  applyTheme(nextTheme, { suppressTransitions: true });
-  updateThemeToggleIcons(nextTheme);
-});

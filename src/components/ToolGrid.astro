@@ -12,7 +12,7 @@ interface Props {
 const { tools, showFullDetails = false, eagerCount = 3 } = Astro.props;
 ---
 
-<div class="grid grid-cols-1 gap-x-8 gap-y-4">
+<div class="th-grid">
   {
     tools.map((tool, index) => (
       <div class="h-full min-w-0" data-tool-grid-item>

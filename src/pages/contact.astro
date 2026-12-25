@@ -7,39 +7,39 @@ import { Icon } from 'astro-icon/components';
   title="Contact Us - ToolHunt"
   description="Get in touch with the ToolHunt team. We're here to help you find the perfect tools for your workflow."
 >
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="max-w-5xl mx-auto">
-      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">Contact Us</h1>
+  <div class="th-container py-10">
+    <div class="mx-auto max-w-4xl">
+      <h1 class="th-title mb-8">Contact Us</h1>
       
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
         <!-- Contact Info -->
-        <div class="md:col-span-4 bg-gray-50 dark:bg-gray-800 p-8 rounded-lg h-fit">
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">Contact Info</h2>
-          <ul class="space-y-8">
+        <div class="th-card h-fit p-6 md:col-span-4">
+          <h2 class="th-section-title mb-6">Contact Info</h2>
+          <ul class="space-y-6">
             <li>
-              <div class="flex items-center text-gray-900 dark:text-white">
-                <Icon name="mdi:email" class="w-6 h-6 mr-3 text-brand-blue-600 flex-shrink-0" />
+              <div class="flex items-center text-fg">
+                <Icon name="mdi:email" class="w-6 h-6 mr-3 shrink-0 text-muted" />
                 <p class="font-semibold">Email</p>
               </div>
-              <p class="mt-2 pl-9 text-gray-600 dark:text-gray-400">
+              <p class="mt-1 pl-9 text-sm text-muted">
                 dragos@toolhunt.net
               </p>
             </li>
             <li>
-              <div class="flex items-center text-gray-900 dark:text-white">
-                <Icon name="mdi:web" class="w-6 h-6 mr-3 text-brand-blue-600 flex-shrink-0" />
+              <div class="flex items-center text-fg">
+                <Icon name="mdi:web" class="w-6 h-6 mr-3 shrink-0 text-muted" />
                 <p class="font-semibold">Website</p>
               </div>
-              <p class="mt-2 pl-9 text-gray-700 dark:text-gray-300">
+              <p class="mt-1 pl-9 text-sm text-muted">
                 toolhunt.net
               </p>
             </li>
             <li>
-              <div class="flex items-center text-gray-900 dark:text-white">
-                <Icon name="mdi:map-marker" class="w-6 h-6 mr-3 text-brand-blue-600 flex-shrink-0" />
+              <div class="flex items-center text-fg">
+                <Icon name="mdi:map-marker" class="w-6 h-6 mr-3 shrink-0 text-muted" />
                 <p class="font-semibold">Location</p>
               </div>
-              <p class="mt-2 pl-9 text-gray-700 dark:text-gray-300">
+              <p class="mt-1 pl-9 text-sm text-muted">
                 Remote
               </p>
             </li>
@@ -47,7 +47,7 @@ import { Icon } from 'astro-icon/components';
         </div>
 
         <!-- Contact Form -->
-        <div class="md:col-span-8 bg-white dark:bg-gray-800 p-8 rounded-lg">
+        <div class="th-card p-6 md:col-span-8">
           <form
             class="space-y-6"
             method="POST"
@@ -56,22 +56,24 @@ import { Icon } from 'astro-icon/components';
           >
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="name">
-                  Name <span class="text-red-600">*</span>
+                <label class="mb-2 block text-sm font-medium text-fg" for="name">
+                  Name <span class="text-muted">*</span>
                 </label>
                 <input
-                  class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-brand-blue-500 focus:border-brand-blue-500 dark:bg-gray-700 dark:text-white"
+                  class="th-input"
+                  id="name"
                   name="name"
                   type="text"
                   required
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="email">
-                  Email <span class="text-red-600">*</span>
+                <label class="mb-2 block text-sm font-medium text-fg" for="email">
+                  Email <span class="text-muted">*</span>
                 </label>
                 <input
-                  class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-brand-blue-500 focus:border-brand-blue-500 dark:bg-gray-700 dark:text-white"
+                  class="th-input"
+                  id="email"
                   name="email"
                   type="email"
                   required
@@ -80,24 +82,26 @@ import { Icon } from 'astro-icon/components';
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="subject">
+              <label class="mb-2 block text-sm font-medium text-fg" for="subject">
                 Subject
               </label>
               <input
-                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-brand-blue-500 focus:border-brand-blue-500 dark:bg-gray-700 dark:text-white"
+                class="th-input"
+                id="subject"
                 name="subject"
                 type="text"
               />
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="message">
-                Message <span class="text-red-600">*</span>
+              <label class="mb-2 block text-sm font-medium text-fg" for="message">
+                Message <span class="text-muted">*</span>
               </label>
               <textarea
+                id="message"
                 name="message"
                 rows="4"
-                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-brand-blue-500 focus:border-brand-blue-500 dark:bg-gray-700 dark:text-white"
+                class="th-input"
                 required
               ></textarea>
             </div>
@@ -105,7 +109,7 @@ import { Icon } from 'astro-icon/components';
             <div>
               <button
                 type="submit"
-                class="w-full md:w-auto px-6 py-3 bg-brand-blue-600 text-white font-medium rounded-md hover:bg-brand-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue-500 dark:hover:bg-brand-blue-800"
+                class="th-btn th-btn-primary w-full md:w-auto"
               >
                 Send Message
               </button>
@@ -114,5 +118,5 @@ import { Icon } from 'astro-icon/components';
         </div>
       </div>
     </div>
-  </main>
+  </div>
 </BaseLayout>

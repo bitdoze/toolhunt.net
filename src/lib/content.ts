@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { logoTile, type LogoTile } from './logo';
 import { slugify } from './slugify';
 
 export type ToolCollection = 'sh' | 'tools' | 'alternatives' | 'mac';
@@ -15,6 +16,7 @@ export type SearchIndexItem = {
   description: string;
   category: string;
   logo: string;
+  tile: LogoTile;
   alternativeTo?: string;
   keyFeatures?: string[];
   pricing?: string;
@@ -69,7 +71,7 @@ export function getPricing(entry: ToolEntry): string | undefined {
   return 'pricing' in entry.data ? entry.data.pricing : undefined;
 }
 
-export function toSearchIndexItem(entry: ToolEntry): SearchIndexItem {
+export async function toSearchIndexItem(entry: ToolEntry): Promise<SearchIndexItem> {
   return {
     id: entry.id,
     collection: entry.collection,
@@ -77,6 +79,7 @@ export function toSearchIndexItem(entry: ToolEntry): SearchIndexItem {
     description: entry.data.description,
     category: entry.data.category,
     logo: entry.data.logo,
+    tile: await logoTile(entry.data.logo),
     alternativeTo: getAlternativeTo(entry),
     keyFeatures: entry.data.keyFeatures,
     pricing: getPricing(entry),

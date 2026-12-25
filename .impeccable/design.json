@@ -1,157 +1,498 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T08:57:25Z",
+  "generatedAt": "2026-12-25T10:09:38Z",
   "title": "Design System: ToolHunt",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Link Blue", "canonical": "#2563eb", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"] },
-      "program-cobalt": { "role": "primary", "displayName": "Program Cobalt", "canonical": "#17233c", "tonalRamp": ["#0b1120", "#111a2e", "#17233c", "#223252", "#2f4266", "#415d87", "#6f8db8", "#c4d5e8"] },
-      "program-cobalt-light": { "role": "secondary", "displayName": "Cobalt Raised", "canonical": "#223252", "tonalRamp": ["#101a2c", "#17233c", "#223252", "#2f4266", "#415d87", "#5d7fae", "#8ca9cd", "#c4d5e8"] },
-      "program-coral": { "role": "secondary", "displayName": "Signal Coral", "canonical": "#ff5a36", "tonalRamp": ["#7a1f0e", "#b83a22", "#e94f2b", "#ff5a36", "#ff7a5c", "#ff9a82", "#ffbba9", "#ffded4"] },
-      "program-coral-hover": { "role": "secondary", "displayName": "Signal Coral Hover", "canonical": "#e94f2b", "tonalRamp": ["#692015", "#a93420", "#e94f2b", "#f56445", "#ff7a5c", "#ff9a82", "#ffbba9", "#ffded4"] },
-      "program-coral-ink": { "role": "secondary", "displayName": "Signal Coral Ink", "canonical": "#b83a22", "tonalRamp": ["#5f1c10", "#7f2718", "#b83a22", "#d14a2e", "#e96545", "#f58b70", "#f7b39e", "#fbd8cc"] },
-      "program-yellow": { "role": "secondary", "displayName": "Program Yellow", "canonical": "#ffd84d", "tonalRamp": ["#7a5b00", "#a87f00", "#d9a800", "#ffd84d", "#ffe175", "#ffeaa0", "#fff3c4", "#fff9e3"] },
-      "program-paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f4f7fb", "tonalRamp": ["#cbd5e1", "#dbe4ee", "#e4ebf2", "#edf2f7", "#f4f7fb", "#f7f9fc", "#fafbfd", "#ffffff"] },
-      "program-ink": { "role": "neutral", "displayName": "Program Ink", "canonical": "#101828", "tonalRamp": ["#050816", "#101828", "#1d2939", "#344054", "#475467", "#667085", "#98a2b3", "#d0d5dd"] },
-      "dark-surface": { "role": "neutral", "displayName": "Dark Surface", "canonical": "#0f172a", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"] },
-      "dark-page": { "role": "neutral", "displayName": "Dark Page", "canonical": "#020617", "tonalRamp": ["#000000", "#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8"] },
-      "light-surface": { "role": "neutral", "displayName": "Light Surface", "canonical": "#ffffff", "tonalRamp": ["#dbe4ee", "#e4ebf2", "#edf2f7", "#f4f7fb", "#f7f9fc", "#fafbfd", "#ffffff", "#ffffff"] },
-      "border-light": { "role": "neutral", "displayName": "Light Border", "canonical": "#e2e8f0", "tonalRamp": ["#94a3b8", "#cbd5e1", "#dbe4ee", "#e2e8f0", "#e9eef5", "#f1f5f9", "#f8fafc", "#ffffff"] },
-      "border-dark": { "role": "neutral", "displayName": "Dark Border", "canonical": "#334155", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"] },
-      "text-muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#64748b", "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"] },
-      "brand-green": { "role": "tertiary", "displayName": "Category Green", "canonical": "#16a34a", "tonalRamp": ["#052e16", "#14532d", "#166534", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#86efac"] },
-      "brand-purple": { "role": "tertiary", "displayName": "Category Purple", "canonical": "#9333ea", "tonalRamp": ["#3b0764", "#581c87", "#6b21a8", "#7e22ce", "#9333ea", "#a855f7", "#c084fc", "#d8b4fe"] },
-      "brand-indigo": { "role": "tertiary", "displayName": "Category Indigo", "canonical": "#4f46e5", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#a5b4fc"] },
-      "brand-pink": { "role": "tertiary", "displayName": "Category Pink", "canonical": "#ec4899", "tonalRamp": ["#500724", "#831843", "#9d174d", "#be185d", "#ec4899", "#f472b6", "#f9a8d4", "#fbcfe8"] }
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#08090a",
+        "tonalRamp": [
+          "#121417",
+          "#22262a",
+          "#3d454d",
+          "#5b6671",
+          "#7a8794",
+          "#a2abb4",
+          "#c6ccd2",
+          "#eef0f1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#0f1012",
+        "tonalRamp": [
+          "#131416",
+          "#23252a",
+          "#3f434b",
+          "#5d636f",
+          "#7c8492",
+          "#a3a8b3",
+          "#c7cad1",
+          "#eeeff1"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#191a1e",
+        "tonalRamp": [
+          "#131316",
+          "#23242a",
+          "#3f414b",
+          "#5d606f",
+          "#7c8192",
+          "#a3a6b3",
+          "#c7c9d1",
+          "#eeeff1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgb(255 255 255 / 0.09)",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#878787",
+          "#ababab",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "rgb(255 255 255 / 0.19)",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#878787",
+          "#ababab",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Fg",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "#131315",
+          "#242428",
+          "#424248",
+          "#61616b",
+          "#81818d",
+          "#a7a7af",
+          "#cacace",
+          "#efeff0"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#c6c8ce",
+        "tonalRamp": [
+          "#131416",
+          "#232529",
+          "#40424a",
+          "#5e626e",
+          "#7e8390",
+          "#a4a8b1",
+          "#c8cad0",
+          "#efeff1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#969aa3",
+        "tonalRamp": [
+          "#131416",
+          "#242529",
+          "#404349",
+          "#5f636d",
+          "#7f848f",
+          "#a5a9b0",
+          "#c9cbcf",
+          "#efeff1"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#82adff",
+        "tonalRamp": [
+          "#000e29",
+          "#001a4c",
+          "#002f8a",
+          "#0046cc",
+          "#0f62ff",
+          "#5791ff",
+          "#99bcff",
+          "#e0ebff"
+        ]
+      },
+      "action": {
+        "role": "secondary",
+        "displayName": "Action",
+        "canonical": "#ececee",
+        "tonalRamp": [
+          "#131316",
+          "#242428",
+          "#414149",
+          "#60606c",
+          "#80808e",
+          "#a6a6b0",
+          "#c9c9cf",
+          "#efeff1"
+        ]
+      },
+      "on-action": {
+        "role": "neutral",
+        "displayName": "On Action",
+        "canonical": "#0b0c0e",
+        "tonalRamp": [
+          "#121417",
+          "#22252b",
+          "#3d424d",
+          "#5a6272",
+          "#798296",
+          "#a1a7b5",
+          "#c6cad2",
+          "#eeeff2"
+        ]
+      },
+      "page-light": {
+        "role": "neutral",
+        "displayName": "Page Light",
+        "canonical": "#f7f7f8",
+        "tonalRamp": [
+          "#131316",
+          "#242429",
+          "#404049",
+          "#5f5f6d",
+          "#7f7f8f",
+          "#a5a5b0",
+          "#c9c9cf",
+          "#efeff1"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Surface Light",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#878787",
+          "#ababab",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "raised-light": {
+        "role": "neutral",
+        "displayName": "Raised Light",
+        "canonical": "#efeff1",
+        "tonalRamp": [
+          "#131316",
+          "#242429",
+          "#404049",
+          "#5f5f6d",
+          "#7f7f8f",
+          "#a5a5b0",
+          "#c9c9cf",
+          "#efeff1"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Line Light",
+        "canonical": "rgb(17 18 20 / 0.1)",
+        "tonalRamp": [
+          "#131416",
+          "#232529",
+          "#3f434a",
+          "#5e636e",
+          "#7d8491",
+          "#a4a9b2",
+          "#c8cbd0",
+          "#eeeff1"
+        ]
+      },
+      "line-strong-light": {
+        "role": "neutral",
+        "displayName": "Line Strong Light",
+        "canonical": "rgb(17 18 20 / 0.2)",
+        "tonalRamp": [
+          "#131416",
+          "#232529",
+          "#3f434a",
+          "#5e636e",
+          "#7d8491",
+          "#a4a9b2",
+          "#c8cbd0",
+          "#eeeff1"
+        ]
+      },
+      "fg-light": {
+        "role": "neutral",
+        "displayName": "Fg Light",
+        "canonical": "#141518",
+        "tonalRamp": [
+          "#131316",
+          "#23252a",
+          "#3f424b",
+          "#5d616f",
+          "#7c8292",
+          "#a3a7b3",
+          "#c7cad1",
+          "#eeeff1"
+        ]
+      },
+      "soft-light": {
+        "role": "neutral",
+        "displayName": "Soft Light",
+        "canonical": "#3d4047",
+        "tonalRamp": [
+          "#131416",
+          "#232529",
+          "#40434a",
+          "#5e636e",
+          "#7e8490",
+          "#a4a8b1",
+          "#c8cad0",
+          "#efeff1"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Muted Light",
+        "canonical": "#5f636b",
+        "tonalRamp": [
+          "#131416",
+          "#242529",
+          "#414349",
+          "#60646c",
+          "#80858e",
+          "#a6a9b0",
+          "#c9cbcf",
+          "#efeff1"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Accent Light",
+        "canonical": "#1d5bd8",
+        "tonalRamp": [
+          "#050f24",
+          "#091c43",
+          "#103379",
+          "#184cb4",
+          "#2c68e3",
+          "#6b95eb",
+          "#a5bff3",
+          "#e4ecfb"
+        ]
+      },
+      "action-light": {
+        "role": "secondary",
+        "displayName": "Action Light",
+        "canonical": "#16171a",
+        "tonalRamp": [
+          "#131416",
+          "#232529",
+          "#3f424b",
+          "#5e626e",
+          "#7d8291",
+          "#a4a7b2",
+          "#c8cad0",
+          "#eeeff1"
+        ]
+      },
+      "on-action-light": {
+        "role": "neutral",
+        "displayName": "On Action Light",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#878787",
+          "#ababab",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "logo-tile-light": {
+        "role": "neutral",
+        "displayName": "Logo Tile Light",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "#131315",
+          "#242428",
+          "#424248",
+          "#61616b",
+          "#81818d",
+          "#a7a7af",
+          "#cacace",
+          "#efeff0"
+        ]
+      },
+      "logo-tile-dark": {
+        "role": "neutral",
+        "displayName": "Logo Tile Dark",
+        "canonical": "#1c1d21",
+        "tonalRamp": [
+          "#131316",
+          "#232429",
+          "#3f414a",
+          "#5e616e",
+          "#7d8191",
+          "#a4a7b2",
+          "#c8c9d0",
+          "#eeeff1"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero and closing headlines in condensed uppercase Oswald." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles and collection track names." },
-      "title": { "displayName": "Title", "purpose": "Tool names in cards, search results, and latest rows." },
-      "body": { "displayName": "Body", "purpose": "Descriptions, filters, and documentation prose in Inter." },
-      "label": { "displayName": "Label", "purpose": "Compact uppercase dates, counts, and track codes." },
-      "metadata": { "displayName": "Metadata", "purpose": "Collection, category, pricing, and alternative metadata." },
-      "article": { "displayName": "Article", "purpose": "Long-form blog reading with generous line height." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tool names on cards."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Articles and page copy."
+      },
+      "card-body": {
+        "displayName": "Card body",
+        "purpose": "Card descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips and metadata."
+      }
     },
     "shadows": [
-      { "name": "card-rest", "value": "none", "purpose": "Flat structural rows at rest." },
-      { "name": "card-hover", "value": "none", "purpose": "Color and border changes carry hover interaction." },
-      { "name": "search-focus", "value": "0 0 0 4px rgb(255 216 77 / 0.22)", "purpose": "Visible keyboard focus on the program search field." },
-      { "name": "selected-result", "value": "inset 0 0 0 2px var(--th-program-yellow)", "purpose": "Keyboard-selected search result row." }
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Depth is surface tone and a 1px line."
+      }
     ],
     "motion": [
-      { "name": "ease-program", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Exponential ease-out for the authored entrance and state changes." },
-      { "name": "hero-copy", "value": "0.72s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "One-time hero copy rise with a small blur resolve." },
-      { "name": "program-drop", "value": "0.55s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Date-ordered latest rows enter once with transform and clip-path." },
-      { "name": "state-transition", "value": "0.2s ease", "purpose": "Quiet background and border transitions." },
-      { "name": "reduced-motion", "value": "animation: none !important; opacity: 1; transform: none; filter: none; clip-path: none", "purpose": "Immediate final state for visitors who prefer reduced motion." }
+      {
+        "name": "palette-in",
+        "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Search results opening. Off under reduced motion."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" },
-      { "name": "card-program", "value": "42rem container inline size" },
-      { "name": "card-program-wide", "value": "56rem container inline size" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Coral primary action with cobalt text and a quiet hover lift.",
-      "html": "<button class='ds-btn-primary'>Browse self-hosted apps</button>",
-      "css": ".ds-btn-primary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:6px;border:0;border-radius:0;padding:8px 16px;background:var(--th-program-coral);color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary:hover{background:var(--th-program-coral-hover);transform:translateY(-1px)}.ds-btn-primary:active{transform:translateY(0)}.ds-btn-primary:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:2px}"
+      "description": "The one main action on a view.",
+      "html": "<button class=\"ds-primary\">Visit official site</button>",
+      "css": ".ds-primary{font-family:'Inter Variable',Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;background:#ececee;color:#0b0c0e;border:0}.ds-primary:hover{background:#cfcfd2}.ds-primary:focus-visible{outline:2px solid #82adff;outline-offset:2px}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Outlined neutral action with a yellow hover fill.",
-      "html": "<a class='ds-btn-secondary' href='/tools/'>Explore online tools</a>",
-      "css": ".ds-btn-secondary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--th-program-cobalt);border-radius:0;padding:8px 16px;background:transparent;color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}.ds-btn-secondary:hover{background:var(--th-program-yellow)}.ds-btn-secondary:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}"
+      "description": "Other actions.",
+      "html": "<button class=\"ds-secondary\">Alternatives to Zapier</button>",
+      "css": ".ds-secondary{font-family:'Inter Variable',Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;background:#0f1012;color:#f4f4f5;border:1px solid rgb(255 255 255 / .09)}.ds-secondary:hover{background:#191a1e;border-color:rgb(255 255 255 / .19)}.ds-secondary:focus-visible{outline:2px solid #82adff;outline-offset:2px}"
     },
     {
-      "name": "Program Search Input",
+      "name": "Search field",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "High-contrast static search field with a yellow focus ring and key hint.",
-      "html": "<input class='ds-input-search' type='search' placeholder='Search the program...' aria-label='Search the program'>",
-      "css": ".ds-input-search{display:block;width:100%;min-height:60px;border:2px solid rgb(255 255 255 / .9);border-radius:0;padding:16px 48px 16px 44px;background:#fff;color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:16px;caret-color:var(--th-color-primary)}.ds-input-search::placeholder{color:#64748b;opacity:1}.ds-input-search:focus{border-color:var(--th-program-yellow);outline:0;box-shadow:0 0 0 4px rgb(255 216 77 / .22)}"
+      "description": "The primary control.",
+      "html": "<input class=\"ds-search\" placeholder=\"Search 137 tools...\">",
+      "css": ".ds-search{font-family:'Inter Variable',Inter,system-ui,sans-serif;box-sizing:border-box;width:100%;height:60px;padding:0 16px;border-radius:12px;border:1px solid rgb(255 255 255 / .19);background:#0f1012;color:#f4f4f5;font-size:16px}.ds-search:focus{outline:none;border-color:#82adff;box-shadow:0 0 0 3px rgb(108 156 255 / .14)}"
     },
     {
-      "name": "Program Navigation Link",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Condensed navigation link with a yellow active state.",
-      "html": "<a class='ds-nav-link' href='/sh/' aria-current='page'>Self-hosted</a>",
-      "css": ".ds-nav-link{display:inline-flex;align-items:center;border-radius:0;padding:8px 12px;color:#e2e8f0;font-family:var(--font-display);font-size:14px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}.ds-nav-link:hover{background:var(--th-program-cobalt-light);color:#fff}.ds-nav-link[aria-current=page]{background:var(--th-program-yellow);color:var(--th-program-ink)}.ds-nav-link:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:2px}"
-    },
-    {
-      "name": "Editorial Tool Row",
+      "name": "Tool card",
       "kind": "card",
       "refersTo": "card-tool",
-      "description": "Container-aware tool row with strong top rule and direct detail action.",
-      "html": "<article class='ds-tool-row'><div><h3>Lightpanda</h3><p>Self-hosted · AI Infrastructure</p></div><p>Headless browser written from scratch in Zig for AI agents and automation.</p><a href='/sh/lightpanda/'>View details <svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M5 12h14m0 0l-6-6m6 6l-6 6'/></svg></a></article>",
-      "css": ".ds-tool-row{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px 24px;border-top:2px solid var(--th-program-cobalt);padding:16px 0;color:var(--th-program-ink);font-family:var(--font-sans)}.ds-tool-row h3{margin:0;font-family:var(--font-display);font-size:24px;font-weight:500;line-height:1}.ds-tool-row p{margin:4px 0 0;font-size:14px;line-height:1.6;color:#64748b}.ds-tool-row div p{font-family:ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.025em;text-transform:uppercase}.ds-tool-row a{display:inline-flex;min-height:44px;align-items:center;gap:4px;color:var(--th-color-primary);font-size:14px;font-weight:600;text-decoration:none}.ds-tool-row a:hover{text-decoration:underline;text-underline-offset:4px}.ds-tool-row a:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}@container (min-width:56rem){.ds-tool-row{grid-template-columns:minmax(0,1.4fr) minmax(16rem,1fr) 10rem;align-items:start}.ds-tool-row a{justify-content:flex-end}}"
+      "description": "One tool in a grid.",
+      "html": "<div class=\"ds-card\"><strong>Ghostty</strong><small>Mac App \u00b7 Development</small><p>Fast native terminal emulator.</p></div>",
+      "css": ".ds-card{font-family:'Inter Variable',Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid rgb(255 255 255 / .09);border-radius:12px;background:#0f1012;color:#f4f4f5;font-size:15px}.ds-card small{color:#969aa3;font-size:12px}.ds-card p{margin:0;color:#c6c8ce;font-size:14px}.ds-card:hover{border-color:rgb(255 255 255 / .19);background:#151619}"
     },
     {
-      "name": "Latest Program Row",
-      "kind": "custom",
-      "refersTo": "badge-date",
-      "description": "Date-stamped latest-tool link with the one-time Program Drop and focus inversion.",
-      "html": "<a class='ds-latest-row' href='/sh/lightpanda/'><time datetime='2026-12-25'>Dec 25</time><span>Lightpanda</span><svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M5 12h14m0 0l-6-6m6 6l-6 6'/></svg></a>",
-      "css": ".ds-latest-row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid rgb(255 255 255 / .15);padding:14px 0;background:var(--th-program-cobalt);color:#fff;font-family:var(--font-display);text-decoration:none;animation:ds-program-drop .55s cubic-bezier(.16,1,.3,1) both}.ds-latest-row time{display:inline-flex;min-height:32px;align-items:center;justify-content:center;background:var(--th-program-coral);color:var(--th-program-cobalt);padding:4px 8px;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .2s}.ds-latest-row span{font-size:18px;font-weight:600;letter-spacing:.025em;text-transform:uppercase}.ds-latest-row:hover{background:rgb(255 255 255 / .05)}.ds-latest-row:hover time,.ds-latest-row:focus-visible time{background:var(--th-program-yellow)}.ds-latest-row:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:-2px}@keyframes ds-program-drop{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-latest-row{animation:none!important;opacity:1;transform:none;clip-path:none}}"
-    },
-    {
-      "name": "Category Track Link",
+      "name": "Chip",
       "kind": "chip",
-      "refersTo": "category-link",
-      "description": "Standard underlined category filter with a 44px touch target.",
-      "html": "<a class='ds-category-link' href='/sh/?category=Automation'>Automation</a>",
-      "css": ".ds-category-link{display:inline-flex;min-height:44px;align-items:center;color:var(--th-color-primary);font-family:var(--font-sans);font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:#93c5fd;text-underline-offset:4px}.ds-category-link:hover{color:#1d4ed8;text-decoration-color:currentColor}.ds-category-link:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}.dark .ds-category-link{color:#60a5fa}"
+      "refersTo": "chip",
+      "description": "Pricing and alternative labels.",
+      "html": "<span class=\"ds-chip\">Alternative to Notion</span>",
+      "css": ".ds-chip{font-family:'Inter Variable',Inter,system-ui,sans-serif;display:inline-block;padding:2px 8px;border:1px solid rgb(255 255 255 / .09);border-radius:6px;background:#191a1e;color:#c6c8ce;font-size:12px;font-weight:500}"
     }
   ],
   "narrative": {
-    "northStar": "The Conference Program",
-    "overview": "ToolHunt reads like a current developer-conference program rather than a generic SaaS card catalog. A committed cobalt shell, condensed uppercase headlines, coral date stamps, and dense track rows make the catalog feel curated. Standard navigation, search inputs, links, and semantic lists keep the work familiar.\n\nCool paper grounds long scanning sessions while cobalt frames discovery. Coral marks latest items and primary actions, yellow carries emphasis and active states, and blue carries links on light grounds. Real tool logos supply the only incidental color.",
+    "northStar": "The App Store for Your Stack",
+    "overview": "People arrive knowing roughly what they want. They search, recognise a logo and a short name, and open it. The reference for craft is the Raycast Store: quiet neutral surfaces, compact rows and cards, and search as the largest control.",
     "keyCharacteristics": [
-      "Committed cobalt shell across the header, discovery hero, and closing band.",
-      "Condensed program typography with Inter for reading and monospace only for data.",
-      "Fixed-column program rows that respond to their container instead of the viewport.",
-      "Date-ordered latest tools with real logos, collection labels, and direct links.",
-      "Square structural rules instead of rounded card shells and pill filters.",
-      "One authored Program Drop entrance with an immediate reduced-motion final state."
+      "Search first: on the homepage the field is in the first screen and results open in place.",
+      "Product logos supply the colour. The interface stays neutral.",
+      "Lists lead with the short name; the tagline and description follow.",
+      "Dark by default, with a matching light theme behind the header toggle."
     ],
     "rules": [
-      { "name": "The Color With a Job Rule", "body": "Coral means latest or action, yellow means emphasis or state, and blue means a light-ground link. Color never carries meaning without a text label.", "section": "colors" },
-      { "name": "The Real Logo Rule", "body": "Real product logos supply incidental color. Decorative gradients and multicolor ornament do not belong to the system.", "section": "colors" },
-      { "name": "The Condensed Display Rule", "body": "Oswald is for display and tool titles, Inter is for reading, and monospace is for data—not a decorative technical costume.", "section": "typography" },
-      { "name": "The Intentional Line Rule", "body": "Display line breaks are authored and measured against the actual column, not left to accidental wrapping.", "section": "typography" },
-      { "name": "The Balanced Line Rule", "body": "H1–H3 use text-wrap: balance while intentional display spans preserve phrase order.", "section": "typography" },
-      { "name": "The Container Before Viewport Rule", "body": "Card columns respond to the space the card actually has, preventing related-grid overflow.", "section": "layout" },
-      { "name": "The Static Render Rule", "body": "Every tool remains present in static HTML, print, and full-page captures without requiring scroll-triggered rendering.", "section": "layout" },
-      { "name": "The Flat Program Rule", "body": "Do not add ambient card shadows or hard offset shadows; structure and tone carry depth.", "section": "elevation" },
-      { "name": "The Focus With Purpose Rule", "body": "Alpha washes appear only for focus, hover, or selection and always have a visible non-color state cue.", "section": "elevation" }
+      {
+        "name": "The Logo Colour Rule",
+        "body": "Don't add category hues or decorative colour. If a screen needs colour, it comes from the tools.",
+        "section": "colors"
+      }
     ],
     "dos": [
-      "Do maintain at least 4.5:1 contrast for body text, metadata, placeholders, and small labels in both themes.",
-      "Do self-host variable fonts with swap and unicode-range subsetting.",
-      "Do keep navigation, search, filters, and links as standard semantic web controls.",
-      "Do preserve full tool names in the DOM and a title attribute when visual space requires truncation.",
-      "Do use container queries for reusable cards and viewport media queries for page shells.",
-      "Do render the final state immediately under prefers-reduced-motion: reduce.",
-      "Do keep every tool row in static and full-page renders.",
-      "Do deploy the static dist/ output to Cloudflare Pages with the Node version pinned in .nvmrc."
+      "Do keep search as the most prominent control on the homepage.",
+      "Do use `ToolLogo` for any logo and `ToolCard` for any tool in a grid.",
+      "Do keep targets at 44px on touch and visible focus rings.",
+      "Do keep every tool row in the static HTML."
     ],
     "donts": [
-      "Don't use gradient text, decorative grid overlays, glass blur, or hard offset shadows.",
-      "Don't add side-accent stripes, oversized pill cards, or nested card containers.",
-      "Don't add eyebrow kickers or numbered markers unless the sequence itself carries information.",
-      "Don't use monospace as decoration or category hues as primary-action colors.",
-      "Don't use content-visibility: auto for tool rows; it removes content from static and full-page renders.",
-      "Don't introduce Workers, SSR, or server-only runtime dependencies into this static catalog."
+      "Don't use coloured header or hero bands, large condensed headlines or date stamps.",
+      "Don't add eyebrow labels above headings.",
+      "Don't add gradient text, card shadows or side-accent stripes.",
+      "Don't introduce Workers, SSR or server-only runtime dependencies."
     ]
   }
 }

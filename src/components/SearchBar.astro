@@ -1,19 +1,9 @@
 ---
-interface SearchTool {
-  id: string;
-  collection: string;
-  title: string;
-  description: string;
-  category: string;
-  logo: string;
-  alternativeTo?: string;
-  keyFeatures?: string[];
-  pricing?: string;
-}
+import type { SearchIndexItem } from '../lib/content';
 
 interface Props {
   placeholder?: string;
-  tools?: SearchTool[];
+  tools?: SearchIndexItem[];
   mode?: 'global' | 'local';
 }
 
@@ -30,7 +20,7 @@ const listboxId = `${searchId}-listbox`;
 ---
 
 <div
-  class={`search-container ${isGlobal ? 'search-global w-full' : 'search-local'}`}
+  class={`search-container w-full ${isGlobal ? 'search-global' : 'search-local'}`}
   data-search-mode={isGlobal ? 'global' : 'local'}
 >
   {
@@ -39,94 +29,92 @@ const listboxId = `${searchId}-listbox`;
     )
   }
 
-  <form
-    method="get"
-    class:list={['relative w-full', isGlobal && 'max-w-3xl']}
-    data-search-form
-    role="search"
-  >
+  <form method="get" class="relative w-full" data-search-form role="search">
     <label for={searchId} class="sr-only">Search</label>
-    <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-        <svg class="h-5 w-5 text-slate-500 dark:text-slate-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
-        </svg>
-      </div>
-      <input
-        type="search"
-        name="q"
-        id={searchId}
-        value={searchQuery}
-        data-search-input
-        class="block w-full rounded-none border border-slate-300 bg-white py-4 pl-11 pr-12 text-base text-program-ink placeholder-slate-500 shadow-none transition-colors focus:border-program-yellow focus:outline-none focus:ring-4 focus:ring-program-yellow/30 dark:border-program-cobalt-light dark:bg-program-cobalt-light dark:text-white dark:placeholder-slate-300 dark:focus:border-program-yellow dark:focus:ring-program-yellow/30"
-        placeholder={placeholder}
-        autocomplete="off"
-        enterkeyhint="search"
-        role={isGlobal ? 'combobox' : undefined}
-        aria-autocomplete={isGlobal ? 'list' : undefined}
-        aria-controls={isGlobal ? listboxId : undefined}
-        aria-expanded={isGlobal ? 'false' : undefined}
-        aria-haspopup={isGlobal ? 'listbox' : undefined}
-      />
-      <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
-        <kbd class="hidden sm:inline-flex items-center rounded-none border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600 dark:border-program-cobalt dark:bg-program-cobalt dark:text-slate-200">
-          /
-        </kbd>
-      </div>
-      <button
-        type="button"
-        data-search-clear
-        class={`absolute right-10 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-none text-slate-500 hover:bg-slate-100 hover:text-program-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow dark:text-slate-300 dark:hover:bg-program-cobalt dark:hover:text-program-yellow ${searchQuery ? '' : 'hidden'}`}
-        aria-label="Clear search"
-      >
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
+    <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+    </svg>
+    <input
+      type="search"
+      name="q"
+      id={searchId}
+      value={searchQuery}
+      data-search-input
+      class:list={[
+        'th-input rounded-xl pl-12 pr-24 text-base',
+        isGlobal ? 'h-15' : 'h-12',
+      ]}
+      placeholder={placeholder}
+      autocomplete="off"
+      enterkeyhint="search"
+      role={isGlobal ? 'combobox' : undefined}
+      aria-autocomplete={isGlobal ? 'list' : undefined}
+      aria-controls={isGlobal ? listboxId : undefined}
+      aria-expanded={isGlobal ? 'false' : undefined}
+      aria-haspopup={isGlobal ? 'listbox' : undefined}
+    />
+    <button
+      type="button"
+      data-search-clear
+      class={`th-icon-btn absolute right-11 top-1/2 -translate-y-1/2 ${searchQuery ? '' : 'hidden'}`}
+      aria-label="Clear search"
+    >
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <kbd class="th-kbd pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 sm:inline-flex">/</kbd>
   </form>
 
   {
     isGlobal && (
-      <div class="mt-8 w-full text-left" data-global-results hidden>
-        <div class="mb-5 flex items-center justify-between gap-3">
-          <p
-            class="text-sm font-medium text-slate-300"
-            data-global-count
-            aria-live="polite"
-            aria-atomic="true"
-          />
-          <button
-            type="button"
-            data-global-clear
-            class="rounded-none text-sm font-medium text-program-yellow underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-program-yellow"
-          >
+      <div class="th-card th-palette mt-3 overflow-hidden text-left" data-global-results hidden>
+        <div class="flex items-center justify-between gap-3 border-b border-line py-1 pl-4 pr-1">
+          <p class="text-sm text-muted" data-global-count aria-live="polite" aria-atomic="true" />
+          <button type="button" data-global-clear class="th-btn text-muted hover:text-fg">
             Clear search
           </button>
         </div>
         <ul
-          class="flex w-full flex-col border-y border-program-cobalt-light"
+          class="th-scroll max-h-[min(30rem,60vh)] overflow-y-auto p-2"
           data-global-grid
           id={listboxId}
           role="listbox"
           aria-label="Search results"
         />
-        <div class="hidden py-10 text-center" data-global-empty>
-          <p class="text-lg font-semibold text-white">No matching tools</p>
-          <p class="mt-2 text-sm text-slate-300">
+        <div class="hidden px-4 py-10 text-center" data-global-empty>
+          <p class="text-base font-semibold text-fg">No matching tools</p>
+          <p class="mt-1 text-sm text-muted">
             Try a shorter keyword, or clear search to browse the catalog again.
           </p>
-          <button type="button" data-global-reset class="th-btn th-btn-primary mt-5 rounded-none focus-visible:ring-program-yellow focus-visible:ring-offset-program-cobalt">
+          <button type="button" data-global-reset class="th-btn th-btn-secondary mt-4">
             Clear search
           </button>
         </div>
-        <p class="sr-only" data-search-hint>
-          Use arrow keys to move, Enter to open, Escape to clear.
+        <p class="hidden items-center gap-4 border-t border-line px-4 py-2.5 text-xs text-muted sm:flex" data-search-hint>
+          <span class="flex items-center gap-1.5"><kbd class="th-kbd">↑</kbd><kbd class="th-kbd">↓</kbd> to move</span>
+          <span class="flex items-center gap-1.5"><kbd class="th-kbd">Enter</kbd> to open</span>
+          <span class="flex items-center gap-1.5"><kbd class="th-kbd">Esc</kbd> to clear</span>
         </p>
       </div>
     )
   }
 </div>
+
+<script>
+  // "/" or Cmd/Ctrl+K focuses whichever search box is on the current page.
+  window.addEventListener('keydown', (event) => {
+    const isEditing =
+      event.target instanceof HTMLElement &&
+      ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName);
+    if (!((event.key === '/' && !isEditing) || ((event.metaKey || event.ctrlKey) && event.key === 'k'))) return;
+    const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+    if (!input) return;
+    event.preventDefault();
+    input.focus();
+    input.select();
+  });
+</script>
 
 {isGlobal && <script src="../scripts/global-search.js"></script>}
 

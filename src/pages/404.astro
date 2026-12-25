@@ -6,17 +6,11 @@ const description = 'Sorry, the page you are looking for could not be found.';
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">
-    <h1 class="text-4xl md:text-6xl font-bold mb-4">404</h1>
-    <h2 class="text-2xl md:text-3xl font-semibold mb-6">Page Not Found</h2>
-    <p class="text-lg mb-8 max-w-md">
+  <div class="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
+    <h1 class="th-title">404: Page not found</h1>
+    <p class="mt-3 max-w-md text-base leading-7 text-muted">
       Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.
     </p>
-    <a
-      href="/"
-      class="bg-brand-blue-600 hover:bg-brand-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
-    >
-      Back to Home
-    </a>
+    <a href="/" class="th-btn th-btn-primary mt-6">Back to Home</a>
   </div>
 </BaseLayout>
