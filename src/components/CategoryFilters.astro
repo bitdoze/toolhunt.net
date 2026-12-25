@@ -15,80 +15,50 @@ const {
 } = Astro.props;
 
 const sections = [
-  {
-    title: 'Self-hosted',
-    href: '/sh/',
-    categories: shCategories,
-    dot: 'bg-brand-blue-500',
-    chip:
-      'border border-brand-blue-200/80 bg-brand-blue-50/60 text-brand-blue-800 hover:border-brand-blue-300 hover:bg-brand-blue-100/80 dark:border-brand-blue-900/60 dark:bg-brand-blue-950/50 dark:text-brand-blue-200 dark:hover:border-brand-blue-800 dark:hover:bg-brand-blue-900/60',
-  },
-  {
-    title: 'AI tools',
-    href: '/ai/',
-    categories: aiCategories,
-    dot: 'bg-rose-500',
-    chip:
-      'border border-rose-200/80 bg-rose-50/60 text-rose-800 hover:border-rose-300 hover:bg-rose-100/80 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200 dark:hover:border-rose-800 dark:hover:bg-rose-900/60',
-  },
-  {
-    title: 'Online tools',
-    href: '/tools/',
-    categories: toolCategories,
-    dot: 'bg-emerald-500',
-    chip:
-      'border border-emerald-200/80 bg-emerald-50/60 text-emerald-800 hover:border-emerald-300 hover:bg-emerald-100/80 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-200 dark:hover:border-emerald-800 dark:hover:bg-emerald-900/60',
-  },
-  {
-    title: 'Mac apps',
-    href: '/mac/',
-    categories: macCategories,
-    dot: 'bg-brand-purple-500',
-    chip:
-      'border border-brand-purple-200/80 bg-brand-purple-50/60 text-brand-purple-800 hover:border-brand-purple-300 hover:bg-brand-purple-100/80 dark:border-brand-purple-900/60 dark:bg-brand-purple-950/50 dark:text-brand-purple-200 dark:hover:border-brand-purple-800 dark:hover:bg-brand-purple-900/60',
-  },
+  { code: 'SH', title: 'Self-hosted', href: '/sh/', categories: shCategories },
+  { code: 'AI', title: 'AI tools', href: '/ai/', categories: aiCategories },
+  { code: 'WEB', title: 'Online tools', href: '/tools/', categories: toolCategories },
+  { code: 'MAC', title: 'Mac apps', href: '/mac/', categories: macCategories },
 ] as const;
 ---
 
-<div class="th-card overflow-hidden">
-  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 dark:divide-slate-800">
-    {
-      sections.map((section) => (
-        <div class="p-5 sm:p-6">
-          <div class="mb-4 flex items-center justify-between gap-3">
-            <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-              <span class:list={['h-2 w-2 rounded-full', section.dot]}></span>
-              {section.title}
-            </h3>
-            <a
-              href={section.href}
-              class="text-xs font-semibold text-brand-blue-600 transition-colors hover:text-brand-blue-700 dark:text-brand-blue-400"
-            >
-              View section →
-            </a>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            {(section.categories.length > 0 ? section.categories.slice(0, 8) : ['Browse all']).map(
-              (category) => (
+<div class="border-t-2 border-program-cobalt dark:border-slate-300">
+  {
+    sections.map((section) => (
+      <section class="grid grid-cols-1 gap-x-6 gap-y-3 border-b border-program-cobalt/20 py-4 dark:border-slate-700 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start">
+        <h3 class="flex items-baseline gap-3 font-display text-xl font-medium leading-none text-program-cobalt dark:text-white">
+          <span class="font-mono text-xs font-bold tracking-widest">{section.code}</span>
+          <span>{section.title}</span>
+        </h3>
+        <ul class="flex min-w-0 flex-col gap-x-5 gap-y-2 min-[480px]:flex-row min-[480px]:flex-wrap">
+          {(section.categories.length > 0 ? section.categories.slice(0, 8) : ['Browse all']).map(
+            (category) => (
+              <li>
                 <a
                   href={
                     section.categories.length > 0
                       ? `${section.href}?category=${encodeURIComponent(category)}`
                       : section.href
                   }
-                  class:list={[
-                    'inline-flex items-center rounded-lg px-2.5 py-1 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-500',
-                    section.chip,
-                  ]}
+                  class="inline-flex min-h-11 items-center text-sm font-medium text-brand-blue-600 underline decoration-brand-blue-300 underline-offset-4 transition-colors hover:text-brand-blue-700 hover:decoration-brand-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-600 dark:text-brand-blue-400 dark:decoration-brand-blue-700"
                 >
                   {category}
                 </a>
-              )
-            )}
-          </div>
-        </div>
-      ))
-    }
-  </div>
+              </li>
+            )
+          )}
+        </ul>
+        <a
+          href={section.href}
+          class="group inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-brand-blue-600 underline decoration-brand-blue-300 underline-offset-4 transition-colors hover:text-brand-blue-700 hover:decoration-brand-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-600 dark:text-brand-blue-400 dark:decoration-brand-blue-700"
+        >
+          View section
+          <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+          </svg>
+        </a>
+      </section>
+    ))
+  }
 </div>
 

@@ -1,65 +1,58 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-22T08:17:30Z",
+  "generatedAt": "2026-12-25T08:57:25Z",
   "title": "Design System: ToolHunt",
   "extensions": {
     "colorMeta": {
-      "primary": {
-        "role": "primary",
-        "displayName": "Observatory Blue",
-        "canonical": "oklch(55% 0.22 255)",
-        "tonalRamp": ["#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8"]
-      },
-      "brand-green": {
-        "role": "secondary",
-        "displayName": "Self-Hosted Green",
-        "canonical": "oklch(60% 0.18 145)",
-        "tonalRamp": ["#f0fdf4", "#dcfce7", "#bbf7d0", "#86efac", "#4ade80", "#22c55e", "#16a34a", "#15803d"]
-      },
-      "brand-purple": {
-        "role": "secondary",
-        "displayName": "Mac Utility Purple",
-        "canonical": "oklch(55% 0.25 300)",
-        "tonalRamp": ["#faf5ff", "#f3e8ff", "#e9d5ff", "#d8b4fe", "#c084fc", "#a855f7", "#9333ea", "#7e22ce"]
-      },
-      "dark-surface": {
-        "role": "neutral",
-        "displayName": "Dark Slate Surface",
-        "canonical": "oklch(20% 0.03 250)",
-        "tonalRamp": ["#f8fafc", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8", "#64748b", "#334155", "#0f172a"]
-      }
+      "primary": { "role": "primary", "displayName": "Link Blue", "canonical": "#2563eb", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd"] },
+      "program-cobalt": { "role": "primary", "displayName": "Program Cobalt", "canonical": "#17233c", "tonalRamp": ["#0b1120", "#111a2e", "#17233c", "#223252", "#2f4266", "#415d87", "#6f8db8", "#c4d5e8"] },
+      "program-cobalt-light": { "role": "secondary", "displayName": "Cobalt Raised", "canonical": "#223252", "tonalRamp": ["#101a2c", "#17233c", "#223252", "#2f4266", "#415d87", "#5d7fae", "#8ca9cd", "#c4d5e8"] },
+      "program-coral": { "role": "secondary", "displayName": "Signal Coral", "canonical": "#ff5a36", "tonalRamp": ["#7a1f0e", "#b83a22", "#e94f2b", "#ff5a36", "#ff7a5c", "#ff9a82", "#ffbba9", "#ffded4"] },
+      "program-coral-hover": { "role": "secondary", "displayName": "Signal Coral Hover", "canonical": "#e94f2b", "tonalRamp": ["#692015", "#a93420", "#e94f2b", "#f56445", "#ff7a5c", "#ff9a82", "#ffbba9", "#ffded4"] },
+      "program-coral-ink": { "role": "secondary", "displayName": "Signal Coral Ink", "canonical": "#b83a22", "tonalRamp": ["#5f1c10", "#7f2718", "#b83a22", "#d14a2e", "#e96545", "#f58b70", "#f7b39e", "#fbd8cc"] },
+      "program-yellow": { "role": "secondary", "displayName": "Program Yellow", "canonical": "#ffd84d", "tonalRamp": ["#7a5b00", "#a87f00", "#d9a800", "#ffd84d", "#ffe175", "#ffeaa0", "#fff3c4", "#fff9e3"] },
+      "program-paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f4f7fb", "tonalRamp": ["#cbd5e1", "#dbe4ee", "#e4ebf2", "#edf2f7", "#f4f7fb", "#f7f9fc", "#fafbfd", "#ffffff"] },
+      "program-ink": { "role": "neutral", "displayName": "Program Ink", "canonical": "#101828", "tonalRamp": ["#050816", "#101828", "#1d2939", "#344054", "#475467", "#667085", "#98a2b3", "#d0d5dd"] },
+      "dark-surface": { "role": "neutral", "displayName": "Dark Surface", "canonical": "#0f172a", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"] },
+      "dark-page": { "role": "neutral", "displayName": "Dark Page", "canonical": "#020617", "tonalRamp": ["#000000", "#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8"] },
+      "light-surface": { "role": "neutral", "displayName": "Light Surface", "canonical": "#ffffff", "tonalRamp": ["#dbe4ee", "#e4ebf2", "#edf2f7", "#f4f7fb", "#f7f9fc", "#fafbfd", "#ffffff", "#ffffff"] },
+      "border-light": { "role": "neutral", "displayName": "Light Border", "canonical": "#e2e8f0", "tonalRamp": ["#94a3b8", "#cbd5e1", "#dbe4ee", "#e2e8f0", "#e9eef5", "#f1f5f9", "#f8fafc", "#ffffff"] },
+      "border-dark": { "role": "neutral", "displayName": "Dark Border", "canonical": "#334155", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"] },
+      "text-muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#64748b", "tonalRamp": ["#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"] },
+      "brand-green": { "role": "tertiary", "displayName": "Category Green", "canonical": "#16a34a", "tonalRamp": ["#052e16", "#14532d", "#166534", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#86efac"] },
+      "brand-purple": { "role": "tertiary", "displayName": "Category Purple", "canonical": "#9333ea", "tonalRamp": ["#3b0764", "#581c87", "#6b21a8", "#7e22ce", "#9333ea", "#a855f7", "#c084fc", "#d8b4fe"] },
+      "brand-indigo": { "role": "tertiary", "displayName": "Category Indigo", "canonical": "#4f46e5", "tonalRamp": ["#1e1b4b", "#312e81", "#3730a3", "#4338ca", "#4f46e5", "#6366f1", "#818cf8", "#a5b4fc"] },
+      "brand-pink": { "role": "tertiary", "displayName": "Category Pink", "canonical": "#ec4899", "tonalRamp": ["#500724", "#831843", "#9d174d", "#be185d", "#ec4899", "#f472b6", "#f9a8d4", "#fbcfe8"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headlines and main catalog banners." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles and category headers." },
-      "title": { "displayName": "Title", "purpose": "Tool card headings and modal titles." },
-      "body": { "displayName": "Body", "purpose": "Tool descriptions and setup instructions." },
-      "label": { "displayName": "Label", "purpose": "Category chips, pricing tags, and filter pills." }
+      "display": { "displayName": "Display", "purpose": "Hero and closing headlines in condensed uppercase Oswald." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and collection track names." },
+      "title": { "displayName": "Title", "purpose": "Tool names in cards, search results, and latest rows." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, filters, and documentation prose in Inter." },
+      "label": { "displayName": "Label", "purpose": "Compact uppercase dates, counts, and track codes." },
+      "metadata": { "displayName": "Metadata", "purpose": "Collection, category, pricing, and alternative metadata." },
+      "article": { "displayName": "Article", "purpose": "Long-form blog reading with generous line height." }
     },
     "shadows": [
-      {
-        "name": "card-rest",
-        "value": "0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.04)",
-        "purpose": "Subtle depth for tool grid cards at rest."
-      },
-      {
-        "name": "card-hover",
-        "value": "0 1px 2px rgb(15 23 42 / 0.06), 0 14px 32px rgb(15 23 42 / 0.08)",
-        "purpose": "Interactive lift on tool card hover."
-      }
+      { "name": "card-rest", "value": "none", "purpose": "Flat structural rows at rest." },
+      { "name": "card-hover", "value": "none", "purpose": "Color and border changes carry hover interaction." },
+      { "name": "search-focus", "value": "0 0 0 4px rgb(255 216 77 / 0.22)", "purpose": "Visible keyboard focus on the program search field." },
+      { "name": "selected-result", "value": "inset 0 0 0 2px var(--th-program-yellow)", "purpose": "Keyboard-selected search result row." }
     ],
     "motion": [
-      {
-        "name": "ease-standard",
-        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Smooth transition for card hover, border color shifts, and button states."
-      }
+      { "name": "ease-program", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Exponential ease-out for the authored entrance and state changes." },
+      { "name": "hero-copy", "value": "0.72s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "One-time hero copy rise with a small blur resolve." },
+      { "name": "program-drop", "value": "0.55s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "Date-ordered latest rows enter once with transform and clip-path." },
+      { "name": "state-transition", "value": "0.2s ease", "purpose": "Quiet background and border transitions." },
+      { "name": "reduced-motion", "value": "animation: none !important; opacity: 1; transform: none; filter: none; clip-path: none", "purpose": "Immediate final state for visitors who prefer reduced motion." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
       { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
+      { "name": "xl", "value": "1280px" },
+      { "name": "card-program", "value": "42rem container inline size" },
+      { "name": "card-program-wide", "value": "56rem container inline size" }
     ]
   },
   "components": [
@@ -67,61 +60,98 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main call-to-action for external links and primary user flows.",
-      "html": "<button class=\"ds-btn-primary\">Visit Website <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg></button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #2563eb; color: #ffffff; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 12px; border: none; cursor: pointer; transition: background-color 0.2s ease, transform 0.2s ease; } .ds-btn-primary:hover { background-color: #1d4ed8; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+      "description": "Coral primary action with cobalt text and a quiet hover lift.",
+      "html": "<button class='ds-btn-primary'>Browse self-hosted apps</button>",
+      "css": ".ds-btn-primary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:6px;border:0;border-radius:0;padding:8px 16px;background:var(--th-program-coral);color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary:hover{background:var(--th-program-coral-hover);transform:translateY(-1px)}.ds-btn-primary:active{transform:translateY(0)}.ds-btn-primary:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action for setup guides, documentation, and alternate views.",
-      "html": "<button class=\"ds-btn-secondary\">Setup Guide</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; background-color: #ffffff; color: #334155; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 12px; border: 1px solid #e2e8f0; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background-color: #f8fafc; border-color: #cbd5e1; }"
+      "description": "Outlined neutral action with a yellow hover fill.",
+      "html": "<a class='ds-btn-secondary' href='/tools/'>Explore online tools</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--th-program-cobalt);border-radius:0;padding:8px 16px;background:transparent;color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}.ds-btn-secondary:hover{background:var(--th-program-yellow)}.ds-btn-secondary:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}"
     },
     {
-      "name": "Tool Card",
+      "name": "Program Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "High-contrast static search field with a yellow focus ring and key hint.",
+      "html": "<input class='ds-input-search' type='search' placeholder='Search the program...' aria-label='Search the program'>",
+      "css": ".ds-input-search{display:block;width:100%;min-height:60px;border:2px solid rgb(255 255 255 / .9);border-radius:0;padding:16px 48px 16px 44px;background:#fff;color:var(--th-program-cobalt);font-family:var(--font-sans);font-size:16px;caret-color:var(--th-color-primary)}.ds-input-search::placeholder{color:#64748b;opacity:1}.ds-input-search:focus{border-color:var(--th-program-yellow);outline:0;box-shadow:0 0 0 4px rgb(255 216 77 / .22)}"
+    },
+    {
+      "name": "Program Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Condensed navigation link with a yellow active state.",
+      "html": "<a class='ds-nav-link' href='/sh/' aria-current='page'>Self-hosted</a>",
+      "css": ".ds-nav-link{display:inline-flex;align-items:center;border-radius:0;padding:8px 12px;color:#e2e8f0;font-family:var(--font-display);font-size:14px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}.ds-nav-link:hover{background:var(--th-program-cobalt-light);color:#fff}.ds-nav-link[aria-current=page]{background:var(--th-program-yellow);color:var(--th-program-ink)}.ds-nav-link:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:2px}"
+    },
+    {
+      "name": "Editorial Tool Row",
       "kind": "card",
-      "refersTo": "card",
-      "description": "Catalog item card showing tool icon, title, description, and tags.",
-      "html": "<div class=\"ds-card\"><div class=\"ds-card-header\"><div class=\"ds-card-icon\">TH</div><div><h3 class=\"ds-card-title\">Uptime Kuma</h3><span class=\"ds-badge ds-badge-green\">Self-Hosted</span></div></div><p class=\"ds-card-desc\">A fancy self-hosted monitoring tool featuring real-time status pages, notification hooks, and ping monitoring.</p></div>",
-      "css": ".ds-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.04); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; } .ds-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 14px 32px rgb(15 23 42 / 0.08); border-color: #93c5fd; } .ds-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; } .ds-card-icon { width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: #2563eb; font-weight: 700; display: flex; align-items: center; justify-content: center; } .ds-card-title { font-size: 18px; font-weight: 600; color: #0f172a; margin: 0; } .ds-card-desc { font-size: 14px; line-height: 1.5; color: #64748b; margin: 0; } .ds-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; } .ds-badge-green { background: #f0fdf4; color: #166534; }"
+      "refersTo": "card-tool",
+      "description": "Container-aware tool row with strong top rule and direct detail action.",
+      "html": "<article class='ds-tool-row'><div><h3>Lightpanda</h3><p>Self-hosted · AI Infrastructure</p></div><p>Headless browser written from scratch in Zig for AI agents and automation.</p><a href='/sh/lightpanda/'>View details <svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M5 12h14m0 0l-6-6m6 6l-6 6'/></svg></a></article>",
+      "css": ".ds-tool-row{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px 24px;border-top:2px solid var(--th-program-cobalt);padding:16px 0;color:var(--th-program-ink);font-family:var(--font-sans)}.ds-tool-row h3{margin:0;font-family:var(--font-display);font-size:24px;font-weight:500;line-height:1}.ds-tool-row p{margin:4px 0 0;font-size:14px;line-height:1.6;color:#64748b}.ds-tool-row div p{font-family:ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.025em;text-transform:uppercase}.ds-tool-row a{display:inline-flex;min-height:44px;align-items:center;gap:4px;color:var(--th-color-primary);font-size:14px;font-weight:600;text-decoration:none}.ds-tool-row a:hover{text-decoration:underline;text-underline-offset:4px}.ds-tool-row a:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}@container (min-width:56rem){.ds-tool-row{grid-template-columns:minmax(0,1.4fr) minmax(16rem,1fr) 10rem;align-items:start}.ds-tool-row a{justify-content:flex-end}}"
     },
     {
-      "name": "Category Filter Chip",
+      "name": "Latest Program Row",
+      "kind": "custom",
+      "refersTo": "badge-date",
+      "description": "Date-stamped latest-tool link with the one-time Program Drop and focus inversion.",
+      "html": "<a class='ds-latest-row' href='/sh/lightpanda/'><time datetime='2026-12-25'>Dec 25</time><span>Lightpanda</span><svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M5 12h14m0 0l-6-6m6 6l-6 6'/></svg></a>",
+      "css": ".ds-latest-row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid rgb(255 255 255 / .15);padding:14px 0;background:var(--th-program-cobalt);color:#fff;font-family:var(--font-display);text-decoration:none;animation:ds-program-drop .55s cubic-bezier(.16,1,.3,1) both}.ds-latest-row time{display:inline-flex;min-height:32px;align-items:center;justify-content:center;background:var(--th-program-coral);color:var(--th-program-cobalt);padding:4px 8px;font-family:ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .2s}.ds-latest-row span{font-size:18px;font-weight:600;letter-spacing:.025em;text-transform:uppercase}.ds-latest-row:hover{background:rgb(255 255 255 / .05)}.ds-latest-row:hover time,.ds-latest-row:focus-visible time{background:var(--th-program-yellow)}.ds-latest-row:focus-visible{outline:2px solid var(--th-program-yellow);outline-offset:-2px}@keyframes ds-program-drop{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-latest-row{animation:none!important;opacity:1;transform:none;clip-path:none}}"
+    },
+    {
+      "name": "Category Track Link",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "Interactive pill filter button for catalog categories.",
-      "html": "<button class=\"ds-chip ds-chip-active\">All Tools (120)</button><button class=\"ds-chip\">Self-Hosted</button>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 9999px; font-size: 13px; font-weight: 500; border: 1px solid #e2e8f0; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.2s ease; } .ds-chip:hover { border-color: #cbd5e1; background: #f8fafc; } .ds-chip-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }"
+      "refersTo": "category-link",
+      "description": "Standard underlined category filter with a 44px touch target.",
+      "html": "<a class='ds-category-link' href='/sh/?category=Automation'>Automation</a>",
+      "css": ".ds-category-link{display:inline-flex;min-height:44px;align-items:center;color:var(--th-color-primary);font-family:var(--font-sans);font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:#93c5fd;text-underline-offset:4px}.ds-category-link:hover{color:#1d4ed8;text-decoration-color:currentColor}.ds-category-link:focus-visible{outline:2px solid var(--th-color-primary);outline-offset:2px}.dark .ds-category-link{color:#60a5fa}"
     }
   ],
   "narrative": {
-    "northStar": "The Precision Observatory",
-    "overview": "ToolHunt's design system delivers crisp visual contrast, sharp typographic hierarchy, and fast technical surfaces optimized for rapid software discovery. Built for developers, sysadmins, and self-hosters scanning through catalogs of apps, the UI prioritizes clarity, search efficiency, and direct utility over decorative fluff.",
+    "northStar": "The Conference Program",
+    "overview": "ToolHunt reads like a current developer-conference program rather than a generic SaaS card catalog. A committed cobalt shell, condensed uppercase headlines, coral date stamps, and dense track rows make the catalog feel curated. Standard navigation, search inputs, links, and semantic lists keep the work familiar.\n\nCool paper grounds long scanning sessions while cobalt frames discovery. Coral marks latest items and primary actions, yellow carries emphasis and active states, and blue carries links on light grounds. Real tool logos supply the only incidental color.",
     "keyCharacteristics": [
-      "High Information Density: Structured content grid cards designed for fast scanning.",
-      "Crisp Technical Contrast: Distinct light and dark modes with dedicated slate borders.",
-      "Purposeful Micro-Interactions: Subtle translateY(-2px) elevation lifts and border highlights.",
-      "Zero-Slop Restraint: Rejects heavy side-stripes, text gradients, over-rounding, and sketchy SVG illustrations."
+      "Committed cobalt shell across the header, discovery hero, and closing band.",
+      "Condensed program typography with Inter for reading and monospace only for data.",
+      "Fixed-column program rows that respond to their container instead of the viewport.",
+      "Date-ordered latest tools with real logos, collection labels, and direct links.",
+      "Square structural rules instead of rounded card shells and pill filters.",
+      "One authored Program Drop entrance with an immediate reduced-motion final state."
     ],
     "rules": [
-      { "name": "The Single Voice Rule", "body": "The primary blue accent carries interactive authority. Never mix multiple accent colors within a single button group or primary CTA.", "section": "colors" },
-      { "name": "The True Neutral Rule", "body": "Background neutrals use pure slate and deep navy hues. Warm cream/sand tints and low-contrast washed grays are strictly forbidden.", "section": "colors" },
-      { "name": "The Display Letter-Spacing Floor Rule", "body": "Display headlines must never fall below -0.03em letter-spacing.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "All cards and container panels are flat with structural 1px borders at rest. Shadows function purely as interactive feedback.", "section": "elevation" }
+      { "name": "The Color With a Job Rule", "body": "Coral means latest or action, yellow means emphasis or state, and blue means a light-ground link. Color never carries meaning without a text label.", "section": "colors" },
+      { "name": "The Real Logo Rule", "body": "Real product logos supply incidental color. Decorative gradients and multicolor ornament do not belong to the system.", "section": "colors" },
+      { "name": "The Condensed Display Rule", "body": "Oswald is for display and tool titles, Inter is for reading, and monospace is for data—not a decorative technical costume.", "section": "typography" },
+      { "name": "The Intentional Line Rule", "body": "Display line breaks are authored and measured against the actual column, not left to accidental wrapping.", "section": "typography" },
+      { "name": "The Balanced Line Rule", "body": "H1–H3 use text-wrap: balance while intentional display spans preserve phrase order.", "section": "typography" },
+      { "name": "The Container Before Viewport Rule", "body": "Card columns respond to the space the card actually has, preventing related-grid overflow.", "section": "layout" },
+      { "name": "The Static Render Rule", "body": "Every tool remains present in static HTML, print, and full-page captures without requiring scroll-triggered rendering.", "section": "layout" },
+      { "name": "The Flat Program Rule", "body": "Do not add ambient card shadows or hard offset shadows; structure and tone carry depth.", "section": "elevation" },
+      { "name": "The Focus With Purpose Rule", "body": "Alpha washes appear only for focus, hover, or selection and always have a visible non-color state cue.", "section": "elevation" }
     ],
     "dos": [
-      "Do maintain strict body text contrast (>=4.5:1) against both light and dark backgrounds.",
-      "Do enforce 16px corner radius max for cards and 12px for buttons.",
-      "Do use text-wrap: balance on headings and cap line lengths at 65–75ch for prose readability.",
-      "Do keep display letter-spacing at or above -0.03em."
+      "Do maintain at least 4.5:1 contrast for body text, metadata, placeholders, and small labels in both themes.",
+      "Do self-host variable fonts with swap and unicode-range subsetting.",
+      "Do keep navigation, search, filters, and links as standard semantic web controls.",
+      "Do preserve full tool names in the DOM and a title attribute when visual space requires truncation.",
+      "Do use container queries for reusable cards and viewport media queries for page shells.",
+      "Do render the final state immediately under prefers-reduced-motion: reduce.",
+      "Do keep every tool row in static and full-page renders.",
+      "Do deploy the static dist/ output to Cloudflare Pages with the Node version pinned in .nvmrc."
     ],
     "donts": [
-      "Don't use border-left or border-right greater than 1px as a colored accent stripe on cards or callouts.",
-      "Don't use gradient text (background-clip: text) or decorative background grid overlays.",
-      "Don't use warm cream, sand, or parchment body backgrounds (--paper, --cream, --sand).",
-      "Don't over-round container cards with 24px, 32px, or 40px corner radii."
+      "Don't use gradient text, decorative grid overlays, glass blur, or hard offset shadows.",
+      "Don't add side-accent stripes, oversized pill cards, or nested card containers.",
+      "Don't add eyebrow kickers or numbered markers unless the sequence itself carries information.",
+      "Don't use monospace as decoration or category hues as primary-action colors.",
+      "Don't use content-visibility: auto for tool rows; it removes content from static and full-page renders.",
+      "Don't introduce Workers, SSR, or server-only runtime dependencies into this static catalog."
     ]
   }
 }

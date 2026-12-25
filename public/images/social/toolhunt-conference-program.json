@@ -1,0 +1,27 @@
+{
+  "file": "toolhunt-conference-program.png",
+  "type": "original-composite",
+  "createdOn": "2026-12-25",
+  "source": {
+    "kind": "project-screenshot",
+    "path": ".impeccable/review/dark-1440.png",
+    "url": "http://127.0.0.1:8788/",
+    "runtime": "wrangler pages dev dist --compatibility-date=2026-12-17",
+    "capturedOn": "2026-12-25"
+  },
+  "composition": {
+    "width": 1600,
+    "height": 900,
+    "method": "Sharp SVG composite with the unmodified project screenshot embedded at 900x563",
+    "overlayFonts": "Arial Narrow/Arial and monospace; the embedded screenshot contains the project's self-hosted Oswald and Inter fonts",
+    "generatedBy": "omp"
+  },
+  "changesShown": [
+    "Cobalt, coral, and yellow Conference Program system",
+    "Oswald display with self-hosted Inter",
+    "Container-safe rows and keyboard-first search",
+    "Static Cloudflare Pages build"
+  ],
+  "aiGeneratedImagery": false,
+  "rightsNote": "Original ToolHunt layout and composite. Embedded third-party tool logos remain the property of their respective owners."
+}

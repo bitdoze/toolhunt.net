@@ -10,100 +10,74 @@ interface Props {
 
 const { tools, totalTools } = Astro.props;
 
-const fullDate = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 const shortDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
 });
-
-const latestDate = tools[0]?.data.publishedDate;
 ---
 
-<section class="mb-14" aria-labelledby="home-latest-heading">
-  <div class="th-card overflow-hidden">
-    <div class="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-      <div class="flex flex-col justify-between gap-6 border-b border-slate-200 p-6 sm:p-7 lg:border-b-0 lg:border-r dark:border-slate-800">
-        <div>
-          <h2 id="home-latest-heading" class="th-section-title">Latest tools</h2>
-          <p class="mt-2 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Newest additions across every collection, pinned by publish date.
-          </p>
-          {
-            latestDate && (
-              <p class="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span class="inline-block h-2 w-2 rounded-full bg-brand-blue-500 animate-pulse" aria-hidden="true"></span>
-                Updated <time datetime={latestDate.toISOString().slice(0, 10)}>{fullDate.format(latestDate)}</time>
-              </p>
-            )
-          }
-        </div>
-        <a href="/latest/" class="th-btn th-btn-secondary self-start">
-          Browse all {totalTools} tools
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <ol class="min-w-0 divide-y divide-slate-200 dark:divide-slate-800">
-        {
-          tools.map((tool, index) => {
-            const date = tool.data.publishedDate;
-            const isoDate = date.toISOString().slice(0, 10);
-            return (
-              <li>
-                <a
-                  href={toolUrl(tool)}
-                  class="group flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue-500 sm:gap-4 sm:px-6 dark:hover:bg-slate-800/40"
-                >
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 p-1.5 dark:border-slate-700/80 dark:bg-slate-800/80">
-                    <ToolImage
-                      src={tool.data.logo}
-                      alt={`${tool.data.title} logo`}
-                      width={32}
-                      height={32}
-                      class="h-7 w-7 object-contain"
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                    />
-                  </span>
-
-                  <span class="min-w-0 flex-1">
-                    <span class="block truncate text-sm font-semibold text-slate-900 transition-colors group-hover:text-brand-blue-600 sm:text-base dark:text-white dark:group-hover:text-brand-blue-400">
-                      {tool.data.title}
-                    </span>
-                    <span class="sr-only"> — {collectionLabel(tool.collection)}</span>
-                    <span class="mt-0.5 line-clamp-1 text-sm text-slate-600 dark:text-slate-400">
-                      {tool.data.description}
-                    </span>
-                  </span>
-
-                  <span class="hidden shrink-0 flex-col items-end gap-1.5 sm:flex">
-                    <span class="th-badge th-badge-neutral">{collectionLabel(tool.collection)}</span>
-                    <time datetime={isoDate} class="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                      {shortDate.format(date)}
-                    </time>
-                  </span>
-
-                  <svg
-                    class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-blue-600 dark:group-hover:text-brand-blue-400"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-                  </svg>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ol>
+<section class="th-program-panel" aria-labelledby="home-latest-heading">
+  <div class="mb-4 flex items-end justify-between gap-4 border-b border-white/20 pb-4">
+    <div>
+      <h2 id="home-latest-heading" class="font-display text-3xl font-bold uppercase leading-none tracking-wide text-white">Latest tools</h2>
+      <p class="mt-2 max-w-xs text-xs leading-relaxed text-slate-300">
+        Newest additions across every collection, pinned by publish date.
+      </p>
     </div>
+    <span class="hidden font-mono text-[10px] font-bold uppercase tracking-wider text-program-yellow sm:block">{totalTools} total</span>
   </div>
+
+  <ol>
+    {
+      tools.map((tool, index) => {
+        const date = tool.data.publishedDate;
+        const isoDate = date.toISOString().slice(0, 10);
+        return (
+          <li class="th-program-row" style={`animation-delay: ${120 + index * 65}ms`}>
+            <a
+              href={toolUrl(tool)}
+              class="group grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-white/15 py-3.5 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-program-yellow sm:grid-cols-[4rem_2.5rem_minmax(0,1fr)_auto]"
+            >
+              <time datetime={isoDate} class="th-date-stamp inline-flex min-h-8 items-center justify-center rounded-none bg-program-coral px-2 py-1 font-mono text-[10px] font-bold uppercase leading-none text-program-cobalt transition-colors group-hover:bg-program-yellow group-focus-visible:bg-program-yellow">
+                {shortDate.format(date)}
+              </time>
+
+              <span class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-none bg-white p-1.5 ring-1 ring-white/20 sm:flex">
+                <ToolImage
+                  src={tool.data.logo}
+                  alt={`${tool.data.title} logo`}
+                  width={32}
+                  height={32}
+                  class="h-8 w-8 object-contain"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                />
+              </span>
+
+              <span class="min-w-0">
+                <span title={tool.data.title} class="line-clamp-2 font-display text-lg font-semibold uppercase leading-snug tracking-wide text-white transition-colors group-hover:text-program-yellow sm:line-clamp-1">
+                  {tool.data.title}
+                </span>
+                <span class="mt-1 block truncate font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  {collectionLabel(tool.collection)} / {tool.data.category}
+                </span>
+              </span>
+
+              <svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-program-yellow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <a href="/latest/" class="th-btn th-btn-primary mt-5 w-full font-mono text-xs uppercase tracking-wider">
+    View full program
+    <span>{totalTools}</span>
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+    </svg>
+  </a>
 </section>

@@ -33,11 +33,16 @@ function applyTheme(theme, { persist = false, suppressTransitions = false } = {}
 }
 
 function updateThemeToggleIcons(theme) {
+  const isDark = theme === DARK;
+  const toggleButton = document.getElementById("theme-toggle");
+  const label = `Switch to ${isDark ? LIGHT : DARK} theme`;
+  toggleButton?.setAttribute("aria-label", label);
+  toggleButton?.setAttribute("title", label);
+
   const darkIcon = document.getElementById("theme-toggle-dark-icon");
   const lightIcon = document.getElementById("theme-toggle-light-icon");
   if (!darkIcon || !lightIcon) return;
 
-  const isDark = theme === DARK;
   darkIcon.classList.toggle("hidden", isDark);
   lightIcon.classList.toggle("hidden", !isDark);
 }

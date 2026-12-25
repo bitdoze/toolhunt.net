@@ -32,11 +32,11 @@ const macCategories = uniqueSorted(macEntries.map((entry) => entry.data.category
 const aiCategories = uniqueSorted(aiEntries.map((entry) => entry.data.category));
 
 const latestAllEntries = sortByDateDesc(allTools).slice(0, 5);
-const latestShEntries = sortByDateDesc(shEntries).slice(0, 6);
-const latestAiEntries = aiEntries.slice(0, 6);
-const latestToolEntries = sortByDateDesc(toolEntries).slice(0, 6);
-const latestAlternativeEntries = sortByDateDesc(alternativeEntries).slice(0, 6);
-const latestMacEntries = sortByDateDesc(macEntries).slice(0, 6);
+const latestShEntries = sortByDateDesc(shEntries).slice(0, 3);
+const latestAiEntries = aiEntries.slice(0, 3);
+const latestToolEntries = sortByDateDesc(toolEntries).slice(0, 3);
+const latestAlternativeEntries = sortByDateDesc(alternativeEntries).slice(0, 3);
+const latestMacEntries = sortByDateDesc(macEntries).slice(0, 3);
 const latestBlogEntries = sortByDateDesc(blogEntries).slice(0, 3);
 
 const totalTools = allTools.length;
@@ -66,41 +66,11 @@ const homeJsonLd = {
 };
 
 const rails = [
-  {
-    title: 'Latest self-hosted apps',
-    href: '/sh/',
-    tools: latestShEntries,
-    tag: 'Self-Hosted',
-    badgeClass: 'bg-brand-blue-50 text-brand-blue-700 dark:bg-brand-blue-950/60 dark:text-brand-blue-300',
-  },
-  {
-    title: 'Latest AI tools',
-    href: '/ai/',
-    tools: latestAiEntries,
-    tag: 'AI',
-    badgeClass: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
-  },
-  {
-    title: 'Latest online tools',
-    href: '/tools/',
-    tools: latestToolEntries,
-    tag: 'Online',
-    badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
-  },
-  {
-    title: 'Latest Mac apps',
-    href: '/mac/',
-    tools: latestMacEntries,
-    tag: 'Mac App',
-    badgeClass: 'bg-brand-purple-50 text-brand-purple-700 dark:bg-brand-purple-950/60 dark:text-brand-purple-300',
-  },
-  {
-    title: 'Latest alternatives',
-    href: '/alternatives/',
-    tools: latestAlternativeEntries,
-    tag: 'Alternative',
-    badgeClass: 'bg-brand-indigo-50 text-brand-indigo-700 dark:bg-brand-indigo-950/60 dark:text-brand-indigo-300',
-  },
+  { title: 'Latest self-hosted apps', href: '/sh/', tools: latestShEntries, code: 'SH' },
+  { title: 'Latest AI tools', href: '/ai/', tools: latestAiEntries, code: 'AI' },
+  { title: 'Latest online tools', href: '/tools/', tools: latestToolEntries, code: 'WEB' },
+  { title: 'Latest Mac apps', href: '/mac/', tools: latestMacEntries, code: 'MAC' },
+  { title: 'Latest alternatives', href: '/alternatives/', tools: latestAlternativeEntries, code: 'ALT' },
 ] as const;
 ---
 
@@ -118,11 +88,13 @@ const rails = [
     macCount={macEntries.length}
     alternativesCount={alternativeEntries.length}
     searchIndex={searchIndex}
-  />
+  >
+    <LatestToolsPanel slot="latest" tools={latestAllEntries} totalTools={totalTools} />
+  </Hero>
 
-  <div class="th-container py-12 sm:py-14" data-home-browse>
+  <div class="th-container py-12 sm:py-16" data-home-browse>
     <section class="mb-14">
-      <div class="mb-5 flex items-end justify-between gap-4">
+      <div class="mb-5 flex items-end justify-between gap-4 border-b-2 border-program-cobalt pb-3 dark:border-slate-200">
         <div>
           <h2 class="th-section-title">Browse by category</h2>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -139,26 +111,19 @@ const rails = [
       />
     </section>
 
-    <LatestToolsPanel tools={latestAllEntries} totalTools={totalTools} />
-
     {
       rails.map((rail) => (
         <section class="mb-14">
-          <div class="mb-5 flex items-center justify-between gap-3 sm:gap-4">
-            <div class="flex min-w-0 items-center gap-3">
-              <span class:list={['hidden shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold sm:inline-flex', rail.badgeClass]}>
-                {rail.tag}
-              </span>
-              <h2
-                class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
-                style="text-wrap: balance;"
-              >
-                {rail.title}
-              </h2>
+          <div class="mb-5 flex items-end justify-between gap-4 border-b-2 border-program-cobalt pb-3 dark:border-slate-200">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-xs font-bold uppercase text-program-coral-ink dark:text-program-yellow">{rail.code}</span>
+              <h2 class="th-section-title">{rail.title}</h2>
             </div>
-            <a href={rail.href} class="th-btn th-btn-secondary group shrink-0 whitespace-nowrap">
+            <a href={rail.href} class="group inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-none font-mono text-xs font-bold uppercase tracking-wider whitespace-nowrap text-brand-blue-700 underline decoration-brand-blue-300 underline-offset-4 hover:text-brand-blue-800 hover:decoration-brand-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-500 dark:text-brand-blue-300">
               View all
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
             </a>
           </div>
           <ToolGrid tools={rail.tools} />
@@ -167,39 +132,33 @@ const rails = [
     }
 
     <section class="mb-14">
-      <div class="mb-5 flex items-center justify-between gap-3 sm:gap-4">
-        <div class="flex min-w-0 items-center gap-3">
-          <span class="hidden shrink-0 items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 sm:inline-flex dark:bg-rose-950/60 dark:text-rose-300">
-            Blog
-          </span>
-          <h2
-            class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-white"
-            style="text-wrap: balance;"
-          >
-            Latest articles & setup guides
-          </h2>
-        </div>
-        <a href="/blog/" class="th-btn th-btn-secondary group shrink-0 whitespace-nowrap">
+      <div class="mb-5 flex items-end justify-between gap-4 border-b-2 border-program-cobalt pb-3 dark:border-slate-200">
+        <h2 class="th-section-title">Latest articles & setup guides</h2>
+        <a href="/blog/" class="group inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-none font-mono text-xs font-bold uppercase tracking-wider whitespace-nowrap text-brand-blue-700 underline decoration-brand-blue-300 underline-offset-4 hover:text-brand-blue-800 hover:decoration-brand-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-500 dark:text-brand-blue-300">
           View all
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+          </svg>
         </a>
       </div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         {
           latestBlogEntries.map((post) => (
-            <article class="th-card th-card-hover overflow-hidden">
+            <article class="group border-t-2 border-program-cobalt pt-4 dark:border-slate-200">
               {post.data.image && (
-                <img
-                  src={post.data.image}
-                  alt={post.data.title}
-                  class="aspect-video w-full object-cover"
-                  width="640"
-                  height="360"
-                  loading="lazy"
-                />
+                <a href={`/blog/${post.id}/`} tabindex="-1" aria-hidden="true" class="block overflow-hidden rounded-none">
+                  <img
+                    src={post.data.image}
+                    alt=""
+                    class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                  />
+                </a>
               )}
-              <div class="p-5">
-                <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              <div class="pt-4">
+                <h3 class="font-display text-2xl font-semibold uppercase leading-tight tracking-wide text-slate-900 dark:text-white">
                   <a href={`/blog/${post.id}/`} class="hover:text-brand-blue-600 dark:hover:text-brand-blue-400">
                     {post.data.title}
                   </a>
@@ -214,19 +173,24 @@ const rails = [
       </div>
     </section>
 
-    <section class="th-card overflow-hidden px-6 py-10 text-center sm:px-10">
-      <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white" style="text-wrap: balance;">
-        Ready to explore the full catalog?
-      </h2>
-      <p class="mx-auto mt-3 max-w-xl text-slate-600 dark:text-slate-300">
-        Start with self-hosted apps or browse online tools, Mac software, and alternatives.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/sh/" class="th-btn th-btn-primary px-5 py-2.5">Browse self-hosted apps</a>
-        <a href="/tools/" class="th-btn th-btn-secondary px-5 py-2.5">Explore online tools</a>
-        <a href="/submit/" class="th-btn th-btn-ghost px-5 py-2.5">Submit a tool</a>
-      </div>
-    </section>
   </div>
+
+  <section class="bg-program-cobalt text-white">
+    <div class="th-container grid gap-8 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+      <div>
+        <h2 class="max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white sm:text-7xl" style="text-wrap: balance;">
+          Ready to explore the full catalog?
+        </h2>
+        <p class="mt-5 max-w-xl text-slate-300">
+          Start with self-hosted apps or browse online tools, Mac software, and alternatives.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/sh/" class="th-btn th-btn-primary px-5 font-mono text-xs uppercase tracking-wider">Browse self-hosted apps</a>
+        <a href="/tools/" class="th-btn rounded-none border border-white/30 px-5 font-mono text-xs uppercase tracking-wider text-white hover:border-program-yellow hover:text-program-yellow">Explore online tools</a>
+        <a href="/submit/" class="th-btn px-5 font-mono text-xs uppercase tracking-wider text-program-yellow hover:bg-white/10">Submit a tool</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 

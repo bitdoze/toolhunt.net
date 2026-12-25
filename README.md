@@ -93,9 +93,12 @@ npm run build
 ```
 
 Pages settings:
+- Build system: Version 3 (latest)
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Node version: `22` (see `.nvmrc`)
+- Node version: `26.15.1` (pinned in `.nvmrc`)
+
+Cloudflare Pages supports custom Node versions through `.nvmrc`; see the [build-image documentation](https://developers.cloudflare.com/pages/configuration/build-image/).
 
 Trailing slashes are always enabled. Validate locally with `npm run content:check && npm run check && npm run build`.
 

@@ -85,7 +85,7 @@ function initGlobalSearch(root) {
     cards.forEach((card, i) => {
       const isActive = i === activeIndex;
       card.classList.toggle('ring-2', isActive);
-      card.classList.toggle('ring-brand-blue-500', isActive);
+      card.classList.toggle('ring-program-yellow', isActive);
       card.setAttribute('aria-selected', isActive ? 'true' : 'false');
       if (isActive) {
         card.scrollIntoView({ block: 'nearest' });
@@ -103,6 +103,10 @@ function initGlobalSearch(root) {
   }
 
   function card(tool, index) {
+    const item = document.createElement('li');
+    item.className = 'border-b border-program-cobalt-light last:border-b-0';
+    item.setAttribute('role', 'presentation');
+
     const a = document.createElement('a');
     a.href = `/${tool.collection}/${tool.id}/`;
     a.id = `search-result-${index}`;
@@ -110,70 +114,65 @@ function initGlobalSearch(root) {
     a.setAttribute('role', 'option');
     a.setAttribute('aria-selected', 'false');
     a.className =
-      'th-card th-card-hover group relative flex h-full min-h-[11.5rem] flex-col overflow-hidden p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-500';
-
-    if (tool.pricing) {
-      const pricingClass =
-        tool.pricing === 'Free'
-          ? 'th-badge th-badge-green'
-          : tool.pricing === 'Paid'
-            ? 'th-badge th-badge-blue'
-            : 'th-badge th-badge-purple';
-      const pricing = badge(tool.pricing, `${pricingClass} absolute right-3 top-3 z-10`);
-      a.append(pricing);
-    }
-
-    const header = document.createElement('div');
-    header.className = 'flex items-center gap-4 pr-16';
+      'group grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-program-cobalt-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-program-yellow sm:grid-cols-[3rem_minmax(0,1fr)_auto]';
 
     const logoWrap = document.createElement('div');
     logoWrap.className =
-      'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800/80';
+      'flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-program-cobalt-light bg-white p-2';
 
     const img = document.createElement('img');
     img.src = tool.logo;
     img.alt = `${tool.title} logo`;
-    img.width = 40;
-    img.height = 40;
-    img.className = 'h-10 w-10 object-contain';
+    img.width = 32;
+    img.height = 32;
+    img.className = 'h-8 w-8 object-contain';
     img.loading = 'lazy';
     img.decoding = 'async';
     logoWrap.append(img);
 
     const meta = document.createElement('div');
-    meta.className = 'min-w-0 flex-1';
-
-    const badges = document.createElement('div');
-    badges.className = 'mb-1.5 flex flex-wrap items-center gap-1.5';
-    badges.appendChild(badge(collectionLabel(tool.collection), 'th-badge th-badge-neutral'));
-    if (tool.category) {
-      badges.appendChild(badge(tool.category, 'th-badge th-badge-blue'));
-    }
+    meta.className = 'min-w-0';
 
     const title = document.createElement('h3');
     title.className =
-      'line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-brand-blue-600 dark:text-white dark:group-hover:text-brand-blue-400';
+      'line-clamp-2 font-display text-xl font-medium uppercase leading-none tracking-wide text-white transition-colors group-hover:text-program-yellow';
     title.textContent = tool.title;
 
-    meta.append(badges, title);
-    header.append(logoWrap, meta);
+    const metaLine = document.createElement('p');
+    metaLine.className = 'mt-1 line-clamp-1 text-xs font-medium uppercase tracking-wide text-slate-400';
+    metaLine.textContent = [collectionLabel(tool.collection), tool.category].filter(Boolean).join(' · ');
 
     const desc = document.createElement('p');
-    desc.className =
-      'mt-4 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300';
+    desc.className = 'mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300';
     desc.textContent = tool.description;
 
-    a.append(header, desc);
+    meta.append(title, metaLine, desc);
 
     if (tool.alternativeTo) {
       const alt = document.createElement('p');
-      alt.className =
-        'mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500 dark:border-slate-800 dark:text-slate-400';
+      alt.className = 'mt-2 border-t border-program-cobalt-light pt-2 text-xs font-medium text-slate-400';
       alt.textContent = `Alternative to ${tool.alternativeTo}`;
-      a.append(alt);
+      meta.append(alt);
     }
 
-    return a;
+    a.append(logoWrap, meta);
+
+    if (tool.pricing) {
+      const pricingClass =
+        tool.pricing === 'Free'
+          ? 'text-program-yellow'
+          : tool.pricing === 'Paid'
+            ? 'text-white'
+            : 'text-slate-300';
+      const pricing = badge(
+        tool.pricing,
+        `${pricingClass} col-start-2 row-start-2 font-mono text-xs font-semibold uppercase tracking-wider sm:col-start-3 sm:row-start-1`
+      );
+      a.append(pricing);
+    }
+
+    item.append(a);
+    return item;
   }
 
   function clearSearch() {

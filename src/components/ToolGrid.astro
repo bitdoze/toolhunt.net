@@ -12,10 +12,10 @@ interface Props {
 const { tools, showFullDetails = false, eagerCount = 3 } = Astro.props;
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 gap-x-8 gap-y-4">
   {
     tools.map((tool, index) => (
-      <div class="h-full" data-tool-grid-item style={index >= 9 ? 'content-visibility: auto; contain-intrinsic-size: 280px;' : undefined}>
+      <div class="h-full min-w-0" data-tool-grid-item>
         <ToolCard entry={tool} showFullDetails={showFullDetails} priority={index < eagerCount} />
       </div>
     ))
