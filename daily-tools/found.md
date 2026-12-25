@@ -1,6 +1,6 @@
 # Curated reference benchmarks and newly discovered tools (`daily-tools/found.md`)
 
-[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 58 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, `3` from the second 2026-12-24 run, and `5` from the 2026-12-25 runs). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
+[T3 Code](https://t3.codes), [Herdr](https://herdr.dev), and [RustyFiles](https://rustyfiles.com) define our baseline for native Rust/GPUI apps and coding-agent harnesses across 59 pictured tools (`12` reference benchmarks, `15` discoveries from the 2026-12-21 morning run, `8` from the afternoon run, `9` from the 2026-12-22 run, `3` from the 2026-12-23 run, `3` from the first 2026-12-24 run, `3` from the second 2026-12-24 run, and `6` from the 2026-12-25 runs). Every entry below includes a local screenshot in `daily-tools/screenshots/` and a self-contained evaluation block.
 
 ---
 
@@ -849,3 +849,21 @@ Dragos flagged SubQ Savant from a browser tab and supplied `https://trychop.dev/
 - **Trade-offs:** Needs a Claude Code or Codex plan, with no local-model path listed. Release v0.1.1 ships arm64 builds only, from a releases-only repo with no source code. Accounts and public styles sync through Convex.
 - **Pricing:** Free download (https://trychop.dev); provider subscription covers agent usage (https://github.com/ReedG20/chop-releases).
 - **ToolHunt target:** `mac` / `Design` (`Free`, alternative to `CapCut`, published 2026-12-25, user-added).
+
+---
+
+## Which tool did a user request add on 2026-12-25?
+
+Dragos supplied `https://github.com/Fluxdeskk/FluxDesk` after the regular 2026-12-25 run. The tracker check returned NEW, so the run published it the same day with a UI frame from the repo demo GIF.
+
+### 1. FluxDesk (`fluxdesk`, best for code-paired remote access with a relay you host)
+
+![FluxDesk](./screenshots/fluxdesk.png)
+
+**Verdict:** Free remote desktop app in C++ (`75` GitHub stars, `AGPL-3.0`) for Windows, macOS, and Linux that pairs two computers with a 12-digit code and no account over TLS 1.3 end-to-end encryption.
+
+- **Best for:** Remote support and homelab access where the host approves each new device and a blind relay you run yourself covers networks with no direct path.
+- **Strengths:** Direct connections first, relay second. One session carries screen control across several monitors, virtual screens, drag-and-drop files, clipboard, sound, SSH terminals and tunnels, and unattended access. MCP control for Claude Code, Codex, and Cursor ships off until you enable it.
+- **Trade-offs:** v1.0.1 tests Windows hosts the most. macOS and Linux screen sharing plus the Android viewer sit in preview. The repo opened on 2026-12-23.
+- **Pricing:** Free under AGPL-3.0 with additional terms (https://github.com/Fluxdeskk/FluxDesk). The name and logo stay reserved trademarks.
+- **ToolHunt target:** `sh` / `Server Management` (alternative to `AnyDesk`, published 2026-12-25, user-added).

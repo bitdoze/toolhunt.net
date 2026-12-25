@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-25",
   "stats": {
-    "totalTracked": 202,
-    "published": 137,
+    "totalTracked": 203,
+    "published": 138,
     "reference": 12,
     "found": 26,
     "discarded": 27
@@ -2826,6 +2826,20 @@
       "source": "User-flagged Tern tab (subq.ai launch post)",
       "screenshot": "daily-tools/screenshots/savant.png",
       "notes": "Hosted 4M-token reasoning model API from Subquadratic (SSA sparse attention, 92.6% RULER at 4M, USD 0.10 input / 0.50 output per M tokens); user-added 2026-12-25"
+    },
+    "fluxdesk": {
+      "slug": "fluxdesk",
+      "name": "FluxDesk",
+      "title": "FluxDesk",
+      "status": "published",
+      "collection": "sh",
+      "category": "Server Management",
+      "url": "https://fluxdeskk.github.io",
+      "repo": "https://github.com/Fluxdeskk/FluxDesk",
+      "date": "2026-12-25",
+      "source": "User request (github.com/Fluxdeskk/FluxDesk)",
+      "screenshot": "daily-tools/screenshots/fluxdesk.png",
+      "notes": "Free remote desktop for Windows, macOS, and Linux (75 stars, AGPL-3.0, C++); 12-digit code pairing, TLS 1.3 end-to-end encryption, self-hosted relay and Teams server, SSH and MCP agent control; published 2026-12-25"
     }
   }
 }
