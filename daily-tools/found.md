@@ -771,3 +771,49 @@ The second 2026-12-24 run published three tools checked against `daily-tools/tra
 - **Trade-offs:** macOS 26 or later cuts older machines out. The repo opened in December 2026, so rough edges remain.
 - **Pricing:** Free and open source (`MIT`, https://github.com/Triplane/Relay).
 - **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-24).
+
+---
+
+## Which tools did the 2026-12-25 run publish?
+
+The 2026-12-25 run published three tools checked against `daily-tools/tracker.json`: a Zig coding agent and a Zig headless browser from the GitHub Zig query, plus a Blood database GUI from X Search Live.
+
+### 1. fx (`fx`, best for scrollback agent runs from tmux and CI)
+
+![fx](./screenshots/fx.png)
+
+**Verdict:** Coding agent CLI from Vercel Labs in one Zig binary (`4,416` GitHub stars, `Apache-2.0`, `7.54 MiB`) that prints into terminal scrollback, runs commands in your login shell, and checks risky actions in auto permission mode.
+
+- **Best for:** Developers who live in tmux, script agent runs from CI, and want transcript lines they can search and copy after the run.
+- **Strengths:** `fx ask --json` returns `final_output` for scripts with a nonzero exit on failure. `fx acp` serves editors over stdio, and libfx embeds the core in JavaScript apps. Sessions under `~/.fx/sessions` resume with `fx -c` after compaction.
+- **Trade-offs:** The site labels v0.0.21 experimental. Background update checks run by default, so locked down machines should switch them off first.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/vercel-labs/fx).
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-25).
+
+---
+
+### 2. Lightpanda (`lightpanda`, best for agent page loads without a Chromium fleet)
+
+![Lightpanda](./screenshots/lightpanda.png)
+
+**Verdict:** Headless browser written from scratch in Zig (`43,840` GitHub stars, `AGPL-3.0`) for AI agents and automation, with peak memory at `123 MB` over `100` pages against `2 GB` for headless Chrome in the project benchmark.
+
+- **Best for:** Agent fleets and scrapers that open thousands of pages and pay for a full Chromium process on every load.
+- **Strengths:** `lightpanda fetch` dumps HTML, Markdown, PNG, PDF, or structured_data in one command. `serve` answers CDP on `127.0.0.1` port `9222` for Puppeteer. `lightpanda mcp` exposes tools over stdio or HTTP port `9223` with a separate session per connection. `lightpanda agent` saves PandaScript replays that rerun at zero model cost.
+- **Trade-offs:** A from scratch engine carries compatibility gaps against years of Chrome behavior. Windows runs through WSL2 only. Benchmark numbers come from the project over `933` real pages.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/lightpanda-io/browser).
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `Headless Chrome`, published 2026-12-25).
+
+---
+
+### 3. BloodQL (`bloodql`, best for big Postgres tables with an agent on tap)
+
+![BloodQL](./screenshots/bloodql.png)
+
+**Verdict:** Database GUI written in Blood (`29` GitHub stars, `MIT`) for PostgreSQL, MySQL, SQLite, and ClickHouse, with its slowest open measured at `73 ms`, memory at `104 MB`, and an MCP server that asks before an agent changes a row.
+
+- **Best for:** Developers on Apple Silicon Macs who scroll large tables daily and want agent drafted SQL with a Deny button in the app.
+- **Strengths:** A million row scroll and a `640` table diagram at `62 ms` in project recordings. The MCP server ships `49` tools and shows SQL plus row counts before edits land. Paranoid mode masks emails and phones, locks after `5` minutes idle, and the slow query panel tries a missing index before undoing it.
+- **Trade-offs:** The repo opened on December 23, 2026, and the Blood language underneath it stays young. Manual macOS downloads stay unsigned and need one Open Anyway click. Speed figures come from the project race in `docs/SPEED.md`.
+- **Pricing:** Free and open source (`MIT`, https://github.com/UrosNikolic/bloodql).
+- **ToolHunt target:** `mac` / `Development` (alternative to `Beekeeper Studio`, `Free`, published 2026-12-25).

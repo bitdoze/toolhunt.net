@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "stats": {
-    "totalTracked": 195,
-    "published": 132,
+    "totalTracked": 201,
+    "published": 135,
     "reference": 12,
     "found": 26,
-    "discarded": 25
+    "discarded": 28
   },
   "items": {
     "activepieces": {
@@ -2727,6 +2727,90 @@
       "source": "X Search (@maccosmo)",
       "notes": "macOS booted directly on a Raspberry Pi; platform porting project, no installable desktop tool",
       "reason": "niche-mismatch"
+    },
+    "fx": {
+      "slug": "fx",
+      "name": "fx",
+      "title": "fx",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://fx.sh",
+      "repo": "https://github.com/vercel-labs/fx",
+      "date": "2026-12-25",
+      "source": "GitHub (language:Zig)",
+      "screenshot": "daily-tools/screenshots/fx.png",
+      "notes": "Tiny native coding agent CLI in Zig from Vercel Labs, 7.54 MiB binary, Apache-2.0"
+    },
+    "lightpanda": {
+      "slug": "lightpanda",
+      "name": "Lightpanda",
+      "title": "Lightpanda",
+      "status": "published",
+      "collection": "sh",
+      "category": "AI Infrastructure",
+      "url": "https://lightpanda.io",
+      "repo": "https://github.com/lightpanda-io/browser",
+      "date": "2026-12-25",
+      "source": "GitHub (language:Zig)",
+      "screenshot": "daily-tools/screenshots/lightpanda.png",
+      "notes": "Headless browser written from scratch in Zig for AI agents, AGPL-3.0, CDP and MCP"
+    },
+    "bloodql": {
+      "slug": "bloodql",
+      "name": "BloodQL",
+      "title": "BloodQL",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://bloodql.com",
+      "repo": "https://github.com/UrosNikolic/bloodql",
+      "date": "2026-12-25",
+      "source": "X Search Live (@heyuros)",
+      "screenshot": "daily-tools/screenshots/bloodql.png",
+      "notes": "Database GUI written in Blood, MIT, MCP agent approvals with Deny and Allow once"
+    },
+    "trychop": {
+      "slug": "trychop",
+      "name": "TryChop",
+      "title": "TryChop",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://trychop.com",
+      "repo": null,
+      "date": "2026-12-25",
+      "source": "X Bookmarks (@reedgrenager)",
+      "notes": "Bookmark claimed a t3 style harness for video editing. trychop.com resolves to a GoDaddy parked domain for sale page, no product to install.",
+      "reason": "low-signal"
+    },
+    "mona": {
+      "slug": "mona",
+      "name": "Mona",
+      "title": "Mona",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": null,
+      "repo": "https://github.com/himself65/Mona",
+      "date": "2026-12-25",
+      "source": "X Search Live (@himself65)",
+      "notes": "macOS cursor personality app with a cat that meows on volume change. Single purpose micro utility with no developer workflow.",
+      "reason": "low-signal"
+    },
+    "maxq": {
+      "slug": "maxq",
+      "name": "MaxQ",
+      "title": "MaxQ",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": null,
+      "repo": null,
+      "date": "2026-12-25",
+      "source": "X Search Live (@maxloffgren)",
+      "notes": "Rust database for agent traces with 1 ms warm keyword search per the post. No public repo surfaced under MaxQ in GitHub search, nothing installable to evaluate.",
+      "reason": "low-signal"
     }
   }
 }
