@@ -867,3 +867,49 @@ Dragos supplied `https://github.com/Fluxdeskk/FluxDesk` after the regular 2026-1
 - **Trade-offs:** v1.0.1 tests Windows hosts the most. macOS and Linux screen sharing plus the Android viewer sit in preview. The repo opened on 2026-12-23.
 - **Pricing:** Free under AGPL-3.0 with additional terms (https://github.com/Fluxdeskk/FluxDesk). The name and logo stay reserved trademarks.
 - **ToolHunt target:** `sh` / `Server Management` (alternative to `AnyDesk`, published 2026-12-25, user-added).
+
+---
+
+## Which tools did the 2026-12-26 run publish?
+
+The 2026-12-26 run checked 45 candidate slugs and repo URLs against `daily-tools/tracker.json`, then published three tools. HarnessRouter and open-compute came from the GitHub self-hosted query. Cra came from the Swift macOS query. Bookmarks carried no new pick today.
+
+### 1. HarnessRouter (`harnessrouter`, best for products that swap agent harnesses per task)
+
+![HarnessRouter](./screenshots/harnessrouter.png)
+
+**Verdict:** Self-hosted Apache-2.0 gateway (`4,827` GitHub stars) that runs Codex, Claude Code, OpenCode, Hermes, and Pi behind one OpenAI Responses compatible API with persistent sessions and streaming progress.
+
+- **Best for:** Agent products that keep rewriting harness integrations and want one API that survives a backend swap.
+- **Strengths:** Full Unified Harness Protocol conformance. Docker runs on loopback port `3000` with a named volume for the database, files, installed harness CLIs, and workspaces. `HR_BACKENDS` installs only the harnesses you use.
+- **Trade-offs:** First launch installs enabled harness CLIs, near `12` minutes on a `4` vCPU VM in the docs. You still fund each provider subscription or key behind the harness.
+- **Pricing:** Free Community Edition under Apache-2.0 (https://github.com/HarnessRouter/harnessrouter). A managed Cloud tier sits at harnessrouter.ai.
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `LiteLLM`, published 2026-12-26).
+
+---
+
+### 2. open-compute (`open-compute`, best for Workers code on one machine you own)
+
+![open-compute](./screenshots/open-compute.png)
+
+**Verdict:** Self-hosted Cloudflare Workers platform in one Rust binary (`4,579` stars, `Apache-2.0`) with a pinned, checksum verified workerd fork, SQLite metadata, and local or S3 object storage.
+
+- **Best for:** Developers who already write module workers and want the same binding names on a lab box or one VPS.
+- **Strengths:** `2,256` stable API members in the compatibility inventory. KV, D1, R2, Durable Objects, Queues, Workflows, Cron, and Static Assets ship inside `ocd`. `ocd capabilities --json` reports the live surface.
+- **Trade-offs:** Single machine scope with one object authority per instance. General Workers AI inference sits on the not yet list. The compatibility guide lists single-node differences from Cloudflare.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/elliothux/open-compute).
+- **ToolHunt target:** `sh` / `Platform as a Service` (alternative to `Cloudflare Workers`, published 2026-12-26).
+
+---
+
+### 3. Cra (`cra`, best for Arc users before the December 2026 shutdown)
+
+![Cra](./screenshots/cra.png)
+
+**Verdict:** Free native macOS browser (`1,874` GitHub stars, `MIT`) in Swift AppKit and SwiftUI on Chrome's framework, with spaces, pinned tabs, split view, Little Windows, and one go Arc sidebar import.
+
+- **Best for:** Arc users whose pinned tabs and spaces hold daily work and who need a signed native replacement before Arc ends on 22 December 2026.
+- **Strengths:** macOS `14` and later on Apple silicon and Intel, with signed and notarized DMGs plus `brew install --cask cra`. Today tabs auto-archive and the command bar searches everything.
+- **Trade-offs:** The Chromium engine carries full browser weight under the Swift shell. The repo opened in October 2026, so daily use will still surface rough edges.
+- **Pricing:** Free and open source (`MIT`, https://github.com/crabrowser/cra).
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Arc`, `Free`, published 2026-12-26).
