@@ -959,3 +959,21 @@ The 2026-12-27 run checked 43 candidate slugs and repo URLs against `daily-tools
 - **Trade-offs:** CLI output and default notification strings still ship in Chinese. No web dashboard ships in the box. You still fund each agent subscription behind it.
 - **Pricing:** Free and open source (`MIT`, https://github.com/KKKKhazix/agent-autoloop).
 - **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `n8n`, published 2026-12-27).
+
+---
+
+## Which tool did a user request add on 2026-12-27?
+
+Dragos supplied `https://detourssh.com/` after the regular 2026-12-27 run. The tracker check returned NEW for both the slug and the URL, so the run published it the same day with a UI frame from the repo demo GIF.
+
+### 1. Detour (`detour`, best for an SSH vault that syncs through your own Git repo)
+
+![Detour](./screenshots/detour.png)
+
+**Verdict:** Open-source SSH client (`68` GitHub stars, `AGPL-3.0`) for macOS, Windows, Linux, iOS, and Android that syncs hosts and credentials through Git or shared folders, encrypted end to end with no Detour account.
+
+- **Best for:** Termius users who refuse a vendor cloud vault and want Git history as the audit trail for hosts, keys, snippets, and tunnels.
+- **Strengths:** Terminal tabs and splits with an SFTP panel below, `-L`/`-R`/`-D` tunnels, jump chains, and saved SOCKS5/HTTP/WireGuard/VLESS proxies. `age` encryption with Ed25519-signed changes and per-device hash chains detects tampering and rollback. The `detour` CLI covers headless servers, and the desktop MCP server scopes Claude Code, Codex, and Cursor to allowed hosts and time windows without exposing passwords or keys.
+- **Trade-offs:** Android sits in closed beta while the project gathers 12 testers over 14 days. The Linux Flatpak does not update itself. At 68 stars the project stays young.
+- **Pricing:** Free under AGPL-3.0 with additional terms (https://github.com/INotSleep/Detour).
+- **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `Termius`, published 2026-12-27, user-added).

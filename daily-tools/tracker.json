@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-27",
   "stats": {
-    "totalTracked": 215,
-    "published": 144,
+    "totalTracked": 216,
+    "published": 145,
     "reference": 12,
     "found": 26,
     "discarded": 33
@@ -3008,6 +3008,20 @@
       "source": "GitHub Search API (Swift)",
       "notes": "macOS menu bar icon that merges Wi-Fi, battery, and volume toggles into one status icon. Single-purpose micro utility with negligible daily engineering value.",
       "reason": "low-signal"
+    },
+    "detour": {
+      "slug": "detour",
+      "name": "Detour",
+      "title": "Detour",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://detourssh.com",
+      "repo": "https://github.com/INotSleep/Detour",
+      "date": "2026-12-27",
+      "source": "User request (detourssh.com)",
+      "screenshot": "daily-tools/screenshots/detour.png",
+      "notes": "Open-source SSH client for macOS, Windows, Linux, iOS, and Android (68 stars, AGPL-3.0, Rust/Tauri); terminal, SFTP, and tunnels with vault sync through Git or shared folders, age encryption with signed changes, teams with history, detour CLI and scoped MCP server; published 2026-12-27"
     }
   }
 }
