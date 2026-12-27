@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "stats": {
-    "totalTracked": 209,
-    "published": 141,
+    "totalTracked": 215,
+    "published": 144,
     "reference": 12,
     "found": 26,
-    "discarded": 30
+    "discarded": 33
   },
   "items": {
     "activepieces": {
@@ -2923,6 +2923,90 @@
       "date": "2026-12-26",
       "source": "X Home (@ryanvogel)",
       "notes": "Post pitches an agent motion keyframe engine with a 9 second demo; no public repo surfaced in the post, so nothing exists to install or screenshot; discarded 2026-12-26",
+      "reason": "low-signal"
+    },
+    "mango-disk": {
+      "slug": "mango-disk",
+      "name": "MangoDisk",
+      "title": "MangoDisk",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://mangodisk.app",
+      "repo": "https://github.com/harry0703/MangoDisk",
+      "date": "2026-12-27",
+      "source": "GitHub Search API",
+      "screenshot": "daily-tools/screenshots/mango-disk.png",
+      "notes": "GPL-3.0 disk cleaner and space analyzer for macOS, Windows, and Linux. Rust core in Tauri 2, deep cleanup, duplicate cleanup by content, treemap and sunburst views, scan compare history."
+    },
+    "nod": {
+      "slug": "nod",
+      "name": "Nod",
+      "title": "Nod",
+      "status": "published",
+      "collection": "mac",
+      "category": "AI",
+      "url": "https://nod.n8n.io",
+      "repo": "https://github.com/n8n-io/nod",
+      "date": "2026-12-27",
+      "source": "GitHub Search API",
+      "screenshot": "daily-tools/screenshots/nod.png",
+      "notes": "Apache-2.0 personal agent from n8n with its own computer and browser sandbox. macOS 14 and later, approvals before sending, own model or ChatGPT Plus and Pro sign-in. Research preview."
+    },
+    "agent-autoloop": {
+      "slug": "agent-autoloop",
+      "name": "Agent Autoloop",
+      "title": "Agent Autoloop",
+      "status": "published",
+      "collection": "sh",
+      "category": "AI Infrastructure",
+      "url": "https://github.com/KKKKhazix/agent-autoloop",
+      "repo": "https://github.com/KKKKhazix/agent-autoloop",
+      "date": "2026-12-27",
+      "source": "GitHub Search API",
+      "screenshot": "daily-tools/screenshots/agent-autoloop.png",
+      "notes": "MIT background kernel for CLI coding agents. rules.json dispatch by cron or GitHub event, zero-cost wait with card approvals on Feishu, DingTalk, WeCom, Slack, Discord, or desktop notifications."
+    },
+    "smooth": {
+      "slug": "smooth",
+      "name": "Smooth",
+      "title": "Smooth",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/fursonek/smooth",
+      "repo": "https://github.com/fursonek/smooth",
+      "date": "2026-12-27",
+      "source": "X Search 1 Top (@vexkern)",
+      "notes": "Rust shell for Windows 11 only: taskbar, Start menu, Alt+Tab, and quick settings in one exe. No macOS, Linux, or Docker build exists.",
+      "reason": "windows-only"
+    },
+    "nx2apple": {
+      "slug": "nx2apple",
+      "name": "NX2Apple",
+      "title": "NX2Apple",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/LNPANDY/NX2Apple",
+      "repo": "https://github.com/LNPANDY/NX2Apple",
+      "date": "2026-12-27",
+      "source": "GitHub Search API (Swift)",
+      "notes": "One-click macOS and Windows builder that packages Switch games for iPhone and iPad, bring your own game. Game sideloading sits outside developer, macOS utility, and homelab workflows.",
+      "reason": "niche-mismatch"
+    },
+    "status-trio": {
+      "slug": "status-trio",
+      "name": "Status Trio",
+      "title": "Status Trio",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/lingyired/status-trio",
+      "repo": "https://github.com/lingyired/status-trio",
+      "date": "2026-12-27",
+      "source": "GitHub Search API (Swift)",
+      "notes": "macOS menu bar icon that merges Wi-Fi, battery, and volume toggles into one status icon. Single-purpose micro utility with negligible daily engineering value.",
       "reason": "low-signal"
     }
   }

@@ -913,3 +913,49 @@ The 2026-12-26 run checked 45 candidate slugs and repo URLs against `daily-tools
 - **Trade-offs:** The Chromium engine carries full browser weight under the Swift shell. The repo opened in October 2026, so daily use will still surface rough edges.
 - **Pricing:** Free and open source (`MIT`, https://github.com/crabrowser/cra).
 - **ToolHunt target:** `mac` / `Utilities` (alternative to `Arc`, `Free`, published 2026-12-26).
+
+---
+
+## Which tools did the 2026-12-27 run publish?
+
+The 2026-12-27 run checked 43 candidate slugs and repo URLs against `daily-tools/tracker.json`, then published three tools. MangoDisk came from the GitHub Rust query. Nod and Agent Autoloop came from the GitHub self-hosted query. Bookmarks carried AI video clips only today.
+
+### 1. MangoDisk (`mango-disk`, best for caches and build leftovers across three desktop systems)
+
+![MangoDisk](./screenshots/mango-disk.png)
+
+**Verdict:** Free disk cleaner and space analyzer (`7,684` GitHub stars, `GPL-3.0`) with a Rust core in Tauri 2 for macOS, Windows, and Linux. Deep cleanup names caches, Xcode data, Docker build caches, project artifacts, and local AI model files before you delete.
+
+- **Best for:** Developers whose drives fill with Xcode builds, Docker layers, package caches, and downloaded models.
+- **Strengths:** Cleanup lists show freed space up front. Duplicate cleanup compares contents and keeps one copy per group. Treemap and sunburst views plus a two-scan compare view account for growth. Operation history records each cleanup.
+- **Trade-offs:** GPL-3.0 terms bind forks. Local model deletion has no undo in the app. Windows gets extra context menu tooling that macOS lacks.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/harry0703/MangoDisk).
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `DaisyDisk`, `Free`, published 2026-12-27).
+
+---
+
+### 2. Nod (`nod`, best for errands that need a browser of their own)
+
+![Nod](./screenshots/nod.png)
+
+**Verdict:** Open-source personal agent from n8n (`8,080` GitHub stars, `Apache-2.0`, research preview) that works inside its own computer and browser sandbox on macOS 14 and later. It drafts replies and briefs, then waits for your approval before it sends.
+
+- **Best for:** Operators who chase invoices, prep calls, and cancel trials across Gmail, Calendar, Slack, Notion, and the web.
+- **Strengths:** Policy lives in the server with a Vault and spending limits. Keys stay out of the sandbox. Memory notes stay visible and editable with their source message. Project evals report 98% tasks finished over 226 errands and 0 unsafe actions in 678 runs.
+- **Trade-offs:** Research preview status. You fund the model provider per run, or sign in with ChatGPT Plus or Pro. Usage data sharing stays on by default until you switch it off in Settings.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/n8n-io/nod) plus your model provider bill.
+- **ToolHunt target:** `mac` / `AI` (alternative to `OpenClaw`, `Free`, published 2026-12-27).
+
+---
+
+### 3. Agent Autoloop (`agent-autoloop`, best for agents that keep working after you close the lid)
+
+![Agent Autoloop](./screenshots/agent-autoloop.png)
+
+**Verdict:** MIT background kernel (`7,649` GitHub stars) for Claude Code, Codex, and other CLI agents on macOS, Windows, and Linux. Rules in `rules.json` dispatch cron and GitHub events to an agent and a folder, the agent exits at 0 tokens while it waits for your card answer, then resumes the same chat.
+
+- **Best for:** Developers who babysit CLI agents in terminal windows and lose runs when they walk away.
+- **Strengths:** Zero runtime dependencies in the kernel. Event sourcing rebuilds state from a log. Code and data split keeps issue text out of prompts and folders. A hop breaker stops chains past 8 hops. Cards reach Feishu, DingTalk, WeCom, Slack, Discord, or desktop notifications.
+- **Trade-offs:** CLI output and default notification strings still ship in Chinese. No web dashboard ships in the box. You still fund each agent subscription behind it.
+- **Pricing:** Free and open source (`MIT`, https://github.com/KKKKhazix/agent-autoloop).
+- **ToolHunt target:** `sh` / `AI Infrastructure` (alternative to `n8n`, published 2026-12-27).
