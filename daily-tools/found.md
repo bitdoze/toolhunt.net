@@ -977,3 +977,49 @@ Dragos supplied `https://detourssh.com/` after the regular 2026-12-27 run. The t
 - **Trade-offs:** Android sits in closed beta while the project gathers 12 testers over 14 days. The Linux Flatpak does not update itself. At 68 stars the project stays young.
 - **Pricing:** Free under AGPL-3.0 with additional terms (https://github.com/INotSleep/Detour).
 - **ToolHunt target:** `mac` / `Development` (`Free`, alternative to `Termius`, published 2026-12-27, user-added).
+
+---
+
+## Which tools did the 2026-12-28 run publish?
+
+The 2026-12-28 run checked 40 candidate slugs and repo URLs against `daily-tools/tracker.json`, then published three tools. Octron came from Dragos's X bookmarks. Hex came from the GitHub Rust macOS query. Vorssaint came from the GitHub Swift macOS query.
+
+### 1. Octron (`octron`, best for several agents on one task in one workspace)
+
+![Octron](./screenshots/octron.png)
+
+**Verdict:** Free desktop harness from Quattrobit that puts Maya 1.0, Claude Code, Codex, Antigravity, and Grok on one task. The crew panel switches Solo, Hybrid, and Team modes while the chat shows every file read and command run.
+
+- **Best for:** Developers paying for two or three agent subscriptions who keep copying context between separate agent windows.
+- **Strengths:** Shared project context in per-project folders. A built-in browser keeps sign-ins between launches. Voice input sits next to the keyboard in the message box. The desktop stays free forever with no subscription required.
+- **Trade-offs:** The source code is not public. The public repo holds issues and release notes only. Mobile apps are coming soon, not shipped. Windows and Linux builds carry a beta label.
+- **Pricing:** Freemium. Desktop free forever on Apple silicon and macOS 15 or later. Maya 1.0 credits start at $20 per month for 2,000 credits (https://www.octron.ai/pricing).
+- **ToolHunt target:** `mac` / `Development` (alternative to `Orca`, `Freemium`, published 2026-12-28).
+
+---
+
+### 2. Hex (`hex`, best for dictation that never leaves the machine)
+
+![Hex](./screenshots/hex.png)
+
+**Verdict:** MIT dictation app from Anomaly (12,194 GitHub stars) for Mac, Windows, and Linux. Hold a key, speak, and Hex pastes text at the cursor with a model that runs on your device.
+
+- **Best for:** People who dictate all day and want offline transcription with a model per language instead of a cloud subscription.
+- **Strengths:** Parakeet Unified English streams text while you talk. Whisper, Qwen3-ASR, and Cohere Transcribe 2 cover other languages. Output steps clean text per app. Meetings record locally with no bot in the call. `hex transcribe` and a read-only MCP server expose the same engine to scripts and coding agents.
+- **Trade-offs:** The Mac build needs Apple silicon and macOS 15 or later. The first run downloads a speech model before offline dictation starts. Screenshot capture and Annotate sit in Labs as experimental settings.
+- **Pricing:** Free and open source (`MIT`, https://github.com/anomalyco/hex). Install with `brew install --cask anomalyco/tap/hex`.
+- **ToolHunt target:** `mac` / `AI` (alternative to `Wispr Flow`, `Free`, published 2026-12-28).
+
+---
+
+### 3. Vorssaint (`vorssaint`, best for 37 menu bar utilities behind one icon)
+
+![Vorssaint](./screenshots/vorssaint.png)
+
+**Verdict:** GPL-3.0 Swift menu bar toolkit (40,313 GitHub stars) for macOS 14 on Apple silicon. One icon holds 37 modules you install one at a time, from a per-app volume mixer to agent limit tracking in the Dynamic Island.
+
+- **Best for:** Mac users paying for separate volume, clipboard, window, and monitor micro apps who want one signed app with switches per module.
+- **Strengths:** Uninstalled modules stop loading. Permissions attach to features, with warnings for granted permissions no active feature uses. The mixer boosts quiet audio past 100 percent with no audio driver. Claude, Codex, OpenCode, Copilot, and Cursor limits show in the Dynamic Island.
+- **Trade-offs:** Apple silicon only, with no Intel build. Fan Control stays in beta. Several modules ask for Accessibility or Screen Recording permission before they work.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/vorssaint/vorssaint-utils). Install with `brew install --cask vorssaint`.
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Bartender`, `Free`, published 2026-12-28).

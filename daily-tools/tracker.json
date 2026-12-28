@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "stats": {
-    "totalTracked": 216,
-    "published": 145,
+    "totalTracked": 222,
+    "published": 148,
     "reference": 12,
     "found": 26,
-    "discarded": 33
+    "discarded": 36
   },
   "items": {
     "activepieces": {
@@ -3022,6 +3022,90 @@
       "source": "User request (detourssh.com)",
       "screenshot": "daily-tools/screenshots/detour.png",
       "notes": "Open-source SSH client for macOS, Windows, Linux, iOS, and Android (68 stars, AGPL-3.0, Rust/Tauri); terminal, SFTP, and tunnels with vault sync through Git or shared folders, age encryption with signed changes, teams with history, detour CLI and scoped MCP server; published 2026-12-27"
+    },
+    "octron": {
+      "slug": "octron",
+      "name": "Octron",
+      "title": "Octron",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://www.octron.ai",
+      "repo": "https://github.com/Quattrobit-io/octron",
+      "date": "2026-12-28",
+      "source": "X Bookmarks (@s_akhrarov)",
+      "screenshot": "daily-tools/screenshots/octron.png",
+      "notes": "Free desktop multi-agent harness from Quattrobit. Maya 1.0 coordinates Claude Code, Codex, Antigravity, and Grok in Solo Hybrid Team crew modes with shared project context. Source not public, repo holds issues and releases. Desktop free forever, Maya credits from 20 dollars a month."
+    },
+    "hex": {
+      "slug": "hex",
+      "name": "Hex",
+      "title": "Hex",
+      "status": "published",
+      "collection": "mac",
+      "category": "AI",
+      "url": "https://anoma.ly/hex",
+      "repo": "https://github.com/anomalyco/hex",
+      "date": "2026-12-28",
+      "source": "GitHub (language:Rust macos)",
+      "screenshot": "daily-tools/screenshots/hex.png",
+      "notes": "MIT Rust local voice dictation for Mac Windows Linux, 12194 stars. On-device Parakeet Whisper Qwen3-ASR models, hold a key and paste at cursor. Output steps per app, local meetings with no bot, hex transcribe CLI and read-only MCP server."
+    },
+    "vorssaint": {
+      "slug": "vorssaint",
+      "name": "Vorssaint",
+      "title": "Vorssaint",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://vorssaint.com",
+      "repo": "https://github.com/vorssaint/vorssaint-utils",
+      "date": "2026-12-28",
+      "source": "GitHub (language:Swift macos)",
+      "screenshot": "daily-tools/screenshots/vorssaint.png",
+      "notes": "GPL-3.0 Swift menu bar toolkit, 40313 stars, macOS 14 Apple silicon. 37 installable modules: per-app volume mixer, system monitor, window snapping, clipboard history, command bar, agent limits in Dynamic Island. Signed and notarized, brew install --cask vorssaint."
+    },
+    "turbo-fieldfare": {
+      "slug": "turbo-fieldfare",
+      "name": "Turbo Fieldfare",
+      "title": "Turbo Fieldfare",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/drumih/turbo-fieldfare",
+      "repo": "https://github.com/drumih/turbo-fieldfare",
+      "date": "2026-12-28",
+      "source": "GitHub (language:Swift macos)",
+      "notes": "Swift runtime that runs Gemma 4 26B-A4B inference in about 2 GB RAM on M-series Macs (7510 stars, Apache-2.0). An inference engine demo, not a desktop tool with a GUI workflow for ToolHunt readers.",
+      "reason": "niche-mismatch"
+    },
+    "sill": {
+      "slug": "sill",
+      "name": "Sill",
+      "title": "Sill",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://getsill.app",
+      "repo": "https://github.com/Saffsanity/sill",
+      "date": "2026-12-28",
+      "source": "GitHub (language:Swift macos)",
+      "notes": "Swift app streams any Mac window live to iPhone or iPad with touch and Pencil support (5676 stars, Apache-2.0). A single-purpose companion viewer with no developer or homelab workflow depth.",
+      "reason": "low-signal"
+    },
+    "shell-rs": {
+      "slug": "shell-rs",
+      "name": "Shell.rs",
+      "title": "Shell.rs",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://shellrs.com",
+      "repo": "https://github.com/since2006/shell-rs",
+      "date": "2026-12-28",
+      "source": "GitHub (language:Rust terminal)",
+      "notes": "Rust and GPUI SSH client with host manager, terminal, SFTP, and port forwarding (1002 stars, GPL-3.0). Detour published 2026-12-27 covers the same SSH, SFTP, and tunnel class on macOS with encrypted Git sync, so this adds no technical advantage.",
+      "reason": "duplicate"
     }
   }
 }
