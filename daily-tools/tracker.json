@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-29",
   "stats": {
-    "totalTracked": 222,
-    "published": 148,
+    "totalTracked": 228,
+    "published": 151,
     "reference": 12,
     "found": 26,
-    "discarded": 36
+    "discarded": 39
   },
   "items": {
     "activepieces": {
@@ -3106,6 +3106,90 @@
       "source": "GitHub (language:Rust terminal)",
       "notes": "Rust and GPUI SSH client with host manager, terminal, SFTP, and port forwarding (1002 stars, GPL-3.0). Detour published 2026-12-27 covers the same SSH, SFTP, and tunnel class on macOS with encrypted Git sync, so this adds no technical advantage.",
       "reason": "duplicate"
+    },
+    "obelisk": {
+      "slug": "obelisk",
+      "name": "Obelisk",
+      "title": "Obelisk",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://obelisk.antinomie.org",
+      "repo": "https://github.com/tommy0103/obelisk",
+      "date": "2026-12-29",
+      "source": "X Search Live",
+      "screenshot": "daily-tools/screenshots/obelisk.png",
+      "notes": "Local-first SQLite and FTS5 memory over 17 coding agent transcripts. /obelisk skill queries past sessions. AGPL-3.0, 1,055 stars."
+    },
+    "blood-browser": {
+      "slug": "blood-browser",
+      "name": "Blood Browser",
+      "title": "Blood Browser",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://bloodbrowser.context.dev",
+      "repo": "https://github.com/context-dot-dev/blood-browser",
+      "date": "2026-12-29",
+      "source": "X Search Live",
+      "screenshot": "daily-tools/screenshots/blood-browser.png",
+      "notes": "26 MB headless browser in Blood, no Chromium. Playwright/Puppeteer/Selenium/MCP servers. MIT, 4,449 stars."
+    },
+    "dbdelve": {
+      "slug": "dbdelve",
+      "name": "DBDelve",
+      "title": "DBDelve",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://dbdelve.github.io/",
+      "repo": "https://github.com/ShayanAbbas1/dbdelve",
+      "date": "2026-12-29",
+      "source": "GitHub GPUI",
+      "screenshot": "daily-tools/screenshots/dbdelve.png",
+      "notes": "Rust and GPUI database client for 14 engines. 133 MB idle vs DBeaver 606 MB. GPL-3.0, 3,037 stars."
+    },
+    "pixelperch": {
+      "slug": "pixelperch",
+      "name": "PixelPerch",
+      "title": "PixelPerch",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/Rover1218/PixelPerch",
+      "repo": null,
+      "date": "2026-12-29",
+      "source": "X Search Top",
+      "notes": "Rust Dynamic Island and glass dock taskbar replacement for Windows 10 and 11. No macOS or Linux build.",
+      "reason": "windows-only"
+    },
+    "tools3000": {
+      "slug": "tools3000",
+      "name": "Tools3000",
+      "title": "Tools3000",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/yuan278501381/Tools3000",
+      "repo": null,
+      "date": "2026-12-29",
+      "source": "GitHub GPUI",
+      "notes": "All-in-one Windows suite in C++20 and Rust (GPUI/Slint). NTFS search, OCR, clipboard. No macOS build in the repo description or topics.",
+      "reason": "windows-only"
+    },
+    "crowser": {
+      "slug": "crowser",
+      "name": "Crowser",
+      "title": "Crowser",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/adybag14-cyber/Crowser",
+      "repo": null,
+      "date": "2026-12-29",
+      "source": "X Search Live",
+      "notes": "8-star Rust port of the Blood browser posted the same week as the original at 4,449 stars. No separate installable advantage.",
+      "reason": "low-signal"
     }
   }
 }

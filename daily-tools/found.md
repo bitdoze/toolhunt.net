@@ -1023,3 +1023,49 @@ The 2026-12-28 run checked 40 candidate slugs and repo URLs against `daily-tools
 - **Trade-offs:** Apple silicon only, with no Intel build. Fan Control stays in beta. Several modules ask for Accessibility or Screen Recording permission before they work.
 - **Pricing:** Free and open source (`GPL-3.0`, https://github.com/vorssaint/vorssaint-utils). Install with `brew install --cask vorssaint`.
 - **ToolHunt target:** `mac` / `Utilities` (alternative to `Bartender`, `Free`, published 2026-12-28).
+
+---
+
+## Which tools did the 2026-12-29 run publish?
+
+The 2026-12-29 run checked 51 candidate slugs against `daily-tools/tracker.json`, then published three tools. Obelisk and Blood Browser came from X Search Live. DBDelve came from the GitHub GPUI query. X Bookmarks held the published Octron post and AI video clips only.
+
+### 1. Obelisk (`obelisk`, best for agents that read every other agent's history)
+
+![Obelisk](./screenshots/obelisk.png)
+
+**Verdict:** AGPL-3.0 memory layer (1,055 GitHub stars) that indexes transcripts from 17 coding agents into one local SQLite and FTS5 store at `~/.obelisk/obelisk.sqlite`. The `/obelisk <question>` skill runs millisecond JS and SQL queries over past sessions from any agent.
+
+- **Best for:** Developers who run Claude Code, Codex, OMP, or OpenCode and keep re-explaining decisions an earlier agent already made.
+- **Strengths:** One archive covers Antigravity, Claude Code, Codex, Copilot, DeepSeek Harness, Devin, Hermes Agent, Kiro, Kimi Code, OMP, OpenCode, Pi, and ZCode. The first index build takes about 5 seconds for 100 sessions. Humans approve durable memories before agents store them. `obelisk serve` syncs machines over Tailscale or LAN. `obelisk trace` exports USF v1, Harbor ATIF 1.8, and Hugging Face STS traces.
+- **Trade-offs:** The desktop app is Electron, so the CLI stays the daily driver. The sync token grants query access to the hub machine. Index quality depends on each harness transcript format.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/tommy0103/obelisk). Install with `npm install --global @obelisk-apps/cli` on Node 22.13 or later.
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-29).
+
+---
+
+### 2. Blood Browser (`blood-browser`, best for crawls and agent browsing at 29 MB of RAM)
+
+![Blood Browser](./screenshots/blood-browser.png)
+
+**Verdict:** MIT headless browser (4,449 GitHub stars) from Context.dev, written from scratch in Blood with no Chromium inside. One 26 MB binary crawls 933 pages in 3.8 seconds using 29 MB of RAM in the project benchmark.
+
+- **Best for:** Scraping fleets and MCP-driven agents (Claude Code, Codex, Cursor) that burn a gigabyte of RAM per headless Chromium worker.
+- **Strengths:** `serve --cdp` runs Playwright and Puppeteer scripts unchanged. `serve --webdriver` runs Selenium. `blood-browser mcp` starts a built-in MCP server. CLI commands cover `html`, `markdown`, `links`, `extract`, `eval`, `screenshot`, and `pdf`. Launch to picture on a small page measured 20 ms against 144 ms for headless Chromium.
+- **Trade-offs:** The engine is days old. Version 0.1.12 shipped on 28 December 2026, three days after the first release. The project states the gap shrinks on heavy pages and Chrome wins some races. Linux and Windows builds need AVX2 class CPUs.
+- **Pricing:** Free and open source (`MIT`, https://github.com/context-dot-dev/blood-browser). Try it with `npx -y @context-dot-dev/blood-browser html example.com`.
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-29).
+
+---
+
+### 3. DBDelve (`dbdelve`, best for developers tired of JVM database clients)
+
+![DBDelve](./screenshots/dbdelve.png)
+
+**Verdict:** GPL-3.0 database client (3,037 GitHub stars) in Rust and GPUI with no Electron and no JVM. It browses 14 engine families and idled at 133 MB in the project benchmark against DBeaver at 606 MB.
+
+- **Best for:** Developers who bounce between Postgres in Docker, a local SQLite file, and a Redis instance all day.
+- **Strengths:** Launch measured 1.1 seconds against DBeaver at 5.2 seconds on the same M1 Pro class machine. A 1,000-row query took 0.21 seconds against 1.96 seconds. Connections import from DBeaver and TablePlus with passwords and SSH settings. CSV, Excel, JSON, and Parquet files open in DuckDB as editable queries. Schema diagrams export as SVG, PNG, or Mermaid.
+- **Trade-offs:** The macOS app is not notarized, and the Homebrew cask clears the quarantine flag for it. Nightly builds land daily, so production pins should use a tagged release. GPL-3.0 terms bind forks.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/ShayanAbbas1/dbdelve). Install with `brew install --cask ShayanAbbas1/dbdelve/dbdelve`.
+- **ToolHunt target:** `mac` / `Development` (alternative to `DBeaver`, `Free`, published 2026-12-29).
