@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-29",
+  "lastUpdated": "2026-12-30",
   "stats": {
-    "totalTracked": 228,
-    "published": 151,
+    "totalTracked": 229,
+    "published": 152,
     "reference": 12,
     "found": 26,
     "discarded": 39
@@ -3190,6 +3190,20 @@
       "source": "X Search Live",
       "notes": "8-star Rust port of the Blood browser posted the same week as the original at 4,449 stars. No separate installable advantage.",
       "reason": "low-signal"
+    },
+    "diri": {
+      "slug": "diri",
+      "name": "Diri",
+      "title": "Diri",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://diri.sh",
+      "repo": "https://github.com/cristicretu/diri",
+      "date": "2026-12-30",
+      "source": "user request (diri.sh)",
+      "screenshot": "daily-tools/screenshots/diri.png",
+      "notes": "AGPL-3.0 native Odin and Metal app for Claude Code, Codex, Gemini, and 18 more CLI agents on your own accounts. 80 ms cold launch, background daemon, one-click import from T3 Code, Rex, and herdr."
     }
   }
 }

@@ -1069,3 +1069,21 @@ The 2026-12-29 run checked 51 candidate slugs against `daily-tools/tracker.json`
 - **Trade-offs:** The macOS app is not notarized, and the Homebrew cask clears the quarantine flag for it. Nightly builds land daily, so production pins should use a tagged release. GPL-3.0 terms bind forks.
 - **Pricing:** Free and open source (`GPL-3.0`, https://github.com/ShayanAbbas1/dbdelve). Install with `brew install --cask ShayanAbbas1/dbdelve/dbdelve`.
 - **ToolHunt target:** `mac` / `Development` (alternative to `DBeaver`, `Free`, published 2026-12-29).
+
+---
+
+## Which tool did a user request add on 2026-12-30?
+
+Dragos supplied `https://diri.sh/` during the 2026-12-30 session. The tracker check returned NEW for the slug and the URL, so the run published it the same day.
+
+### 1. Diri (`diri`, best for your own CLI agents in one native app)
+
+![Diri](./screenshots/diri.png)
+
+**Verdict:** Native Odin and Metal app (`647` GitHub stars, `AGPL-3.0`) for macOS 14 and later that runs Claude Code, Codex, Gemini, and 18 more CLI agents on your own accounts, with native chats and real terminals side by side.
+
+- **Best for:** Developers who run several CLI agents on their own subscriptions and lose runs when they close a terminal window.
+- **Strengths:** Cold launch at about 80 ms, a chat open at 20-32 ms, and 114.5 MB at rest in project benchmarks on an M4 Max. A background daemon keeps agents running through quits and hot-swap updates, resumes a crashed agent on its own, and imports chats and worktrees from T3 Code, Rex, and herdr in one click.
+- **Trade-offs:** AGPL-3.0 copyleft terms bind forks. The iPhone app sits in TestFlight beta, and Windows covers x86_64 only. Benchmark figures come from the project on one M4 Max.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/cristicretu/diri).
+- **ToolHunt target:** `mac` / `Development` (alternative to `T3 Code`, `Free`, published 2026-12-30, user-added).
