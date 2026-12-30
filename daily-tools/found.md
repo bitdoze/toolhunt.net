@@ -1183,3 +1183,21 @@ Dragos supplied `https://www.usemono.dev/` later on 2026-12-30. The tracker chec
 - **Trade-offs:** Production v1 is React on Tauri. The Rust and GPUI v2 native preview shares the same database, so testing it needs a backup with the app closed and no editing the same conversations in both builds. Remote sessions and Monos carry experimental labels.
 - **Pricing:** Free and open source (`MIT`, https://github.com/hardbeat920/monocode). Builds ship for macOS Apple silicon and Intel, Linux, and Windows, with iOS in public beta.
 - **ToolHunt target:** `mac` / `Development` (alternative to `Orca`, `Free`, published 2026-12-30, user-added).
+
+---
+
+## Which tool did a user request add next after MonoCode on 2026-12-30?
+
+Dragos supplied `https://davish.app/` later on 2026-12-30. The tracker check for `davish` returned NEW, so the run published it the same day.
+
+### 1. Davish (`davish`, best for a whole server desktop over plain SSH)
+
+![Davish](./screenshots/davish.png)
+
+**Verdict:** GPL-3.0 SSH client (`1,018` GitHub stars, version `1.20.0`) in Go and Svelte 5 that gives Linux servers an OS-like desktop over plain SSH. Nothing installs on the server: `sshd` plus the SFTP subsystem carry everything.
+
+- **Best for:** Operators who run several Linux servers and keep bouncing between a terminal, file manager, Docker, and a hosting panel.
+- **Strengths:** Destructive actions show the exact command before running, and the command log exports every change as a rerunnable shell script. Sudo passwords stay in memory only and forget after 15 minutes idle, while passwords and passphrases live in the OS keychain. Hosts import from `~/.ssh/config` and Ansible inventories, bastions included, and each server keeps its own Cmd+1 through Cmd+9 workspace with a Touch ID app lock. Claude Code, Codex, and Cursor get read-only MCP access to allowed servers.
+- **Trade-offs:** The Mac app is not signed yet and needs the Open Anyway step. Android runs as a preview APK outside Google Play, and iOS needs a self-signed IPA. Services and Logs need systemd on the server, Docker needs the `docker` CLI, and GPL-3.0 terms bind forks.
+- **Pricing:** Free and open source (`GPL-3.0`, https://github.com/2hjaito/davish). Install with `brew install --cask daeviz/davish/davish` on macOS 12 or later.
+- **ToolHunt target:** `mac` / `Development` (alternative to `Termius`, `Free`, published 2026-12-30, user-added).

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-30",
   "stats": {
-    "totalTracked": 238,
-    "published": 158,
+    "totalTracked": 239,
+    "published": 159,
     "reference": 12,
     "found": 26,
     "discarded": 42
@@ -3330,6 +3330,20 @@
       "source": "user supply (https://www.usemono.dev)",
       "screenshot": "daily-tools/screenshots/monocode.png",
       "notes": "MIT desktop GUI (4598 stars) for 11 installed coding agents on your own subscriptions; tabs are sessions organized by project with split panes, Git worktrees, in-app diff review and commits, /operator agent delegation, experimental cross-project Monos with memory and scheduled tasks, Expo mobile app in repo and iOS TestFlight beta; production v1 is React/Tauri, Rust GPUI v2 native preview shares the same database; published 2026-12-30 user-added"
+    },
+    "davish": {
+      "slug": "davish",
+      "name": "Davish",
+      "title": "Davish",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://davish.app",
+      "repo": "https://github.com/2hjaito/davish",
+      "date": "2026-12-30",
+      "source": "user supply (https://davish.app)",
+      "screenshot": "daily-tools/screenshots/davish.png",
+      "notes": "GPL-3.0 SSH client (1018 stars, v1.20.0) in Go/Wails and Svelte 5 giving Linux servers a desktop over plain SSH: agentless (sshd+SFTP only), terminal, files with cross-server drag copy, services, Docker, logs, cron, nginx, ports, databases, git, browser; destructive commands shown before running and logged as exportable script, sudo password memory-only forgetting after 15 min, OS keychain secrets, app lock with Touch ID, ssh config and Ansible import with bastions, read-only MCP for Claude Code/Codex/Cursor; published 2026-12-30 user-added"
     }
   }
 }
