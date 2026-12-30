@@ -1165,3 +1165,21 @@ Dragos supplied `https://anoma.ly/switchblade/` and `https://tinycast.dev` durin
 - **Trade-offs:** Current builds need macOS 26 or newer on Apple silicon, so older Macs stay on the version 0.19.1 Intel release or another launcher. AGPL-3.0 copyleft terms bind forks.
 - **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/abue-ammar/tinycast). Install with `brew install --cask tinycast`.
 - **ToolHunt target:** `mac` / `Utilities` (alternative to `Raycast`, `Free`, published 2026-12-30, user-added).
+
+---
+
+## Which tool did a user request add next on 2026-12-30?
+
+Dragos supplied `https://www.usemono.dev/` later on 2026-12-30. The tracker checks for `mono` and `monocode` returned NEW, so the run published MonoCode the same day.
+
+### 1. MonoCode (`monocode`, best for many installed agents in one desktop window)
+
+![MonoCode](./screenshots/monocode.png)
+
+**Verdict:** MIT desktop GUI (`4,598` GitHub stars) for the coding agents already installed on your machine: Claude Code, Codex, Cursor, Grok Build, OpenCode, Antigravity, Pi, omp, fx, Hermes Agent, and Devin. Tabs are sessions organized by project, split panes run side by side, and a Changes panel reviews diffs and commits.
+
+- **Best for:** Developers who run two or more CLI agents on their own subscriptions across project folders and Git worktrees.
+- **Strengths:** No token sales and no model account of its own. Separate worktrees support parallel tasks. A message starting with `/operator` lets an agent open sessions and manage worktrees and notes. Experimental Monos keep memory across projects and run scheduled tasks.
+- **Trade-offs:** Production v1 is React on Tauri. The Rust and GPUI v2 native preview shares the same database, so testing it needs a backup with the app closed and no editing the same conversations in both builds. Remote sessions and Monos carry experimental labels.
+- **Pricing:** Free and open source (`MIT`, https://github.com/hardbeat920/monocode). Builds ship for macOS Apple silicon and Intel, Linux, and Windows, with iOS in public beta.
+- **ToolHunt target:** `mac` / `Development` (alternative to `Orca`, `Free`, published 2026-12-30, user-added).
