@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-30",
   "stats": {
-    "totalTracked": 229,
-    "published": 152,
+    "totalTracked": 235,
+    "published": 155,
     "reference": 12,
     "found": 26,
-    "discarded": 39
+    "discarded": 42
   },
   "items": {
     "activepieces": {
@@ -3204,6 +3204,90 @@
       "source": "user request (diri.sh)",
       "screenshot": "daily-tools/screenshots/diri.png",
       "notes": "AGPL-3.0 native Odin and Metal app for Claude Code, Codex, Gemini, and 18 more CLI agents on your own accounts. 80 ms cold launch, background daemon, one-click import from T3 Code, Rex, and herdr."
+    },
+    "tailguard": {
+      "slug": "tailguard",
+      "name": "Tailguard",
+      "title": "Tailguard",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://github.com/JosTheDude/tailguard",
+      "repo": "https://github.com/JosTheDude/tailguard",
+      "date": "2026-12-30",
+      "source": "X Search Top (@barnav)",
+      "screenshot": "daily-tools/screenshots/tailguard.png",
+      "notes": "Swift MIT menu bar app (111 stars, v0.4.0) that runs WireGuard, Tailscale, and one Cisco/GlobalProtect/Fortinet VPN at once on macOS 14+ via a routing helper daemon; privacy mode fails closed; published 2026-12-30"
+    },
+    "bloodcast": {
+      "slug": "bloodcast",
+      "name": "Bloodcast",
+      "title": "Bloodcast",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://github.com/ChloeVPin/Bloodcast",
+      "repo": "https://github.com/ChloeVPin/Bloodcast",
+      "date": "2026-12-30",
+      "source": "X Search Top (@chloevalesquez)",
+      "screenshot": "daily-tools/screenshots/bloodcast.png",
+      "notes": "MIT launcher written in Blood (102 stars, v0.1.4); 6.5 MB Mac zip, Option+Space search, in-memory clipboard history capped at 60 copies with nothing written to disk; published 2026-12-30"
+    },
+    "cpm-o-desktop": {
+      "slug": "cpm-o-desktop",
+      "name": "CPM-o Desktop",
+      "title": "CPM-o Desktop",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://github.com/OpenBMB/CPM-o-Desktop",
+      "repo": "https://github.com/OpenBMB/CPM-o-Desktop",
+      "date": "2026-12-30",
+      "source": "X Search Live (@OpenBMB)",
+      "screenshot": "daily-tools/screenshots/cpm-o-desktop.png",
+      "notes": "Apache-2.0 full-duplex voice agent harness for MiniCPM-o 5.5 (177 stars, v0.2.75); foreground voice model delegates to a background task model with approvals, MCP, LivePilot Mac control, and a coding interface; published 2026-12-30"
+    },
+    "deepseek-jailbreak-proxy": {
+      "slug": "deepseek-jailbreak-proxy",
+      "name": "DeepSeek Jailbreak Proxy",
+      "title": "DeepSeek Jailbreak Proxy",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
+      "repo": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
+      "date": "2026-12-30",
+      "source": "X Search Live (@jackluos3lpo)",
+      "notes": "Local proxy whose stated job is bypassing model refusals in OpenCode mode; a circumvention tool with no place in a developer tool directory.",
+      "reason": "security-risk"
+    },
+    "navix": {
+      "slug": "navix",
+      "name": "Navix",
+      "title": "Navix",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/yaa110/Navix",
+      "repo": "https://github.com/yaa110/Navix",
+      "date": "2026-12-30",
+      "source": "Reddit r/commandline",
+      "notes": "Rust GPU terminal emulator with stacked panes and a floating pane at 2 GitHub stars; nothing yet separates it from published terminal entries.",
+      "reason": "low-signal"
+    },
+    "spool": {
+      "slug": "spool",
+      "name": "Spool",
+      "title": "Spool",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/matt-quant-heads-io/spool",
+      "repo": "https://github.com/matt-quant-heads-io/spool",
+      "date": "2026-12-30",
+      "source": "X Search Live (@MatthewSiper)",
+      "notes": "Python and Rust swarm messaging toolkit created 2026-12-29 at 24 stars; a research setup for agent message protocols, not an installable harness with a daily workflow.",
+      "reason": "low-signal"
     }
   }
 }

@@ -1087,3 +1087,49 @@ Dragos supplied `https://diri.sh/` during the 2026-12-30 session. The tracker ch
 - **Trade-offs:** AGPL-3.0 copyleft terms bind forks. The iPhone app sits in TestFlight beta, and Windows covers x86_64 only. Benchmark figures come from the project on one M4 Max.
 - **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/cristicretu/diri).
 - **ToolHunt target:** `mac` / `Development` (alternative to `T3 Code`, `Free`, published 2026-12-30, user-added).
+
+---
+
+## Which tools did the second 2026-12-30 discovery run publish?
+
+The second 2026-12-30 run checked about 48 candidate slugs against `daily-tools/tracker.json`, then published three tools. Tailguard and Bloodcast came from X Search Top. CPM-o Desktop came from X Search Live. X Bookmarks repeated the published Octron post and AI video clips. Reddit weekly tops repeated published, queued, and deferred items, with Navix taking a discard slot.
+
+### 1. Tailguard (`tailguard`, best for three VPNs on one Mac at once)
+
+![Tailguard](./screenshots/tailguard.png)
+
+**Verdict:** Swift menu bar app (`111` GitHub stars, `MIT`, version `0.4.0`) for macOS 14 and later that runs WireGuard, Tailscale, and one Cisco, GlobalProtect, or Fortinet VPN at the same time. A helper daemon routes tailnet traffic to Tailscale, work ranges to their VPN, and the rest to WireGuard or an exit node.
+
+- **Best for:** Developers and students whose Mac must hold a personal WireGuard tunnel, a tailnet, and a school or work VPN simultaneously.
+- **Strengths:** Bundled wireguard-go, Tailscale, and openconnect programs stay unmodified. Privacy mode blocks internet traffic when WireGuard and the exit node both fail, while the local network stays reachable by default. Saved servers share through `presets.json` with no passwords inside, and logins can sit in the Keychain.
+- **Trade-offs:** The app is not notarized. GlobalProtect, Fortinet, and Cisco password sign-in ran against stand-in servers in testing, and only one real Cisco server with web sign-in has been tried. VPNs that take all traffic or need IPv6 cannot use it.
+- **Pricing:** Free and open source (`MIT`, https://github.com/JosTheDude/tailguard). Install with `brew install --cask JosTheDude/tap/tailguard`.
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, published 2026-12-30).
+
+---
+
+### 2. Bloodcast (`bloodcast`, best for a launcher whose clipboard never touches disk)
+
+![Bloodcast](./screenshots/bloodcast.png)
+
+**Verdict:** MIT launcher (`102` GitHub stars, version `0.1.4`) written in Blood for macOS 15 and Linux. The Mac zip weighs 6.5 MB. It opens apps, converts units and currency, moves windows, runs shell commands after `>`, and keeps clipboard history in memory only.
+
+- **Best for:** Launcher users who copy sensitive text all day and want the last 60 copies kept in RAM with zero files written to disk.
+- **Strengths:** Option+Space opens search in any app, Cmd+K lists row actions, and Cmd+1 through Cmd+9 run results directly. Clipboard entries pin up to 40 copies, images cap at 16 MB together, and settings can forget each copy after an hour, 8 hours, a day, or a week. Timers and alarms survive a quit and report misses at the next start.
+- **Trade-offs:** The app is not notarized, so each download needs the Open Anyway step in System Settings. Liquid Glass rendering needs macOS 26, while the app itself runs on macOS 15. Action links such as `bloodcast://clipboard` display views only and never run anything.
+- **Pricing:** Free and open source (`MIT`, https://github.com/ChloeVPin/Bloodcast). Install with `brew install --cask chloevpin/tap/bloodcast`.
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Raycast`, `Free`, published 2026-12-30).
+
+---
+
+### 3. CPM-o Desktop (`cpm-o-desktop`, best for talking to an agent while it runs tools)
+
+![CPM-o Desktop](./screenshots/cpm-o-desktop.png)
+
+**Verdict:** Apache-2.0 voice harness (`177` GitHub stars, version `0.2.75`) for MiniCPM-o 5.5 on macOS and Linux. A foreground voice model keeps listening and speaking while a background task model runs tools and sub-agents over an async message bus. You can interrupt mid-task and the correction reaches the running work.
+
+- **Best for:** Developers who think out loud during long agent runs and lose follow-ups while a chat window finishes its turn.
+- **Strengths:** Five voice endpoints cover MiniCPM-o, GPT-Live, MOSS Live, Gemini Live, and Qwen-Omni Realtime, each swap without touching the task model. The task side accepts any OpenAI-compatible endpoint plus plugins and MCP. Approval cards offer Once, This session, and Deny on timeout, and memory compression hands long sessions across the voice context limit. LivePilot operates the Mac by voice and stops on Esc or a mouse grab.
+- **Trade-offs:** Local MiniCPM-o 5.5 Q4_K_M downloads about 23 GiB, wants about 50 GiB free for conversion, and the project recommends 32 GB of unified memory. Cloud endpoints bill through your own provider keys. Windows support stays experimental, and the repo started on 14 December 2026 at 177 stars.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/OpenBMB/CPM-o-Desktop). Run from source with Node.js 22.23.3 and pnpm, or download a release build.
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-30).
