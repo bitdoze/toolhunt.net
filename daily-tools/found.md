@@ -1133,3 +1133,35 @@ The second 2026-12-30 run checked about 48 candidate slugs against `daily-tools/
 - **Trade-offs:** Local MiniCPM-o 5.5 Q4_K_M downloads about 23 GiB, wants about 50 GiB free for conversion, and the project recommends 32 GB of unified memory. Cloud endpoints bill through your own provider keys. Windows support stays experimental, and the repo started on 14 December 2026 at 177 stars.
 - **Pricing:** Free and open source (`Apache-2.0`, https://github.com/OpenBMB/CPM-o-Desktop). Run from source with Node.js 22.23.3 and pnpm, or download a release build.
 - **ToolHunt target:** `mac` / `Development` (`Free`, published 2026-12-30).
+
+---
+
+## Which tools did a user request add later on 2026-12-30?
+
+Dragos supplied `https://anoma.ly/switchblade/` and `https://tinycast.dev` during the 2026-12-30 session. The tracker checks returned NEW for both slugs and both URLs, so the run published them the same day. Switchblade had sat deferred since 2026-12-29 at 85 stars, one day after its release. Tinycast had sat deferred for its macOS 26 floor and a blurred hero capture.
+
+### 1. Switchblade (`switchblade`, best for typed answers, disk cleanup, and agent control in one launcher)
+
+![Switchblade](./screenshots/switchblade.png)
+
+**Verdict:** MIT launcher (`648` GitHub stars, version `0.1.16`) written in Blood for macOS 15, Windows 11, and Linux. The Mac build is signed, notarized, and auto-updates. Search ranks apps, files, settings, and commands by use, and Return copies typed answers.
+
+- **Best for:** Raycast and Alfred users who want typed answers, clipboard queues, disk cleanup, and MCP control in one local binary with no account.
+- **Strengths:** Sums, discounts, time zones, and temperature conversions copy straight from the search box. Clipboard history searches by app or day, queues several clips for one paste, stores clips in owner-only files, and skips password managers. macOS Storage and uninstall views sit beside text-file extensions, sandboxed WebAssembly plugins in Blood, `switchblade ctl`, and `switchblade mcp` for coding agents.
+- **Trade-offs:** The repo opened on 28 December 2026, so releases move fast at version 0.1.16. The Mac download table lists Apple silicon only. Deep Clean runs Homebrew `--zap` and can delete data outside the reviewed list. Pull requests stay limited to collaborators.
+- **Pricing:** Free and open source (`MIT`, https://github.com/anomalyco/switchblade). Install with `brew install --cask anomalyco/tap/switchblade`.
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Raycast`, `Free`, published 2026-12-30, user-added).
+
+---
+
+### 2. Tinycast (`tinycast`, best for a free Raycast palette under 100 MB of RAM)
+
+![Tinycast](./screenshots/tinycast.png)
+
+**Verdict:** AGPL-3.0 Swift launcher (`11,223` GitHub stars) for macOS 26 on Apple silicon. SwiftUI and AppKit carry the app with zero dependencies and no telemetry. The project states memory stays under 100 MB however long it runs.
+
+- **Best for:** Mac users on macOS 26 who want Raycast shape and history with no subscription and no Electron runtime.
+- **Strengths:** Inline calculator converts math, units, and currencies while you type. Clipboard history is unlimited and stored only on your Mac, with search across copied text and images. Dictation runs on a model on your Mac. Quick AI uses your own provider key, Quick Actions rewrite selected text, and Settings, Backup imports a Raycast `.rayconfig` export.
+- **Trade-offs:** Current builds need macOS 26 or newer on Apple silicon, so older Macs stay on the version 0.19.1 Intel release or another launcher. AGPL-3.0 copyleft terms bind forks.
+- **Pricing:** Free and open source (`AGPL-3.0`, https://github.com/abue-ammar/tinycast). Install with `brew install --cask tinycast`.
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Raycast`, `Free`, published 2026-12-30, user-added).
