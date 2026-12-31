@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2026-12-31",
   "stats": {
-    "totalTracked": 246,
-    "published": 162,
+    "totalTracked": 247,
+    "published": 163,
     "reference": 12,
     "found": 26,
     "discarded": 46
@@ -3442,6 +3442,20 @@
       "source": "GitHub (topic:rust created:>2026-12-01)",
       "notes": "Rust 3D modeling engine for AI agents (MIT) at 42,748 stars and 3,280 forks just 27 days after its 2026-12-02 creation, with 127 subscribers and one maintainer on 526 commits; star velocity fits a botted spike over an installable track record.",
       "reason": "security-risk"
+    },
+    "sorta": {
+      "slug": "sorta",
+      "name": "Sorta",
+      "title": "Sorta",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://trysorta.app",
+      "repo": "https://github.com/electr1fy0/sorta",
+      "date": "2026-12-31",
+      "source": "user supply (https://trysorta.app/)",
+      "screenshot": "daily-tools/screenshots/sorta.png",
+      "notes": "MIT Rust on Rune desktop app and CLI (26 stars, v0.21.0) for macOS, Windows, and Linux sorting any folder by per-folder YAML rules in .sorta/config: preview every move with untick, history undo per change or per file, sort by type name age size origin tags and contents including receipt photos, rename from photo song and PDF contents, duplicate copies search, watch mode in menu bar or tray; agent path via setup prompt skill to sorta guide plus --json preview tokens and apply; mac dmg unsigned; published 2026-12-31 user-added"
     }
   }
 }

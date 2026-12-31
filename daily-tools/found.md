@@ -1247,3 +1247,21 @@ The 2026-12-31 run checked about 35 candidate slugs against `daily-tools/tracker
 - **Trade-offs:** A macOS update can restore Apple Intelligence defaults. Pro at `$49` once reapplies your settings, and monthly keys confirm online through Polar.
 - **Pricing:** Free core under `MIT` (https://github.com/omlahore/RemoveMacAI), Pro at `$49` once or `$19` a year. Install with `brew install --cask removemacai`.
 - **ToolHunt target:** `mac` / `Utilities` (`Freemium`, published 2026-12-31).
+
+---
+
+## Which tool did a user request add later on 2026-12-31?
+
+Dragos supplied `https://trysorta.app/` later on 2026-12-31. The tracker checks for `sorta` and `trysorta` returned NEW, so the run published Sorta the same day.
+
+### 1. Sorta (`sorta`, best for a Downloads folder sorted by rules you can read)
+
+![Sorta](./screenshots/sorta.png)
+
+**Verdict:** MIT desktop app and CLI (`26` GitHub stars, version `0.21.0`) in Rust on Rune for macOS, Windows, and Linux. Pick a folder, preview every move, untick the keepers, then move the rest. History undoes a whole change or one file.
+
+- **Best for:** Anyone whose Downloads folder collects installers, duplicates, and `(1)` suffixes faster than they file them.
+- **Strengths:** Per-folder rules in `.sorta/config` YAML with templates and top-rule-wins ordering. Sorts by type, name, age, size, origin site, Finder tags, and file contents, receipt photos included. Renames from photo, song, and PDF contents. Watch mode sorts arrivals from the menu bar or tray.
+- **Trade-offs:** Version 0.21.0 at 26 stars, so the config format still moves. The macOS disk image carries no Apple signature, and the first open needs the Privacy and Security allow step.
+- **Pricing:** Free and open source (`MIT`, https://github.com/electr1fy0/sorta). Install with `curl -fsSL https://get.trysorta.app | sh`, or grow the CLI alone with `cargo install --git https://github.com/electr1fy0/sorta sorta-cli`.
+- **ToolHunt target:** `mac` / `Utilities` (`Free`, published 2026-12-31, user-added).
