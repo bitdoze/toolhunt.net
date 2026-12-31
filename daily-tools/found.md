@@ -1201,3 +1201,49 @@ Dragos supplied `https://davish.app/` later on 2026-12-30. The tracker check for
 - **Trade-offs:** The Mac app is not signed yet and needs the Open Anyway step. Android runs as a preview APK outside Google Play, and iOS needs a self-signed IPA. Services and Logs need systemd on the server, Docker needs the `docker` CLI, and GPL-3.0 terms bind forks.
 - **Pricing:** Free and open source (`GPL-3.0`, https://github.com/2hjaito/davish). Install with `brew install --cask daeviz/davish/davish` on macOS 12 or later.
 - **ToolHunt target:** `mac` / `Development` (alternative to `Termius`, `Free`, published 2026-12-30, user-added).
+
+---
+
+## Which tools did the 2026-12-31 discovery run publish?
+
+The 2026-12-31 run checked about 35 candidate slugs against `daily-tools/tracker.json`, then published three tools. jcode and Gocker came from X Search. RemoveMacAI came from the GitHub Swift query. X Bookmarks repeated the published Octron post and AI video clips. Reddit weekly tops repeated published and deferred items, with Bloodstream taking a discard slot from X Home.
+
+### 1. jcode (`jcode`, best for parallel agents in one repo on one daemon)
+
+![jcode](./screenshots/jcode.png)
+
+**Verdict:** MIT Rust coding agent harness (`24,301` GitHub stars, version `1.12.0`) that hosts parallel sessions on one shared background daemon. Ten headless sessions used `62 MiB` total in the December 2026 test, about `0.67 MiB` per extra session. The October snapshot measured `19.1 ms` to first input against `1,047.9 ms` for OpenCode.
+
+- **Best for:** Developers who run several agents against one repo on Claude or Codex OAuth and watch a process pile up per session.
+- **Strengths:** Same-repo swarms message each other, the server flags edits under a reader's feet, and a parent agent spawns its own workers as a coordinator. Self-dev mode edits jcode's source, retests it, and reloads the binary into live sessions. Inline images, LaTeX, and video frames render in the terminal.
+- **Trade-offs:** December memory figures come from Linux runs, so Mac numbers will differ. Windows prerelease builds stay limited to Linux x86_64. Conflict notices flag stale reads and never merge competing edits.
+- **Pricing:** Free and open source (`MIT`, https://github.com/1jehuang/jcode). Install with `curl -fsSL https://jcode.sh/install | bash`.
+- **ToolHunt target:** `mac` / `Development` (alternative to `OpenCode`, `Free`, published 2026-12-31).
+
+---
+
+### 2. Gocker (`gocker`, best for a Coolify or Dokploy server that idles small)
+
+![Gocker](./screenshots/gocker.png)
+
+**Verdict:** Apache-2.0 self-hosted PaaS (`368` GitHub stars, version `0.7.19`) in Go that converts a Coolify, Dokploy, or Kamal server in place. It idled at `47 MB` PSS with zero containers of its own. Dokploy idled at `354 MB` and Coolify at `649 MB` in the same December 2026 test.
+
+- **Best for:** Operators whose panel eats more RAM than their apps and who want a conversion path that leaves the old panel untouched until cutover.
+- **Strengths:** One-click rollback after conversion, Git or folder deploys across nine stacks with no Dockerfile needed, 44 catalogue apps, PR previews, and canary copies. The panel answers on localhost by default behind a WireGuard tunnel, with passkey sign-in and scoped API keys for assistants.
+- **Trade-offs:** Version 0.7.19 shipped on 31 December 2026, so the release history is short next to Dokploy. Container apps need Docker or Podman on the host. Benchmarks cover idle panels, and builds plus traffic add load on every panel.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/boracomet/gocker). Install with `curl -fsSL https://github.com/boracomet/gocker/releases/latest/download/install.sh | sudo sh`.
+- **ToolHunt target:** `sh` / `Platform as a Service` (alternative to `Dokploy`, `Free`, published 2026-12-31).
+
+---
+
+### 3. RemoveMacAI (`removemacai`, best for deleting Apple Intelligence models you can audit)
+
+![RemoveMacAI](./screenshots/removemacai.png)
+
+**Verdict:** MIT Swift app and CLI (`7,054` GitHub stars, version `1.7.0`) that turns off Apple Intelligence and deletes its downloaded models. The `2.1 MB` zip is notarized, and changes preview before they run with one Undo view holding every past change.
+
+- **Best for:** Mac owners who want Apple Intelligence off the disk, not just toggled faint in Settings, with a restore path for every flip.
+- **Strengths:** App and `removemacai` CLI share one undo history. Optional passes cover analytics, ads, pop-ups, background updaters, snapshots, and dead simulators. The Overview counts settings changed and reclaimable space before you commit.
+- **Trade-offs:** A macOS update can restore Apple Intelligence defaults. Pro at `$49` once reapplies your settings, and monthly keys confirm online through Polar.
+- **Pricing:** Free core under `MIT` (https://github.com/omlahore/RemoveMacAI), Pro at `$49` once or `$19` a year. Install with `brew install --cask removemacai`.
+- **ToolHunt target:** `mac` / `Utilities` (`Freemium`, published 2026-12-31).

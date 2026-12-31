@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "stats": {
-    "totalTracked": 239,
-    "published": 159,
+    "totalTracked": 246,
+    "published": 162,
     "reference": 12,
     "found": 26,
-    "discarded": 42
+    "discarded": 46
   },
   "items": {
     "activepieces": {
@@ -3344,6 +3344,104 @@
       "source": "user supply (https://davish.app)",
       "screenshot": "daily-tools/screenshots/davish.png",
       "notes": "GPL-3.0 SSH client (1018 stars, v1.20.0) in Go/Wails and Svelte 5 giving Linux servers a desktop over plain SSH: agentless (sshd+SFTP only), terminal, files with cross-server drag copy, services, Docker, logs, cron, nginx, ports, databases, git, browser; destructive commands shown before running and logged as exportable script, sudo password memory-only forgetting after 15 min, OS keychain secrets, app lock with Touch ID, ssh config and Ansible import with bastions, read-only MCP for Claude Code/Codex/Cursor; published 2026-12-30 user-added"
+    },
+    "jcode": {
+      "slug": "jcode",
+      "name": "jcode",
+      "title": "jcode",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://jcode.sh",
+      "repo": "https://github.com/1jehuang/jcode",
+      "date": "2026-12-31",
+      "source": "X Search Top (@GithubProjects)",
+      "screenshot": "daily-tools/screenshots/jcode.png",
+      "notes": "MIT Rust coding agent harness (24,301 stars, v1.12.0) running parallel agents on one shared daemon: about 0.67 MiB per extra headless session in the Dec 2026 test (62 MiB for 10), 19.1 ms first input in the Oct snapshot, same-repo swarm messaging with conflict notices, autonomous sub-swarms, self-dev reload loop, Claude and Codex OAuth plus wide providers, inline images LaTeX and video; published 2026-12-31"
+    },
+    "gocker": {
+      "slug": "gocker",
+      "name": "Gocker",
+      "title": "Gocker",
+      "status": "published",
+      "collection": "sh",
+      "category": "Platform as a Service",
+      "url": "https://gocker.org",
+      "repo": "https://github.com/boracomet/gocker",
+      "date": "2026-12-31",
+      "source": "X Search Top (@ataturkoglubora)",
+      "screenshot": "daily-tools/screenshots/gocker.png",
+      "notes": "Apache-2.0 Go self-hosted PaaS (368 stars, v0.7.19) converting Coolify, Dokploy, or Kamal servers in place with rollback; one binary idling at 47 MB PSS and 52 MB disk against Dokploy 354 MB and Coolify 649 MB in the Dec 2026 test; Git or folder deploys across nine stacks, 44 catalogue apps, Compose support, PR previews, WireGuard-only panel access, SQLite state; published 2026-12-31"
+    },
+    "removemacai": {
+      "slug": "removemacai",
+      "name": "RemoveMacAI",
+      "title": "RemoveMacAI",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://github.com/omlahore/RemoveMacAI",
+      "repo": "https://github.com/omlahore/RemoveMacAI",
+      "date": "2026-12-31",
+      "source": "GitHub (language:Swift macos)",
+      "screenshot": "daily-tools/screenshots/removemacai.png",
+      "notes": "MIT Swift app and CLI (7,054 stars, v1.7.0, notarized 2.1 MB zip, brew cask) that turns off Apple Intelligence and deletes its models with previewed changes and one Undo view; app and CLI share undo history; optional analytics, ad, pop-up, background updater, snapshot and simulator cleanup; Pro at USD 49 once reapplies settings after updates; published 2026-12-31"
+    },
+    "bloodstream": {
+      "slug": "bloodstream",
+      "name": "Bloodstream",
+      "title": "Bloodstream",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/fayazara/bloodstream",
+      "repo": "https://github.com/fayazara/bloodstream",
+      "date": "2026-12-31",
+      "source": "X Home (@fayazara)",
+      "notes": "Blood app (9 stars, MIT) streaming a Mac screen to any browser on the home network at up to 60 fps over plain HTTP with an HMAC access code; created 2026-12-30 and tested on one Mac so far, one viewer at a time, no sound or file transfer.",
+      "reason": "low-signal"
+    },
+    "ekabuild": {
+      "slug": "ekabuild",
+      "name": "Ekabuild",
+      "title": "Ekabuild",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/ekala-project/ekabuild",
+      "repo": "https://github.com/ekala-project/ekabuild",
+      "date": "2026-12-31",
+      "source": "X Search Live (@jonringer117)",
+      "notes": "Rust rewrite of the Nix build daemon (global scheduling, CAS store, iroh build leases) announced in beta on 2026-12-31; build infrastructure for Nix fleets, outside ToolHunt developer, macOS, and homelab workflows.",
+      "reason": "niche-mismatch"
+    },
+    "macmony": {
+      "slug": "macmony",
+      "name": "Macmony",
+      "title": "Macmony",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/Eason206/Macmony",
+      "repo": "https://github.com/Eason206/Macmony",
+      "date": "2026-12-31",
+      "source": "X Search Live (@ye_wu28504)",
+      "notes": "Runs native HarmonyOS 7 on macOS, announced 2026-12-31 as a bring-your-own-OS port; a platform experiment with no installable desktop tool for ToolHunt readers.",
+      "reason": "niche-mismatch"
+    },
+    "sculta": {
+      "slug": "sculta",
+      "name": "Sculta",
+      "title": "Sculta",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/wrong-nebula/sculta",
+      "repo": "https://github.com/wrong-nebula/sculta",
+      "date": "2026-12-31",
+      "source": "GitHub (topic:rust created:>2026-12-01)",
+      "notes": "Rust 3D modeling engine for AI agents (MIT) at 42,748 stars and 3,280 forks just 27 days after its 2026-12-02 creation, with 127 subscribers and one maintainer on 526 commits; star velocity fits a botted spike over an installable track record.",
+      "reason": "security-risk"
     }
   }
 }
