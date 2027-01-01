@@ -1265,3 +1265,49 @@ Dragos supplied `https://trysorta.app/` later on 2026-12-31. The tracker checks 
 - **Trade-offs:** Version 0.21.0 at 26 stars, so the config format still moves. The macOS disk image carries no Apple signature, and the first open needs the Privacy and Security allow step.
 - **Pricing:** Free and open source (`MIT`, https://github.com/electr1fy0/sorta). Install with `curl -fsSL https://get.trysorta.app | sh`, or grow the CLI alone with `cargo install --git https://github.com/electr1fy0/sorta sorta-cli`.
 - **ToolHunt target:** `mac` / `Utilities` (`Free`, published 2026-12-31, user-added).
+
+---
+
+## Which tools did the 2027-01-01 discovery run publish?
+
+The 2027-01-01 run checked about 30 candidate slugs against `daily-tools/tracker.json`, published 3 tools (2 to `mac`, 1 to `sh`), and rejected 2 tools in [daily-tools/discarded.md](./discarded.md). Motty came from GitHub `topic:self-hosted`. Designer came from Reddit `r/macapps`. Bloodmail came from X Search.
+
+### 1. Motty (`motty`, best for SSH sessions that stay in one window)
+
+![Motty](./screenshots/motty.png)
+
+**Verdict:** Apache-2.0 SSH client (`6,528` GitHub stars, version `0.5.23`) in Go on the Viva toolkit with no webview. Terminal, SFTP, port forwards, VNC, and RDP share one window, and a Docker browser build serves the same session to a NAS or headless host.
+
+- **Best for:** Operators who jump between a shell, its files, its tunnels, and a remote desktop on the same host and bounce between three apps today.
+- **Strengths:** SFTP panel beside the shell, transfer centre for running and failed transfers, host groups with tags and colors, dashboard charts across hosts. The AI assistant reads the same scrollback and answers from command output, and MCP exposes the session to Claude Code and Codex.
+- **Trade-offs:** No cloud sync for hosts and keys. A second machine means a second setup, and team vaults stay with Termius.
+- **Pricing:** Free and open source (`Apache-2.0`, https://github.com/t8y2/motty). Desktop builds for macOS, Windows, and Linux, plus `t8y2/motty-web` on Docker Hub for linux/amd64 and linux/arm64.
+- **ToolHunt target:** `sh` / `Server Management` (`Free`, published 2027-01-01).
+
+---
+
+### 2. Designer (`designer`, best for a local Figma file your agent can edit)
+
+![Designer](./screenshots/designer.png)
+
+**Verdict:** MIT Swift design app (`53` GitHub stars, version `0.2.0`) for macOS 26 on Apple silicon. Frames, auto layout, components, and variables save as `.design` files in `~/Documents/Designer`, and MCP agents propose edits on the same live layers with a separate undo stack.
+
+- **Best for:** Designers who hit Figma free plan file limits and want Claude Code or Codex to work on real layers they can inspect, accept, or discard.
+- **Strengths:** Signed and notarized DMG plus a Homebrew cask. Imports Figma `.fig` files as editable designs. Exports PNG, JPG, HEIC, TIFF, PDF, and SVG, plus layers as React with CSS or SwiftUI. Named versions live in the local file.
+- **Trade-offs:** Version 0.2.0 on a macOS 26 floor at 53 stars. No multiplayer editing and no plugin ecosystem yet.
+- **Pricing:** Free and open source (`MIT`, https://github.com/fayazara/Designer). Install with `brew install --cask fayazara/tap/designer`.
+- **ToolHunt target:** `mac` / `Design` (`Free`, published 2027-01-01).
+
+---
+
+### 3. Bloodmail (`bloodmail`, best for mail where your OAuth client stays yours)
+
+![Bloodmail](./screenshots/bloodmail.png)
+
+**Verdict:** Local-first mail and calendar client in Blood (`25` GitHub stars, version `1.0.4`) for Gmail, Outlook, Microsoft 365, and custom IMAP/SMTP. You bring your own Google Desktop OAuth client, indexes stay encrypted in the OS vault, and MCP agents send or delete with a review switch in Settings.
+
+- **Best for:** Mail heavy operators who run Claude Code or Codex against the inbox and want approval before an agent sends or deletes anything.
+- **Strengths:** Native AppKit, Win32, and X11 hosts from one Blood codebase. IMAP IDLE live updates, ⌘1 to ⌘9 account switching, background indexing on first unlock, offline demo with no account. The updater verifies signed archives and swaps the app atomically with rollback.
+- **Trade-offs:** Version 1.0.4 at 25 stars, and the repo carries no LICENSE file yet, so treat the public source as source-available until the author adds terms.
+- **Pricing:** Free download (https://github.com/DeepanshuMishraa/bloodmail). macOS 15 or later on Apple silicon via DMG, Windows x64 and Linux x86-64 zip builds.
+- **ToolHunt target:** `mac` / `Productivity` (`Free`, published 2027-01-01).

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "stats": {
-    "totalTracked": 247,
-    "published": 163,
+    "totalTracked": 252,
+    "published": 166,
     "reference": 12,
     "found": 26,
-    "discarded": 46
+    "discarded": 48
   },
   "items": {
     "activepieces": {
@@ -3456,6 +3456,76 @@
       "source": "user supply (https://trysorta.app/)",
       "screenshot": "daily-tools/screenshots/sorta.png",
       "notes": "MIT Rust on Rune desktop app and CLI (26 stars, v0.21.0) for macOS, Windows, and Linux sorting any folder by per-folder YAML rules in .sorta/config: preview every move with untick, history undo per change or per file, sort by type name age size origin tags and contents including receipt photos, rename from photo song and PDF contents, duplicate copies search, watch mode in menu bar or tray; agent path via setup prompt skill to sorta guide plus --json preview tokens and apply; mac dmg unsigned; published 2026-12-31 user-added"
+    },
+    "motty": {
+      "slug": "motty",
+      "name": "Motty",
+      "title": "Motty",
+      "status": "published",
+      "collection": "sh",
+      "category": "Server Management",
+      "url": "https://github.com/t8y2/motty",
+      "repo": "t8y2/motty",
+      "date": "2027-01-01",
+      "source": "daily-discovery 2027-01-01, GitHub topic:self-hosted",
+      "screenshot": "daily-tools/screenshots/motty.png",
+      "notes": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native Go/Viva window, no webview. Docker browser build t8y2/motty-web. v0.5.23, 6,528 stars, Apache-2.0."
+    },
+    "designer": {
+      "slug": "designer",
+      "name": "Designer",
+      "title": "Designer",
+      "status": "published",
+      "collection": "mac",
+      "category": "Design",
+      "url": "https://github.com/fayazara/Designer",
+      "repo": "fayazara/Designer",
+      "date": "2027-01-01",
+      "source": "daily-discovery 2027-01-01, Reddit r/macapps",
+      "screenshot": "daily-tools/screenshots/designer.png",
+      "notes": "Native Swift Mac design tool, MIT, v0.2.0, macOS 26 Apple silicon, notarized DMG and brew cask. MCP agents edit the same layers with separate undo. Imports .fig files."
+    },
+    "bloodmail": {
+      "slug": "bloodmail",
+      "name": "Bloodmail",
+      "title": "Bloodmail",
+      "status": "published",
+      "collection": "mac",
+      "category": "Productivity",
+      "url": "https://github.com/DeepanshuMishraa/bloodmail",
+      "repo": "DeepanshuMishraa/bloodmail",
+      "date": "2027-01-01",
+      "source": "daily-discovery 2027-01-01, X Search",
+      "screenshot": "daily-tools/screenshots/bloodmail.png",
+      "notes": "Local-first mail in Blood, v1.0.4, BYO OAuth client, encrypted vault, MCP agents with review switch. No LICENSE file in repo at v1.0.4."
+    },
+    "linger": {
+      "slug": "linger",
+      "name": "Linger",
+      "title": "Linger",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/simplexai-labs/linger",
+      "repo": "simplexai-labs/linger",
+      "date": "2027-01-01",
+      "source": "daily-discovery 2027-01-01, GitHub topic:self-hosted",
+      "notes": "Personal agent with no SPDX license in repo (NOASSERTION). Headline claims a 125B model on a 12 GB GPU rest on a separate PolyStrata engine, with tok/s tables the ToolHunt run could not verify from the repo alone.",
+      "reason": "low-signal"
+    },
+    "brainmaxxing": {
+      "slug": "brainmaxxing",
+      "name": "Brainmaxxing",
+      "title": "Brainmaxxing",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://github.com/poteto/brainmaxxing",
+      "repo": "poteto/brainmaxxing",
+      "date": "2027-01-01",
+      "source": "daily-discovery 2027-01-01, X Search Live",
+      "notes": "Claude Code memory pack: markdown vault, six skills, two hooks, copied into a project. No binary or UI to screenshot, header image is a meme, repo untouched since 2026-02-27 despite 2,361 stars.",
+      "reason": "low-signal"
     }
   }
 }
