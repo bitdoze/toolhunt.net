@@ -1311,3 +1311,49 @@ The 2027-01-01 run checked about 30 candidate slugs against `daily-tools/tracker
 - **Trade-offs:** Version 1.0.4 at 25 stars, and the repo carries no LICENSE file yet, so treat the public source as source-available until the author adds terms.
 - **Pricing:** Free download (https://github.com/DeepanshuMishraa/bloodmail). macOS 15 or later on Apple silicon via DMG, Windows x64 and Linux x86-64 zip builds.
 - **ToolHunt target:** `mac` / `Productivity` (`Free`, published 2027-01-01).
+
+---
+
+## Which tools did the 2027-01-02 discovery run publish?
+
+The 2027-01-02 run checked about 40 candidate slugs against `daily-tools/tracker.json`, published 3 tools (all to `mac`), and rejected 2 tools in [daily-tools/discarded.md](./discarded.md). Clove came from X Search. Darkline and OpenBoard came from GitHub Rust searches.
+
+### 1. Clove (`clove`, best for a Mac where three coding agents load hundreds of skills)
+
+![Clove](./screenshots/clove.png)
+
+**Verdict:** MIT Swift app (`39` GitHub stars, version `4.4`) for macOS 26 that inventories every `SKILL.md` across Claude Code, Codex, and Cursor. Cleanup prices skills unused for 30 days, 90 days, or six months by the tokens they load into every session.
+
+- **Best for:** Developers who run Claude Code, Codex, and Cursor on one Mac and lose track of which skills each agent loads.
+- **Strengths:** Finds skills in `~/.cursor`, `~/.claude`, plugins, project folders, and dotfiles-linked locations. Installs skills.sh skills into `.agents/skills` linked into chosen agents. The Running page lists live sessions, MCP servers, dev servers, and Docker containers with per-process memory. The home screenshot counts 259 skills, 20 instruction files, 13 MCP servers, and 47 unused items loading 5,749 tokens per session.
+- **Trade-offs:** Version 4.4 at 39 stars on a macOS 26 floor. A young project surface will move.
+- **Pricing:** Free and open source (`MIT`, https://github.com/keshav-exe/clove). Install with `curl -fsSL https://github.com/keshav-exe/clove/releases/latest/download/install.sh | bash`.
+- **ToolHunt target:** `mac` / `Development` (`Free`, published 2027-01-02).
+
+---
+
+### 2. Darkline (`darkline`, best for PDF work an agent can repeat from the CLI)
+
+![Darkline](./screenshots/darkline.png)
+
+**Verdict:** Apache-2.0 or MIT Rust PDF reader and editor (`2,425` GitHub stars, version `1.11.0`) on Rune. GPU tiles, in-place content stream edits, permanent redaction, offline OCR, and PAdES signing ship with a CLI and an opt-in MCP server.
+
+- **Best for:** Mac owners who mark up, redact, fill, and sign PDFs and want scripts or coding agents to repeat the same jobs.
+- **Strengths:** `READER_GPU=0` switches rendering to CPU tiles. Redaction deletes text, vector paths, and raster pixels under the mark. Export covers Markdown, plain text, DOCX, XLSX, and `reader.flow/1` JSON. Certificates load from PKCS#12 files, PEM, OS key stores, and PKCS#11 smart cards. Version 1.11.0 shipped 2 January 2027 with macOS, Windows, and Linux builds.
+- **Trade-offs:** No built-in AI features. Version 1.11.0 at 2,425 stars ships releases daily, and the repo carries no UI screenshot, so the capture comes from the web app sample PDF at 125%.
+- **Pricing:** Free and open source (`Apache-2.0` or `MIT`, https://github.com/anomalyco/darkline). Install the macOS DMG from the release, or run `curl -fsSL https://anoma.ly/release/darkline/cli/stable/install-sh | sh` for the CLI.
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Adobe Acrobat`, `Free`, published 2027-01-02).
+
+---
+
+### 3. OpenBoard (`openboard`, best for solo project boards that stay in one SQLite file)
+
+![OpenBoard](./screenshots/openboard.png)
+
+**Verdict:** MIT project manager (`2,436` GitHub stars, version `0.3.0`) with a Rust core and one SQLite file. The 8.0 MB Mac app idled at 52 MB on a MacBook Air M1 with sample data. Agents claim cards over CLI and MCP so two agents never take the same item.
+
+- **Best for:** Solo builders who want Kanban history and Git commit links without a cloud workspace account.
+- **Strengths:** Work item ids, four types, five priorities, labels, modules, due dates, and per-change History. JSON export and import, daily backups, and 100 MB attachments. `openboard repository WEB /path/to/repo` with `--commit-id` stores the full hash and exact committer timestamp. S3 Sync encrypts boards into a bucket you own.
+- **Trade-offs:** The DMG carries no notarization, so first open needs the Open Anyway step. Updates arrive by DMG replacement until auto-update ships.
+- **Pricing:** Free and open source (`MIT`, https://github.com/igorsyrbu/openboard). Download `OpenBoard.dmg` from the version 0.3.0 release on macOS 15 or later.
+- **ToolHunt target:** `mac` / `Productivity` (alternative to `Notion`, `Free`, published 2027-01-02).

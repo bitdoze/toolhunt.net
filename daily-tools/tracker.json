@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "stats": {
-    "totalTracked": 252,
-    "published": 166,
+    "totalTracked": 257,
+    "published": 169,
     "reference": 12,
     "found": 26,
-    "discarded": 48
+    "discarded": 50
   },
   "items": {
     "activepieces": {
@@ -3526,6 +3526,76 @@
       "source": "daily-discovery 2027-01-01, X Search Live",
       "notes": "Claude Code memory pack: markdown vault, six skills, two hooks, copied into a project. No binary or UI to screenshot, header image is a meme, repo untouched since 2026-02-27 despite 2,361 stars.",
       "reason": "low-signal"
+    },
+    "clove": {
+      "slug": "clove",
+      "name": "Clove",
+      "title": "Clove",
+      "status": "published",
+      "collection": "mac",
+      "category": "Development",
+      "url": "https://clove.kshv.me",
+      "repo": "https://github.com/keshav-exe/clove",
+      "date": "2027-01-02",
+      "source": "X Search",
+      "screenshot": "daily-tools/screenshots/clove.png",
+      "notes": "MIT Swift Mac app for macOS 26 (39 GitHub stars, version 4.4) that inventories every SKILL.md across Claude Code, Codex, and Cursor in ~/.cursor, ~/.claude, plugins, and project folders, prices skills unused for 30 days, 90 days, or six months in tokens per session from agent history, installs skills.sh skills into .agents/skills linked into chosen agents, and lists running agent sessions, MCP servers, dev servers, and Docker containers. Published 2027-01-02."
+    },
+    "darkline": {
+      "slug": "darkline",
+      "name": "Darkline",
+      "title": "Darkline",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://anoma.ly/darkline/",
+      "repo": "https://github.com/anomalyco/darkline",
+      "date": "2027-01-02",
+      "source": "GitHub language:Rust",
+      "screenshot": "daily-tools/screenshots/darkline.png",
+      "notes": "Apache-2.0 or MIT Rust PDF reader and editor on Rune (2,425 GitHub stars, version 1.11.0 shipped 2027-01-02) with GPU and CPU tile rendering, in-place content stream text edits, permanent redaction that removes text, vectors, and raster pixels, offline OCR, PAdES signing via PKCS#12, PEM, OS key stores, and PKCS#11 tokens, plus a darkline CLI with --json schemas and an opt-in darkline mcp server. UI screenshot from the web app sample PDF at 125 percent. Published 2027-01-02."
+    },
+    "openboard": {
+      "slug": "openboard",
+      "name": "OpenBoard",
+      "title": "OpenBoard",
+      "status": "published",
+      "collection": "mac",
+      "category": "Productivity",
+      "url": "https://igorsyrbu.github.io/openboard/",
+      "repo": "https://github.com/igorsyrbu/openboard",
+      "date": "2027-01-02",
+      "source": "GitHub language:Rust",
+      "screenshot": "daily-tools/screenshots/openboard.png",
+      "notes": "MIT local-first project manager (2,436 GitHub stars, version 0.3.0) with a Rust core, one SQLite file, 100 MB attachments, and JSON export and import. The 8.0 MB Swift Mac app idled at 52 MB on a MacBook Air M1 with sample data. The openboard CLI and MCP server let agents list, add, edit, move, archive, log time, and claim work items so two agents never take the same card. Not notarized, first open needs Open Anyway. Published 2027-01-02."
+    },
+    "t3os": {
+      "slug": "t3os",
+      "name": "t3os",
+      "title": "t3os",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://t3os.dev",
+      "repo": "https://github.com/pingdotgg/t3os",
+      "date": "2027-01-02",
+      "source": "GitHub topic:self-hosted",
+      "notes": "Python OS for agents (2,398 GitHub stars, MIT) that auto-installs an agent computer on a mini PC. The repo description warns early alpha and be careful. An OS installer that provisions machines for Claude Code and Codex carries supply chain risk with no stable release record to evaluate.",
+      "reason": "security-risk"
+    },
+    "rust3d": {
+      "slug": "rust3d",
+      "name": "Rust3D",
+      "title": "Rust3D",
+      "status": "discarded",
+      "collection": null,
+      "category": null,
+      "url": "https://ko48.com/rust3d",
+      "repo": "https://github.com/eedali/Rust3D",
+      "date": "2027-01-02",
+      "source": "X Search Live",
+      "notes": "Rust 3D and 2D studio (135 GitHub stars, Apache-2.0) with modelling, sculpting, animation, path tracing, and MCP commands. Creative 3D tooling sits outside developer, macOS utility, and homelab workflows at this star count, the same class as the discarded sculta engine.",
+      "reason": "niche-mismatch"
     }
   }
 }
