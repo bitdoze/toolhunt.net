@@ -1357,3 +1357,21 @@ The 2027-01-02 run checked about 40 candidate slugs against `daily-tools/tracker
 - **Trade-offs:** The DMG carries no notarization, so first open needs the Open Anyway step. Updates arrive by DMG replacement until auto-update ships.
 - **Pricing:** Free and open source (`MIT`, https://github.com/igorsyrbu/openboard). Download `OpenBoard.dmg` from the version 0.3.0 release on macOS 15 or later.
 - **ToolHunt target:** `mac` / `Productivity` (alternative to `Notion`, `Free`, published 2027-01-02).
+
+---
+
+## Which tool did a user request add on 2027-01-02?
+
+Dragos supplied `https://menuminimal.melvynx.dev/` during the 2027-01-02 session. The tracker checks for the slug `menuminimal` and the URL returned NEW, so the run published it the same day.
+
+### 1. MenuMinimal (`menuminimal`, best for menu bar icons that outgrew one row)
+
+![MenuMinimal](./screenshots/menuminimal.png)
+
+**Verdict:** Free menu bar organizer (`MIT`, SwiftUI and AppKit) for macOS 26 and Apple silicon that stacks menu bar icons on two rows. Favorites stay on top, the rest sit behind one click on the ellipsis item, and version 2.0 ships as a 1.6 MB ZIP.
+
+- **Best for:** MacBook owners whose menu bar icons crowd past the notch and who want daily icons always visible.
+- **Strengths:** Right-click the ellipsis item for layout settings, drag icons between rows, hit Apply. An icon in use pops to the top row while its menu stays open. Option-click temporarily exposes the original items.
+- **Trade-offs:** macOS 26 and Apple silicon only. The app needs Accessibility and Screen Recording permission. Custom menus and items behind the notch can hit limits, and the repo opened on 1 January 2027.
+- **Pricing:** Free and open source (`MIT`, https://github.com/Melvynx/menuminimal).
+- **ToolHunt target:** `mac` / `Utilities` (alternative to `Bartender`, `Free`, published 2027-01-02, user-added).

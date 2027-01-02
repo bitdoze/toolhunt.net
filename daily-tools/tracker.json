@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "lastUpdated": "2027-01-02",
   "stats": {
-    "totalTracked": 257,
-    "published": 169,
+    "totalTracked": 258,
+    "published": 170,
     "reference": 12,
     "found": 26,
     "discarded": 50
@@ -3596,6 +3596,20 @@
       "source": "X Search Live",
       "notes": "Rust 3D and 2D studio (135 GitHub stars, Apache-2.0) with modelling, sculpting, animation, path tracing, and MCP commands. Creative 3D tooling sits outside developer, macOS utility, and homelab workflows at this star count, the same class as the discarded sculta engine.",
       "reason": "niche-mismatch"
+    },
+    "menuminimal": {
+      "slug": "menuminimal",
+      "name": "MenuMinimal",
+      "title": "MenuMinimal",
+      "status": "published",
+      "collection": "mac",
+      "category": "Utilities",
+      "url": "https://menuminimal.melvynx.dev",
+      "repo": "https://github.com/Melvynx/menuminimal",
+      "date": "2027-01-02",
+      "source": "user request (menuminimal.melvynx.dev)",
+      "screenshot": "daily-tools/screenshots/menuminimal.png",
+      "notes": "MIT SwiftUI and AppKit menu bar organizer for macOS 26 and Apple silicon. Stacks icons on two rows, favorites on top, rest behind the ellipsis item, drag icons between rows in layout settings."
     }
   }
 }
